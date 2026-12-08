@@ -206,3 +206,100 @@ decision-records/
 interview-stories/
 mock-interviews/
 ```
+
+
+## Additional modules from the extended question set
+
+### Weeks 13–14: Cloud strategy, hybrid platforms, and governance
+
+Study:
+
+- Multi-cloud versus cloud-agnostic architecture, managed-service lock-in, and exit planning.
+- GCP, Alibaba Cloud, and on-premises boundaries, including data residency and sovereignty.
+- Landing zones, shared networking, identity, guardrails as code, DNS, dedicated connectivity, and private service access.
+- Regional, zonal, and multi-region services, global dependencies, quotas, provider control-plane risk, and disaster recovery.
+- Cloud storage classes, replication, object versioning, retention locks, customer-managed keys, and RPO/RTO.
+- Cost allocation, unit economics, committed spend, and proving whether a cloud strategy is cheaper or safer.
+- Operating in mainland China, deployment boundaries, access controls, regulatory approvals, and provider contingency plans.
+
+Deliverables:
+
+- A two-provider reference architecture with a documented exit path.
+- A cloud risk register covering residency, concentration, quota, identity, and control-plane failure.
+- A cost model comparing the current platform with a reduced-provider design.
+- A 30-minute executive briefing on cloud strategy and regulatory trade-offs.
+
+### Weeks 15–16: Kubernetes, resilience, and observability
+
+Study:
+
+- Cluster and node-pool design, workload identity, admission controls, network policy, secrets, upgrades, and release safety.
+- Requests and limits, autoscaling, disruption budgets, scheduling, multi-tenancy, and noisy-neighbor isolation.
+- Resilience patterns: timeouts, retries, backoff, circuit breakers, bulkheads, graceful degradation, and load shedding.
+- Availability zones, regional failover, backup and restore, game days, chaos testing, and recovery evidence.
+- Golden signals, structured logs, traces, metrics, alert quality, service ownership, and operational dashboards.
+- Incident command, escalation, postmortems, action tracking, and proving that reliability work changed outcomes.
+
+Exercises:
+
+- Deploy a small service with probes, resource limits, autoscaling, and a disruption budget.
+- Simulate a dependency outage and demonstrate timeout, retry, and fallback behavior.
+- Run a controlled failover and record RTO, RPO, customer impact, and lessons.
+- Build a service scorecard with SLOs, alert coverage, runbooks, and error-budget status.
+
+### Week 17: Data quality, controls, and governance
+
+Study:
+
+- Accuracy, completeness, consistency, timeliness, uniqueness, validity, freshness, and lineage.
+- NAV and position errors caused by pricing, corporate actions, late trades, accruals, FX, and stale state.
+- Data-quality rules, thresholds, quarantine versus flag-and-pass, issue workflows, and ownership.
+- Governance principles, policies, standards, controls, evidence, regulatory reporting, and auditability.
+- BCBS 239-style principles, traceability from source to report, and technology-versus-operating-model ownership.
+- Anomaly detection and machine learning, alert fatigue, false positives, and human review.
+
+Exercises:
+
+- Build a data-quality scorecard for a custody or trading dataset.
+- Define control rules with owners, thresholds, evidence, and escalation paths.
+- Write a root-cause analysis for a data-quality incident and quantify the business impact.
+- Create a lineage map from source event to executive report.
+
+### Week 18: SQL and hands-on coding
+
+Practice:
+
+- Latest-version queries and effective-dated data.
+- Running balances and cumulative totals.
+- Missing business-day snapshots and holiday calendars.
+- Tolerant reconciliation between two datasets.
+- Top-N queries using RANK, DENSE_RANK, and ROW_NUMBER.
+- Temporal joins, overlapping validity ranges, NULL handling, and suspicious query patterns.
+- Deleting duplicates safely at scale without long table locks.
+- Java or equivalent implementation exercises involving concurrency, batching, retries, and resource lifecycle.
+
+For each exercise, include:
+
+- The schema and data assumptions.
+- The query or code.
+- An execution plan or complexity analysis.
+- Test data for edge cases.
+- A production-safe rollout and rollback approach.
+
+## Head of Engineering evaluation rubric
+
+Score each topic from 1 to 5:
+
+- **Technical depth:** Can you explain internals and failure modes?
+- **Systems judgment:** Can you select an approach under constraints?
+- **Operational ownership:** Can you run it safely at scale?
+- **Business fluency:** Can you quantify cost, risk, and value?
+- **Leadership leverage:** Can you create teams and mechanisms that sustain the result?
+- **Evidence:** Can you cite metrics, incidents, decisions, and lessons?
+
+Do not mark a topic complete until you can answer at three levels:
+
+1. A 60-second executive explanation.
+2. A five-minute architecture deep dive.
+3. A detailed implementation or incident review.
+
