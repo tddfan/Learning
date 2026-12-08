@@ -398,3 +398,63 @@ For each module, prepare a Head of Engineering answer that includes:
 - The risk you would accept and the risk you would not accept.
 - The mechanism that prevents the problem from recurring.
 
+
+
+## Final application and delivery track
+
+### Weeks 29–30: Advanced Java and live coding
+
+Practice LRU caches, token buckets, bounded blocking queues, merging sorted streams, top-K under memory limits, expected shortfall calculations, idempotent consumers, position keeping, dependency graphs, consistent hashing, circuit breakers, business-day calendars, interval merging, streaming parsers, Spring endpoints, test-first development, and per-key ordered executors.
+
+For every exercise, explain complexity, memory use, edge cases, backpressure, failure behavior, and how the design changes at production scale.
+
+### Week 31: React, TypeScript, and Python
+
+React and TypeScript:
+
+- State management, data fetching, routing, hooks, effect cleanup, memoization, rendering 100,000 rows, authentication with PKCE, token refresh, authorization, strict typing, component testing, browser automation, and accessibility.
+
+Python:
+
+- Appropriate use cases, the GIL, threads versus processes versus async, multiprocessing, typing, packaging, pandas, Polars, Arrow, and memory-safe dataframes.
+
+Exercises:
+
+- Fix stale effects and race conditions when switching accounts quickly.
+- Define types that make invalid financial states unrepresentable.
+- Build a paginated authenticated endpoint and test expiry and refresh.
+- Process a dataset that does not fit in memory and explain the trade-offs.
+
+### Weeks 32–33: CI/CD, release engineering, security, and AI
+
+Study:
+
+- Commit-to-production pipelines, release gates, DORA metrics, trunk-based development, feature flags, artifact promotion, rollback, environment parity, test data, change control, and infrastructure pipelines.
+- Software supply chain security, dependency scanning, SBOMs, signing, provenance, secrets, identity, least privilege, and audit evidence.
+- Release standards, test coverage and performance thresholds, flaky end-to-end tests, mutation testing, static analysis, formatting, and engineering standards at scale.
+- AI in operations, anomaly detection, incident summarization, automated remediation, human approval, evaluation, model risk, privacy, and production guardrails.
+
+Deliverables:
+
+- A release pipeline diagram with gates, owners, evidence, and rollback points.
+- A supply-chain threat model and response plan for a dependency compromise.
+- A test strategy for a data platform with explicit flake and defect metrics.
+- An AI-operations decision record defining where automation is allowed and where approval is required.
+
+### Weeks 34–35: Legacy retirement and migration leadership
+
+Study:
+
+- Legacy inventory, consumer discovery, migration sequencing, parallel run, reconciliation, cutover, decommissioning, access removal, license closure, and budget realization.
+- Like-for-like migration versus improvement during migration, exit criteria, rollback, and stakeholder escalation.
+- Finding undocumented consumers and handling teams that do not prioritize the migration.
+
+Deliverables:
+
+- A legacy retirement business case with savings, risk reduction, and timeline.
+- A migration plan with parallel-run evidence and cutover approval.
+- A decommissioning checklist proving data, access, licenses, and infrastructure are removed.
+
+## Final interview rehearsal
+
+Run a weekly 60-minute panel covering one architecture question, one incident, one coding exercise, one people-leadership question, and one business trade-off. Grade each answer on clarity, depth, evidence, and judgment. Keep a list of weak answers and repeat them until you can explain the decision in one minute and defend it for fifteen.
