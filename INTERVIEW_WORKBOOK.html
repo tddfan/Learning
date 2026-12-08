@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay Sharma — Head of Engineering Interview Workbook</title>
+<style>
+:root{--ink:#172033;--muted:#5b6475;--blue:#155eef;--soft:#eef4ff;--gold:#9a6700;--line:#dbe2ee}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);line-height:1.55;background:#f7f9fc}
+header{background:linear-gradient(135deg,#102a56,#155eef);color:white;padding:56px 7vw}
+header h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.1;margin:0 0 16px}
+header p{max-width:850px;font-size:1.15rem;margin:8px 0;color:#e5edff}
+main{max-width:1180px;margin:34px auto;padding:0 22px}
+nav{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:28px}
+nav a{color:var(--blue);text-decoration:none;margin-right:18px;display:inline-block;margin-bottom:6px}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;margin:24px 0;box-shadow:0 4px 18px rgba(24,39,75,.04)}
+h2{font-size:1.8rem;margin-top:0;border-bottom:2px solid var(--soft);padding-bottom:10px}
+h3{color:#123f92;margin-bottom:6px}
+.meta{color:var(--muted);font-size:.94rem}
+.card{border-left:4px solid var(--blue);background:#fbfcff;padding:16px 20px;margin:18px 0;border-radius:0 10px 10px 0}
+.question{font-weight:750;font-size:1.08rem}
+.answer{margin-top:10px}
+.follow{background:#fff9e8;border-left-color:#d99b00}
+.tags span{display:inline-block;background:var(--soft);color:#123f92;padding:3px 9px;border-radius:999px;font-size:.8rem;margin:3px}
+ul{padding-left:22px}.score{font-weight:700;color:var(--gold)}
+footer{max-width:1180px;margin:30px auto 60px;padding:0 22px;color:var(--muted)}
+@media print{body{background:#fff}section{box-shadow:none;break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Head of Engineering Interview Workbook</h1>
+<p>Sanjay Sharma · Markets and Securities Services · Platform, data, cloud resilience, governed AI, and engineering leadership</p>
+<p>Use this workbook to turn the CV into evidence-backed answers. Replace every example metric with the precise number you are comfortable defending.</p>
+</header>
+<main>
+<nav>
+<strong>Navigate</strong><br>
+<a href="#profile">Profile positioning</a><a href="#strategy">Strategy</a><a href="#platform">Platform scale</a><a href="#resilience">Resilience</a><a href="#ai">AI</a><a href="#people">Leadership</a><a href="#cases">Case rounds</a><a href="#rubric">Answer rubric</a>
+</nav>
+
+<section id="profile">
+<h2>1. Your positioning</h2>
+<p><strong>Opening answer</strong></p>
+<div class="card"><div class="question">“Tell me about yourself and why this Head of Engineering role?”</div><div class="answer">I am an engineering and platform leader with 21 years of experience, including 19 years in tier-one banking across custody, valuations, P&amp;L, trade capture, and FRTB. I currently lead 49 engineers across the UK, India, and APAC, with responsibility for a $9m combined workforce and infrastructure budget. My focus is turning complex shared platforms into reliable, governed businesses. Recent examples include reducing Global Custody Data Warehouse incidents by 90%, delivering $1.26m in recurring savings, operating Unity across roughly 8,000 multi-cloud pipelines, and scaling governed AI coding assistance to 49 engineers. I am now looking for a role where I can combine technical judgment, operating-model design, commercial discipline, and people leadership across a larger engineering organisation.</div></div>
+<div class="card follow"><div class="question">Follow-up questions to rehearse</div><ul><li>What would your team say is your leadership style?</li><li>What is the biggest result you personally drove?</li><li>What would you need to learn in your first 90 days?</li><li>Which part of your experience is least relevant to this role?</li></ul></div>
+</section>
+
+<section id="strategy">
+<h2>2. Strategy and business judgment</h2>
+<div class="card"><div class="question">“What should our technology strategy be for the next three years?”</div><div class="answer">I would begin with business outcomes, regulatory obligations, customer pain, and the current estate. I would then separate the strategy into four portfolios: protect the franchise through resilience and controls, simplify the estate through retirement and standardisation, grow capability through reusable platforms and data products, and improve engineering leverage through automation and governed AI. I would baseline cost, incident volume, delivery lead time, data-quality failures, and adoption. Each investment would have an owner, measurable outcome, capacity ask, and explicit stop or exit condition. In my current role I used that approach for Unity’s five-year roadmap, combining multi-cloud scale, tenant boundaries, operational resilience, and cost reduction rather than treating cloud adoption as the strategy itself.</div></div>
+<div class="card"><div class="question">“How do you decide between building and buying?”</div><div class="answer">I compare strategic differentiation, control requirements, time to value, total cost of ownership, vendor concentration, exit cost, skills, regulatory obligations, and operational maturity. For the FRTB ingestion and distribution platform, I prototyped a GCP Cloud Storage and Dataflow architecture at about $0.5m per year rather than scaling MongoDB at an estimated $5–8m per year. The decision was based on workload shape, elastic volume, operational risk, and a credible exit path, not only headline infrastructure price.</div></div>
+<div class="card"><div class="question">“What would you stop funding?”</div><div class="answer">I would stop work that has no accountable consumer, no measurable business or risk outcome, or duplicates a supported platform capability. I would not cut foundational resilience, security, data controls, or skills needed to operate critical services. I would use a transparent review with product, operations, finance, and risk so that stopping work is an explicit portfolio decision rather than an unowned backlog.</div></div>
+</section>
+
+<section id="platform">
+<h2>3. Platform scale and architecture</h2>
+<div class="card"><div class="question">“How did you operate Unity at scale?”</div><div class="answer">Unity serves 12 CIB tenant teams with about 8,000 ETL and API pipelines across GCP, Alibaba Cloud, and on-premises Kubernetes. The essential controls are a clear platform-versus-tenant contract, standard deployment templates, validated configuration, tenant isolation, ownership metadata, observability, capacity planning, and safe retirement. I chair the engineering forum that aligns architecture and technical-debt priorities across roughly 300 engineers. In 2026 we halved Unity production incidents by combining platform simplification, shared stability ownership, and operational discipline.</div></div>
+<div class="card"><div class="question">“How do you test a platform change that affects thousands of pipelines?”</div><div class="answer">I build a representative regression catalogue by workload type, tenant, runtime, data volume, schedule, and failure mode. I validate configuration before deployment, test backward compatibility, run canaries, compare operational and business outputs, and keep a rollback path. I require evidence from automated tests and production-like data, then release progressively with an explicit owner watching SLOs, error budgets, and tenant-specific failures.</div></div>
+<div class="card"><div class="question">“How did you reduce the Custody Data Warehouse incidents?”</div><div class="answer">We moved from symptom management to root-cause remediation. We analysed incident patterns, fixed database and vendor defects, tuned the workload, improved operational controls, and tracked client-reporting impact as well as technical incidents. The result was a reduction from roughly 15 incidents per month to 1–2 in six months, with client reporting queries also reduced by about 90%.</div></div>
+</section>
+
+<section id="resilience">
+<h2>4. Resilience, risk, and controls</h2>
+<div class="card"><div class="question">“Tell me about the GCP resilience review.”</div><div class="answer">Following the October 2026 outage, the Securities Services CIO asked me to lead a division-wide review. I assessed critical services, hidden dependencies, regional assumptions, identity and networking paths, recovery evidence, and gaps between documented and demonstrated recovery. I translated findings into executive recommendations with owners, priorities, and cost. My standard is that resilience is proven through restore tests, failover exercises, and customer-impact evidence rather than only architecture diagrams.</div></div>
+<div class="card"><div class="question">“How do you handle a self-identified control issue?”</div><div class="answer">I raise it early, define the control objective and exposure, preserve evidence, identify an accountable owner, and agree remediation milestones with risk and audit stakeholders. I distinguish containment from permanent remediation, track overdue actions visibly, and verify the control works after implementation. I have proactively raised a management self-identified issue to close audit control gaps and oversee vulnerability remediation.</div></div>
+<div class="card"><div class="question">“What does good operational resilience look like?”</div><div class="answer">Critical services have explicit impact tolerances, SLOs, RTO and RPO, dependency maps, tested recovery procedures, named decision-makers, and evidence of successful exercises. The organisation knows what can be degraded, what must be restored first, how customers are communicated with, and how lessons become funded engineering work.</div></div>
+</section>
+
+<section id="ai">
+<h2>5. Governed AI and engineering productivity</h2>
+<div class="card"><div class="question">“Explain the 23.9% AI efficiency gain.”</div><div class="answer">We treated adoption as an operating-model change, not a licence purchase. We enabled Claude Code and GitHub Copilot for 49 engineers, defined human review and automated-testing guardrails, established a baseline, measured the same work categories over a defined period, and separated delivery outcomes from confounding changes. The measured gain was 23.9%. I would also report quality, rework, security findings, lead time, and employee experience so that efficiency does not become a narrow code-volume metric.</div></div>
+<div class="card"><div class="question">“How do you prevent AI from creating security or quality risk?”</div><div class="answer">Use approved tools and models, restrict sensitive data, scan generated code, require human review, enforce tests and static analysis, log material usage, and keep normal change approval in place. For agentic workflows, constrain tools and permissions, treat tickets and repository text as untrusted input, evaluate false positives and false negatives, and provide a kill switch and audit trail.</div></div>
+<div class="card"><div class="question">“Would you let AI review AI-written code?”</div><div class="answer">Yes, as one signal in a layered process, with human ownership of the decision. AI review can improve consistency and catch routine issues, but it cannot replace tests, security controls, domain review, or accountability for production impact.</div></div>
+</section>
+
+<section id="people">
+<h2>6. People, culture, and influence</h2>
+<div class="card"><div class="question">“How do you lead 49 people through nine direct reports?”</div><div class="answer">I lead through clear outcomes, strong direct reports, operating mechanisms, and visible decision rights. I use a regular forum for cross-platform alignment, one-to-ones for coaching and risk, talent reviews for succession, and metrics that connect engineering work to business outcomes. I sponsored two Business Partner-level promotions and have restructured pods across Unity, CDW, and sibling platforms to improve support, stability ownership, and delivery speed.</div></div>
+<div class="card"><div class="question">“Tell me about a disagreement with a senior stakeholder.”</div><div class="answer">Use a real example and structure it as: the shared objective, the disagreement, the evidence each side had, the options considered, the decision owner, what you said, and what happened afterward. Make clear where you changed your mind or committed after the decision. Avoid presenting the story as winning an argument.</div></div>
+<div class="card"><div class="question">“What culture do you build?”</div><div class="answer">A culture where people raise risks early, decisions are evidence-led, accountability is clear, and learning follows incidents. I want high standards without fear. Leaders should make trade-offs visible, protect engineers who surface uncomfortable facts, and address repeated behaviour that damages trust or delivery.</div></div>
+</section>
+
+<section id="cases">
+<h2>7. Case and presentation prompts</h2>
+<div class="card"><div class="question">Case: “You inherit a platform with poor reliability and a $9m budget. What do you do?”</div><div class="answer">Start with customer and regulatory impact, service inventory, incident and cost baselines, critical dependencies, team capability, and commitments already made. Stabilise the highest-impact failure modes, establish ownership and SLOs, then simplify the roadmap. Create a 90-day plan with a visible first win, a one-year target state, and explicit decisions on retirement, investment, and organisational change. Report progress in business terms such as client impact avoided, recovery demonstrated, cost removed, and delivery lead time.</div></div>
+<div class="card"><div class="question">Case: “Present a build-versus-buy recommendation to a business MD.”</div><div class="answer">Use one page: decision required, business outcome, options, weighted criteria, total cost, risks, recommendation, contract or exit protections, and next decision date. State what would change the recommendation. Keep technical detail available, but lead with customer value, time to outcome, operational exposure, and accountability.</div></div>
+<div class="card"><div class="question">Case: “What is your first 90 days?”</div><div class="answer">Days 1–30: listen, map customers, people, estate, risks, commitments, and decision rights. Days 31–60: validate priorities, address one urgent reliability or control issue, align the leadership team, and publish a fact-based baseline. Days 61–90: agree the strategy, operating model, investment choices, measures, and first delivery roadmap. I would deliberately leave low-evidence restructures and broad tool changes alone until the diagnosis is sound.</div></div>
+</section>
+
+<section id="rubric">
+<h2>8. Answer rubric</h2>
+<p>Score each answer from 1–5.</p>
+<ul><li><span class="score">Context:</span> scale, stakeholders, constraints, and customer impact.</li><li><span class="score">Judgment:</span> alternatives, trade-offs, and why the decision was right then.</li><li><span class="score">Execution:</span> your actions, operating mechanisms, and difficult moments.</li><li><span class="score">Evidence:</span> metrics, baseline, time period, cost, quality, and outcome.</li><li><span class="score">Leadership:</span> how people, ownership, and governance changed.</li><li><span class="score">Reflection:</span> what you would do differently now.</li></ul>
+<div class="card follow"><div class="question">Important CV interview discipline</div><div class="answer">Be precise about “I” versus “we”, define every metric, explain the baseline and measurement period, and be ready for the uncomfortable follow-up: what failed, who disagreed, what did it cost, and what evidence proves the result?</div></div>
+</section>
+</main>
+<footer>Prepared from Sanjay Sharma’s 2026 CV and supplied Head of Engineering question themes. Update examples with verified details before using this in an interview.</footer>
+</body>
+</html>
