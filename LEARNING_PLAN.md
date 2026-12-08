@@ -458,3 +458,83 @@ Deliverables:
 ## Final interview rehearsal
 
 Run a weekly 60-minute panel covering one architecture question, one incident, one coding exercise, one people-leadership question, and one business trade-off. Grade each answer on clarity, depth, evidence, and judgment. Keep a list of weak answers and repeat them until you can explain the decision in one minute and defend it for fifteen.
+
+
+## Leadership, governance, and executive assessment track
+
+### Weeks 36–37: Security, technology risk, and controls
+
+Study the three lines of defence, identity and access reviews, joiner-mover-leaver controls, privileged access, service accounts, secrets rotation, vulnerability management, static and dynamic analysis, container scanning, threat modelling, OWASP Top 10, encryption, key management, data classification, tenant isolation, audit preparation, risk acceptance, third-party risk, zero trust, cyber recovery, and control simplification.
+
+Deliverables:
+
+- A control map showing owner, evidence, frequency, failure response, and audit trail.
+- A threat model for a multi-tenant platform.
+- A zero-trust service-to-service design.
+- A cyber-recovery plan after destructive attack or credential compromise.
+
+### Week 38: AI adoption, measurement, and governance
+
+Study AI-tool rollout, licensing, enablement, guardrails, human review, automated tests, security scans, sensitive-data restrictions, adoption inequality, productivity measurement, quality versus output, baseline design, attribution, cost, and return on investment.
+
+Study agentic systems and AI engineering:
+
+- Agent versus deterministic workflow versus single prompt.
+- Change-risk agents, retrieval-augmented generation, chunking, embeddings, citations, grounding, and retrieval evaluation.
+- Tool-use permissions, model context protocols, prompt injection, untrusted text, sandboxing, audit logs, non-determinism, model upgrades, token cost, context management, and agent-readable repositories.
+
+Deliverables:
+
+- An AI use-case portfolio with value, risk, owner, guardrails, and stop criteria.
+- An evaluation set for an agentic change-risk workflow, including false-positive and false-negative cost.
+- A policy for client data, intellectual property, model usage, approval, and incident accountability.
+- A 90-day AI adoption plan that scales beyond a pilot team.
+
+### Weeks 39–40: Business strategy, FinOps, vendors, and partnerships
+
+Prepare for questions about technology cost after people cost, savings credibility, automation benefits, shared-platform pricing, build versus buy, three-year strategy, competitors, revenue opportunities, budget changes, and what to stop funding.
+
+Study vendor selection, RFP governance, weighted criteria, conflicts of interest, walk-away conditions, strategic-vendor performance, multi-year contracts, service levels, exit clauses, price protection, and insourcing decisions.
+
+Deliverables:
+
+- A one-page technology strategy in business terms.
+- A vendor scorecard and RFP decision record.
+- A platform chargeback or showback model.
+- A savings case that distinguishes budget removal from cost avoidance.
+
+### Weeks 41–42: Influence, culture, and people leadership
+
+Prepare stories about disagreement with senior peers, delivering difficult messages, changing your mind, asking for help, ethical pressure, accountability, high performers who damage teams, supporting people through difficulty, building teams from nothing, and leading across time zones and cultures.
+
+Study hybrid-working expectations, junior development, risk-raising culture, performance management, succession, change adoption, and personal leadership values.
+
+For each story, write the exact context, your words, the other person’s reaction, the measurable result, and what you would do differently.
+
+### Week 43: First 90 days and case interviews
+
+Create a 30/60/90-day plan covering listening, estate and organization assessment, relationships, credibility, immediate risks, first visible win, what you will deliberately leave alone, and success measures after one year.
+
+Practice case rounds:
+
+- Ten-minute technology strategy for a 150-person platform organization.
+- Thirty-minute incident report and budget-sheet review.
+- Build-versus-buy recommendation with a skeptical business stakeholder.
+- AI adoption proposal with a challenge to the credibility of the measured gain.
+
+Always state assumptions, decision criteria, options, recommendation, risks, owners, next steps, and what evidence would change your mind.
+
+## Behavioral answer bank
+
+Maintain concise stories for:
+
+- Failure, incident ownership, feedback, and development areas.
+- Conflict, influence without authority, difficult conversations, and backing down.
+- Pressure, ambiguity, incomplete information, judgment, and public correction.
+- Integrity, values, raising concerns, and non-negotiables.
+- Career impact, letting people go, team formation, high performers, and personal support.
+- Motivation, role fit, preferred manager, working pattern, compensation expectations, and notice period.
+
+## Questions to ask interviewers
+
+Prepare three or four questions for each interviewer about strategy, decision rights, platform health, organization design, risk appetite, customer value, success measures, and the first problems they need this role to solve.
