@@ -303,3 +303,98 @@ Do not mark a topic complete until you can answer at three levels:
 2. A five-minute architecture deep dive.
 3. A detailed implementation or incident review.
 
+
+
+## Extended platform engineering track
+
+### Weeks 19–20: Kubernetes in production
+
+Study Kubernetes architecture and control-plane failure, Deployments, scheduling, requests and limits, QoS classes, CPU throttling, OOM kills, autoscaling, pod disruption budgets, probes, taints, tolerations, priority and pre-emption, network policy, DNS, secrets, admission controls, upgrades, node rotation, storage, multi-tenancy, operators, custom resources, and on-premises capacity planning.
+
+Practice:
+
+- Diagnose a pod that is slow, OOM-killed, or failing readiness.
+- Design a tenant-safe namespace model with quotas and admission policy.
+- Plan a cluster upgrade with rollback, API deprecation checks, and workload testing.
+- Compare managed Kubernetes with an on-premises cluster for cost, staffing, and failure risk.
+
+### Week 21: FinOps and engineering economics
+
+Study infrastructure-budget visibility, allocation, forecasting, anomaly detection, commitments, spot capacity, autoscaling, storage tiers, logging volume, egress, unit cost per pipeline or tenant, and the difference between reducing spend and reducing resilience.
+
+Deliverables:
+
+- A monthly cost dashboard with owners and anomaly thresholds.
+- A savings plan that protects reliability and delivery capacity.
+- A decision memo explaining which cost reductions you would refuse and why.
+
+### Weeks 22–23: Operational resilience and disaster recovery
+
+Study RTO, RPO, MTTR, backup and restore, pilot light, warm standby, active-passive, active-active, regional and global failure modes, identity and DNS dependencies, artifact registries, certificate renewal, regulatory expectations, data corruption, restore evidence, chaos engineering, and game days.
+
+Practice:
+
+- Run a restore test and record the actual recovery time and data loss.
+- Build a dependency map for a critical business service.
+- Write a regional-outage incident plan including authority, communication, failover, and customer impact.
+- Define which scenarios are allowed in production game days and which require a test environment.
+
+### Week 24: SRE, incident, and problem management
+
+Study SLI, SLO, SLA, error budgets, severity, incident command, escalation, communications, post-incident review, action tracking, change freezes, toil, on-call health, problem management, and deciding between forward fixes and rollback.
+
+Deliverables:
+
+- SLOs for a client report and a data pipeline.
+- A major-incident playbook and communications template.
+- A post-incident review with systemic actions and owners.
+- An on-call scorecard covering pages, toil, response time, and repeat incidents.
+
+### Week 25: Observability, networking, and performance
+
+Study metrics, logs, traces, symptom versus cause alerts, burn-rate alerts, alert fatigue, business-level observability, sampling, cardinality, cost, TLS and mutual TLS, certificate expiry, latency budgets, amplification, coordinated omission, and cross-region diagnosis.
+
+Practice:
+
+- Build a golden-signals dashboard for one service.
+- Create a business freshness or completeness monitor.
+- Trace a cross-region latency issue and prove whether the network or application is responsible.
+- Design alert rules with clear human action and escalation ownership.
+
+### Weeks 26–28: Java, Spring, persistence, and code quality
+
+Core Java:
+
+- equals and hashCode, immutability, records, strings, generics, exceptions, BigDecimal, dates and time zones, serialization, value objects, collections, streams, and memory use.
+
+Concurrency and JVM:
+
+- Java Memory Model, volatile, atomics, locks, executors, bounded queues, backpressure, structured concurrency, deadlocks, thread pools, garbage collectors, heap analysis, memory leaks, JIT compilation, profiling, and JDK upgrades.
+
+Spring and persistence:
+
+- Dependency injection, bean lifecycle, auto-configuration, transactions, async and cache proxies, security, OAuth2, JWT, CSRF, CORS, graceful shutdown, Kafka listeners, Hibernate N+1, batching, isolation, optimistic and pessimistic locking, and Flyway or Liquibase migrations.
+
+Testing and code quality:
+
+- Unit, integration, contract, end-to-end, testcontainers, embedded brokers, mutation testing, TDD, code review, SOLID, clean architecture, and avoiding over-mocking.
+
+Coding exercises:
+
+- Build an immutable money type with currency and scale validation.
+- Implement a bounded worker pool that preserves order per key.
+- Design a thread-safe loading cache with expiry and failure handling.
+- Write a Spring service with transactional boundaries and an idempotent Kafka consumer.
+- Diagnose an N+1 query, a memory leak, a deadlock, and a broken schema migration.
+- Review code-reading puzzles and explain what happens, why, and how to fix it.
+
+## Additional leadership evidence
+
+For each module, prepare a Head of Engineering answer that includes:
+
+- The decision you would delegate and the decision you would retain.
+- The team topology and ownership model required to operate the platform.
+- The metric that tells you the investment is working.
+- The risk you would accept and the risk you would not accept.
+- The mechanism that prevents the problem from recurring.
+
