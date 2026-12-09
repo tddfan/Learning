@@ -538,6 +538,43 @@ details.q-answer[open] summary {
   padding: 0;
 }
 
+.ans-block-title {
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue-dark);
+  margin: 2px 0 6px;
+}
+
+.ideal-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #0f766e;
+  border-radius: 0 8px 8px 0;
+}
+
+.ideal-title {
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0f766e;
+  margin: 0 0 5px;
+}
+
+.ideal-box p {
+  margin: 0 0 8px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.ideal-box p:last-child {
+  margin-bottom: 0;
+}
+
 .q-code {
   margin: 10px 0 0;
   padding: 12px 14px;
