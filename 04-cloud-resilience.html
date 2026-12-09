@@ -35,6 +35,7 @@
       <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
       <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
       <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+      <button type="button" class="filter-btn" id="toggle-answers">Expand all answers</button>
     </div>
   </div>
   <div class="toolbar-status">
@@ -67,6 +68,7 @@
 </div>
 <p class="q-prompt">GCP, Alibaba Cloud and on-premises: is that a strategy or an accident? What does running three cost you?</p>
 <ul class="q-probes"><li>If you had to collapse to two, which goes?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why three substrates exist</strong>: <strong>GCP</strong> (strategic global cloud for elastic analytics/microservices), <strong>Alibaba Cloud</strong> (regulatory mainland China data residency), <strong>On-prem K8s</strong> (low-latency core custody proximity &amp; legacy anchor).</li><li><strong>Cost of three</strong>: 3x landing-zone/IAM/observability engineering, compliance testing, and cognitive load.</li><li><strong>Collapse to two</strong>: consolidate on-prem K8s workloads into GCP once custody core latency/residency boundaries allow (China residency makes Alibaba Cloud non-optional).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-02" data-id="T4-02" data-imp="4" data-diff="M" data-search="T4-02 Which workloads should not go to public cloud in a bank? Have you brought anything back on-premises? Who decides — technology, risk or the regulator?">
 <div class="q-meta">
@@ -79,6 +81,7 @@
 </div>
 <p class="q-prompt">Which workloads should not go to public cloud in a bank? Have you brought anything back on-premises?</p>
 <ul class="q-probes"><li>Who decides — technology, risk or the regulator?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Keep on-prem</strong>: ultra-low-latency mainframe/core custody adjacencies, hardware-bound settlement links, or jurisdictions forbidding public cloud hosting.</li><li><strong>Decision</strong>: joint Risk, Architecture, Business, and Regulatory Compliance sign-off—never solely engineering preference.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-03" data-id="T4-03" data-imp="4" data-diff="M" data-search="T4-03 Cloud-native versus cloud-agnostic. How much managed-service lock-in do you accept? Dataflow only exists on GCP — what is the exit plan? How long would it take to move the FRTB pipelines off Dataflow?">
 <div class="q-meta">
@@ -91,6 +94,7 @@
 </div>
 <p class="q-prompt">Cloud-native versus cloud-agnostic. How much managed-service lock-in do you accept? Dataflow only exists on GCP — what is the exit plan?</p>
 <ul class="q-probes"><li>How long would it take to move the FRTB pipelines off Dataflow?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pragmatic lock-in</strong>: use managed primitives where ROI is huge (<strong>Dataflow</strong>, <strong>GCS</strong>, <strong>Pub/Sub</strong>), but keep <strong>business logic in standard Apache Beam / Java</strong>, <strong>data in open Parquet</strong>, and <strong>compute on standard Kubernetes</strong>.</li><li><strong>Dataflow exit plan</strong>: Beam code is portable across Flink/Spark runners—migrating pipelines takes <strong>months (not years)</strong> of runner/ops hardening rather than a business-logic rewrite.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-04" data-id="T4-04" data-imp="4" data-diff="M" data-search="T4-04 How does a team get a new cloud project? Describe the landing zone: hierarchy, shared networking, identity, guardrails as code. How long does it take, and where is the delay?">
 <div class="q-meta">
@@ -103,6 +107,7 @@
 </div>
 <p class="q-prompt">How does a team get a new cloud project? Describe the landing zone: hierarchy, shared networking, identity, guardrails as code.</p>
 <ul class="q-probes"><li>How long does it take, and where is the delay?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Landing zone</strong>: org folder hierarchy (<code>env / BU / app</code>) → Shared VPC host project + Private Service Connect → Workload Identity Federation + IAM guardrails → Terraform/Org-Policy-as-code.</li><li><strong>Delay</strong>: rarely Terraform provisioning—usually security perimeter approvals, IP allocation, and Risk/owner sign-offs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-05" data-id="T4-05" data-imp="3" data-diff="M" data-search="T4-05 Hybrid connectivity: dedicated interconnect, latency, egress cost, DNS. The link fails — what stops working? Is there a second path, and has it been tested?">
 <div class="q-meta">
@@ -115,6 +120,7 @@
 </div>
 <p class="q-prompt">Hybrid connectivity: dedicated interconnect, latency, egress cost, DNS. The link fails — what stops working?</p>
 <ul class="q-probes"><li>Is there a second path, and has it been tested?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Hybrid connectivity</strong>: dual redundant Cloud Interconnects across diverse POPs/carriers, Cloud DNS forwarding, Private Google Access, and continuous egress monitoring.</li><li><strong>Link failure</strong>: cross-prem CDC, on-prem DB lookups, and corporate SSO/AD fail unless active redundant BGP paths are regularly failover-tested.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-06" data-id="T4-06" data-imp="4" data-diff="M" data-search="T4-06 Data residency: what may not leave which jurisdiction, and how does the platform enforce it rather than rely on people? How would you prove it to a regulator?">
 <div class="q-meta">
@@ -127,6 +133,7 @@
 </div>
 <p class="q-prompt">Data residency: what may not leave which jurisdiction, and how does the platform enforce it rather than rely on people?</p>
 <ul class="q-probes"><li>How would you prove it to a regulator?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Technical enforcement (not policy docs)</strong>: GCP Organisation Policies (<code>constraints/gcp.resourceLocations</code>), VPC Service Controls perimeters (preventing cross-border exfiltration), customer-managed keys (CMEK) pinned to region, and separate Alibaba China org.</li><li><strong>Regulator proof</strong>: export live Terraform state + Org Policy compliance reports + VPC-SC audit logs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-07" data-id="T4-07" data-imp="4" data-diff="M" data-search="T4-07 What is your view on cloud concentration risk for the industry, and what should one bank do about it? Is multi-cloud the answer, or a more expensive problem?">
 <div class="q-meta">
@@ -139,6 +146,7 @@
 </div>
 <p class="q-prompt">What is your view on cloud concentration risk for the industry, and what should one bank do about it?</p>
 <ul class="q-probes"><li>Is multi-cloud the answer, or a more expensive problem?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Concentration risk</strong>: regulators (UK FCA/PRA Critical Third Parties, EU DORA) worry about systemic outages when major banks share one cloud.</li><li><strong>Bank response</strong>: avoid naive active-active multi-cloud for stateful apps (doubles cost &amp; halves reliability); focus instead on <strong>portable data/containers</strong>, <strong>exit plans</strong>, <strong>tested backups outside primary provider</strong>, and isolating critical payment/custody paths.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="gcp">
 <div class="section-header">
@@ -157,6 +165,7 @@
 </div>
 <p class="q-prompt">Zonal, regional, multi-regional and global services. Which services you depend on are global, and why does that matter?</p>
 <ul class="q-probes"><li>Which global dependency worries you most?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Global dependencies</strong>: Cloud IAM, Cloud DNS, Resource Manager, Artifact Registry, Global Load Balancing, and GCP Console/Control Plane.</li><li><strong>Why it matters</strong>: a global IAM or control-plane outage can impact *all* regions simultaneously—breaking naive &#x27;we are multi-region&#x27; assumptions (<strong>IAM</strong> worries me most).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-09" data-id="T4-09" data-imp="3" data-diff="M" data-search="T4-09 GKE: Standard versus Autopilot, regional clusters, node pools, release channels, workload identity, private clusters. How do you take a cluster upgrade without tenant downtime?">
 <div class="q-meta">
@@ -169,6 +178,7 @@
 </div>
 <p class="q-prompt">GKE: Standard versus Autopilot, regional clusters, node pools, release channels, workload identity, private clusters.</p>
 <ul class="q-probes"><li>How do you take a cluster upgrade without tenant downtime?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>GKE design</strong>: <strong>Regional Private GKE Standard</strong> (more control over node sizing/DaemonSets/JVM tuning than Autopilot for heavy integration/platform workloads), Workload Identity, Release Channels (Regular/Rapid for non-prod → Stable for prod).</li><li><strong>Zero-downtime upgrades</strong>: surge upgrades + PodDisruptionBudgets (<code>minAvailable</code>) + multi-AZ topology spread + canary non-prod validation first.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-10" data-id="T4-10" data-imp="2" data-diff="M" data-search="T4-10 Cloud Storage: storage classes, consistency, dual-region replication, object versioning and retention locks, customer-managed keys. What is your replication RPO between regions?">
 <div class="q-meta">
@@ -181,6 +191,7 @@
 </div>
 <p class="q-prompt">Cloud Storage: storage classes, consistency, dual-region replication, object versioning and retention locks, customer-managed keys.</p>
 <ul class="q-probes"><li>What is your replication RPO between regions?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cloud Storage</strong>: Standard for active FRTB/hot data; Nearline/Coldline/Archive via lifecycle rules; strong read-after-write consistency; <strong>Object Versioning + Bucket Retention Lock (WORM)</strong> for 7yr regulatory immutability; <strong>CMEK</strong>.</li><li><strong>Dual-region RPO</strong>: Turbo Replication guarantees <strong>RPO &lt;= 15 min</strong>; default async dual-region is typically minutes.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-11" data-id="T4-11" data-imp="3" data-diff="M" data-search="T4-11 IAM on GCP: service accounts, workload identity federation, organisation policies, VPC Service Controls. What does a service perimeter protect against? How do you find over-privileged service accounts?">
 <div class="q-meta">
@@ -193,6 +204,7 @@
 </div>
 <p class="q-prompt">IAM on GCP: service accounts, workload identity federation, organisation policies, VPC Service Controls. What does a service perimeter protect against?</p>
 <ul class="q-probes"><li>How do you find over-privileged service accounts?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>IAM &amp; VPC-SC</strong>: Workload Identity binds K8s ServiceAccounts to GCP SAs (zero static JSON keys!); <strong>VPC Service Controls</strong> create an identity/network perimeter blocking data exfiltration even if credentials leak.</li><li><strong>Over-privileged SAs</strong>: query GCP <strong>IAM Recommender / Policy Analyzer</strong> regularly and enforce least-privilege CI checks.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-12" data-id="T4-12" data-imp="3" data-diff="M" data-search="T4-12 BigQuery, ClickHouse, or Dataflow over Cloud Storage for analytics. How do the pricing models change the design? A user runs a full scan every minute. Which model hurts more?">
 <div class="q-meta">
@@ -205,6 +217,7 @@
 </div>
 <p class="q-prompt">BigQuery, ClickHouse, or Dataflow over Cloud Storage for analytics. How do the pricing models change the design?</p>
 <ul class="q-probes"><li>A user runs a full scan every minute. Which model hurts more?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pricing models</strong>: <strong>BigQuery</strong> on-demand charges per <strong>TB scanned</strong> (a bad <code>SELECT *</code> every minute explodes bills!); <strong>ClickHouse / GKE</strong> is fixed provisioned capacity; <strong>Dataflow</strong> bills per vCPU/RAM/shuffle GB.</li><li><strong>1-min full-scan user</strong>: hurts BigQuery on-demand massively—cap via BigQuery Reservations/slots, partitioned/clustered views, or serve from ClickHouse.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-13" data-id="T4-13" data-imp="2" data-diff="M" data-search="T4-13 Pub/Sub, Cloud SQL, AlloyDB, Spanner. When would you use each? How does Spanner achieve external consistency? When is Spanner worth its price?">
 <div class="q-meta">
@@ -217,6 +230,7 @@
 </div>
 <p class="q-prompt">Pub/Sub, Cloud SQL, AlloyDB, Spanner. When would you use each? How does Spanner achieve external consistency?</p>
 <ul class="q-probes"><li>When is Spanner worth its price?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Choices</strong>: <strong>Pub/Sub</strong> (simple GCP async messaging), <strong>Cloud SQL</strong> (standard relational), <strong>AlloyDB</strong> (high-perf Postgres-compatible), <strong>Spanner</strong> (globally distributed strongly consistent SQL via <strong>TrueTime</strong> bounded clock uncertainty + Paxos).</li><li><strong>Spanner worth price</strong>: only for global multi-region active-active strong consistency (e.g., global entitlement/ledger core), not single-region OLTP.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-14" data-id="T4-14" data-imp="3" data-diff="H" data-search="T4-14 Quotas and global configuration pushes cause outages. How do you manage quota risk and protect yourself from a provider-side control-plane failure? Which quota has bitten you?">
 <div class="q-meta">
@@ -229,6 +243,7 @@
 </div>
 <p class="q-prompt">Quotas and global configuration pushes cause outages. How do you manage quota risk and protect yourself from a provider-side control-plane failure?</p>
 <ul class="q-probes"><li>Which quota has bitten you?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Quotas &amp; Control-plane risk</strong>: monitor GCP quota utilisation continuously (<code>&gt;75%</code> alerts) before month-end/Dataflow bursts; keep static stability (pre-allocated node headroom/cached tokens) so provider control-plane blips don&#x27;t kill running data planes.</li><li><strong>Common quota traps</strong>: Dataflow regional IP/CPU quotas, Cloud Logging API ingestion quotas, or GCS project QPS.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="alibaba-china">
 <div class="section-header">
@@ -247,6 +262,7 @@
 </div>
 <p class="q-prompt">Why Alibaba Cloud? Which regulations drive it, what runs there and what data crosses the border?</p>
 <ul class="q-probes"><li>What approval is needed to move data out?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Drivers</strong>: China PIPL / Cybersecurity Law / financial data localisation require onshore customer/regulated data to remain inside mainland China.</li><li><strong>Cross-border</strong>: only approved anonymised/aggregated/contracted payloads cross out with formal regulatory/InfoSec data-transfer assessment sign-off.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-16" data-id="T4-16" data-imp="4" data-diff="M" data-search="T4-16 Where does service parity break between GCP and Alibaba Cloud, and how does the platform hide that? What have you had to build yourself there?">
 <div class="q-meta">
@@ -259,6 +275,7 @@
 </div>
 <p class="q-prompt">Where does service parity break between GCP and Alibaba Cloud, and how does the platform hide that?</p>
 <ul class="q-probes"><li>What have you had to build yourself there?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Parity gaps</strong>: no GCP Dataflow, Pub/Sub, or VPC-SC equivalents with identical APIs; differing KMS, IAM, and Terraform provider maturity.</li><li><strong>Hide gaps</strong>: run workloads inside standard <strong>Kubernetes (ACK)</strong> + <strong>Kafka</strong> + <strong>ClickHouse/Object Storage (OSS)</strong> via thin cloud-adapter modules rather than cloud-proprietary serverless services.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-17" data-id="T4-17" data-imp="3" data-diff="M" data-search="T4-17 Operating in mainland China: connectivity, the Guangzhou team, access for staff outside China, differences in the deployment pipeline. Who can access production there, and from where?">
 <div class="q-meta">
@@ -271,6 +288,7 @@
 </div>
 <p class="q-prompt">Operating in mainland China: connectivity, the Guangzhou team, access for staff outside China, differences in the deployment pipeline.</p>
 <ul class="q-probes"><li>Who can access production there, and from where?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>China ops</strong>: Guangzhou team runs local prod ops; strict bastion/PAM/VPN controls govern who outside China may access prod (often restricted/read-only/anonymised); separate CI/CD artifact mirror inside China to avoid Great Firewall flakiness.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-18" data-id="T4-18" data-imp="4" data-diff="H" data-search="T4-18 What is the geopolitical and exit risk of a Chinese cloud provider, and what is the contingency? How long would a move to another provider inside China take?">
 <div class="q-meta">
@@ -283,6 +301,7 @@
 </div>
 <p class="q-prompt">What is the geopolitical and exit risk of a Chinese cloud provider, and what is the contingency?</p>
 <ul class="q-probes"><li>How long would a move to another provider inside China take?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Geopolitical / Exit risk</strong>: sanctions, regulatory shift, or cross-border connectivity disruption.</li><li><strong>Contingency</strong>: keep IaC/K8s/OSS/Kafka standard (no proprietary Alibaba DB lock-in), maintain onshore alternate-provider capability (e.g., Huawei/Tencent Cloud or onshore DC K8s)—honest migration takes <strong>months</strong> due to compliance/networking approvals.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="kubernetes">
 <div class="section-header">
@@ -301,6 +320,7 @@
 </div>
 <p class="q-prompt">Describe the Kubernetes architecture. What happens, step by step, when you apply a Deployment?</p>
 <ul class="q-probes"><li>The API server is unavailable. What still works?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>kubectl apply</code> Deployment flow</strong>: API Server authenticates/validates/persists to <strong>etcd</strong> → <strong>Deployment Controller</strong> creates ReplicaSet → <strong>ReplicaSet Controller</strong> creates Pod objects → <strong>Scheduler</strong> binds Pods to Nodes → <strong>kubelet</strong> pulls image (CRI), sets up network (CNI), mounts volumes (CSI), runs probes.</li><li><strong>API server down</strong>: <strong>static stability</strong>—running pods and kube-proxy/CNI dataplane keep serving existing traffic; scaling, new deployments, and pod rescheduling pause.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-20" data-id="T4-20" data-imp="3" data-diff="M" data-search="T4-20 Requests versus limits, QoS classes, CPU throttling, OOMKilled. Should you set CPU limits? How do you set requests for 8,000 pipelines you did not write?">
 <div class="q-meta">
@@ -313,6 +333,7 @@
 </div>
 <p class="q-prompt">Requests versus limits, QoS classes, CPU throttling, OOMKilled. Should you set CPU limits?</p>
 <ul class="q-probes"><li>How do you set requests for 8,000 pipelines you did not write?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Requests vs Limits</strong>: <code>requests</code> drive scheduling; <code>limits</code> enforce cgroup caps. <strong>Guaranteed</strong> (<code>req == lim</code>), <strong>Burstable</strong>, <strong>BestEffort</strong> (evicted first).</li><li><strong>CPU limits</strong>: avoid tight CPU limits on latency-sensitive services—CFS quota causes severe <strong>CPU throttling</strong> even on idle hosts; set <code>memory request == limit</code> to prevent OOM surprises.</li><li><strong>8,000 pipelines</strong>: size from historical p95 usage + VPA recommendations + tiered T-shirt profiles.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-21" data-id="T4-21" data-imp="3" data-diff="M" data-search="T4-21 Running the JVM in a container: heap sizing, native memory, GC threads against a CPU limit, start-up time. The pod is OOM-killed but the heap is half empty. Why?">
 <div class="q-meta">
@@ -325,6 +346,7 @@
 </div>
 <p class="q-prompt">Running the JVM in a container: heap sizing, native memory, GC threads against a CPU limit, start-up time.</p>
 <ul class="q-probes"><li>The pod is OOM-killed but the heap is half empty. Why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>JVM in K8s</strong>: modern JDKs (<code>UseContainerSupport</code>) size heap via <code>-XX:MaxRAMPercentage</code> (~70–75%), leaving room for <strong>Metaspace, thread stacks, DirectByteBuffers, CodeCache, and native/JNI libs</strong>; size GC threads to container CPU quota.</li><li><strong>OOMKilled with half-empty heap</strong>: native/off-heap memory leak (<code>DirectByteBuffer</code> / Netty, thread explosion, Metaspace growth, or JNI/RocksDB)—inspect with Native Memory Tracking (<code>-XX:NativeMemoryTracking=summary</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-22" data-id="T4-22" data-imp="3" data-diff="M" data-search="T4-22 Horizontal, vertical and cluster autoscaling; event-driven scaling on Kafka lag. Would you scale pipelines to zero? What stops autoscaling amplifying an incident?">
 <div class="q-meta">
@@ -337,6 +359,7 @@
 </div>
 <p class="q-prompt">Horizontal, vertical and cluster autoscaling; event-driven scaling on Kafka lag. Would you scale pipelines to zero?</p>
 <ul class="q-probes"><li>What stops autoscaling amplifying an incident?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Scaling</strong>: HPA (CPU/custom metrics), <strong>KEDA</strong> (scale on Kafka consumer lag), VPA (rightsizing), Cluster Autoscaler/NAP (nodes).</li><li><strong>Scale to zero</strong>: OK for infrequent batch/webhook workers if cold-start fits SLA; <strong>not</strong> for low-latency APIs.</li><li><strong>Prevent incident amplification</strong>: <code>stabilisationWindow</code>, <code>maxReplicas</code> cap, and protecting downstream DB connection pools before scaling pods 10x!</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-23" data-id="T4-23" data-imp="1" data-diff="M" data-search="T4-23 Affinity, topology spread, taints and tolerations, priority and pre-emption, pod disruption budgets. A node drain evicts every replica of a service at once. What was missing?">
 <div class="q-meta">
@@ -349,6 +372,7 @@
 </div>
 <p class="q-prompt">Affinity, topology spread, taints and tolerations, priority and pre-emption, pod disruption budgets.</p>
 <ul class="q-probes"><li>A node drain evicts every replica of a service at once. What was missing?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Scheduling</strong>: <code>topologySpreadConstraints</code> across AZs/nodes, <code>affinity/anti-affinity</code>, <code>taints/tolerations</code> (isolate noisy/batch workloads), <code>PriorityClass</code> (protect tier-0 pods).</li><li><strong>All replicas evicted on drain</strong>: missing <strong><code>PodDisruptionBudget</code> (<code>minAvailable</code> / <code>maxUnavailable</code>)</strong> and/or missing multi-AZ anti-affinity.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-24" data-id="T4-24" data-imp="3" data-diff="M" data-search="T4-24 Liveness, readiness and start-up probes. Describe a misconfiguration that causes a cascading restart. Should a readiness probe check downstream dependencies?">
 <div class="q-meta">
@@ -361,6 +385,7 @@
 </div>
 <p class="q-prompt">Liveness, readiness and start-up probes. Describe a misconfiguration that causes a cascading restart.</p>
 <ul class="q-probes"><li>Should a readiness probe check downstream dependencies?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Probes</strong>: <code>startupProbe</code> (slow JVM boot), <code>livenessProbe</code> (restart deadlocked pod), <code>readinessProbe</code> (remove from Service endpoints).</li><li><strong>Cascading restart trap</strong>: <code>livenessProbe</code> checks a <strong>downstream DB</strong> → DB blips → K8s kills &amp; restarts all app pods → startup storm kills DB further! <strong>Rule</strong>: <code>readiness</code> may check critical immediate dependencies carefully (or circuit-breaker state); <strong><code>liveness</code> must only check process health</strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-25" data-id="T4-25" data-imp="1" data-diff="M" data-search="T4-25 Services, Ingress or Gateway API, network policy, cluster DNS. What DNS problems have you hit? Intermittent five-second DNS delays. What is the cause?">
 <div class="q-meta">
@@ -373,6 +398,7 @@
 </div>
 <p class="q-prompt">Services, Ingress or Gateway API, network policy, cluster DNS. What DNS problems have you hit?</p>
 <ul class="q-probes"><li>Intermittent five-second DNS delays. What is the cause?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cluster DNS 5s delays</strong>: classic Linux <code>conntrack</code> race condition on UDP DNS (<code>AAAA + A</code> parallel lookups colliding in kernel SNAT table) + <code>ndots:5</code> search-path amplification.</li><li><strong>Fix</strong>: deploy <strong>NodeLocal DNSCache</strong> (TCP/local cache), set <code>ndots:2</code> or FQDN trailing dots, and keep connection pooling healthy.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-26" data-id="T4-26" data-imp="3" data-diff="M" data-search="T4-26 Multi-tenancy on Kubernetes: namespaces, quotas, RBAC, network policy, pod security. Namespace per tenant or cluster per tenant? What can a tenant with namespace admin do to its neighbours?">
 <div class="q-meta">
@@ -385,6 +411,7 @@
 </div>
 <p class="q-prompt">Multi-tenancy on Kubernetes: namespaces, quotas, RBAC, network policy, pod security. Namespace per tenant or cluster per tenant?</p>
 <ul class="q-probes"><li>What can a tenant with namespace admin do to its neighbours?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Multi-tenancy</strong>: Namespace-per-tenant with <code>ResourceQuota</code>, <code>LimitRange</code>, strict <code>NetworkPolicy</code> (default deny cross-namespace), <code>PodSecurityStandards</code> (<code>restricted</code>), and OPA/Kyverno policies.</li><li><strong>Namespace vs Cluster</strong>: namespaces work for trusted internal squads; separate <strong>clusters</strong> when compliance/China residency or hostile/untrusted blast radius demands hard kernel/control-plane isolation.</li><li><strong>Namespace admin risk</strong>: can exhaust shared node IOPS/network/API-server rate limits unless cluster-level quotas &amp; policies constrain them.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-27" data-id="T4-27" data-imp="3" data-diff="M" data-search="T4-27 Would you run Kafka or ClickHouse on Kubernetes with an operator? What are the risks? A node dies with a broker&#x27;s disk attached. What happens?">
 <div class="q-meta">
@@ -397,6 +424,7 @@
 </div>
 <p class="q-prompt">Would you run Kafka or ClickHouse on Kubernetes with an operator? What are the risks?</p>
 <ul class="q-probes"><li>A node dies with a broker&#x27;s disk attached. What happens?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Stateful on K8s</strong>: mature operators (Strimzi for Kafka, Altinity for ClickHouse) automate rolling restarts and upgrades, <strong>risks</strong> = storage/PV AZ affinity, kernel/page-cache contention, and operator upgrade bugs.</li><li><strong>Node dies with broker disk</strong>: if using local NVMe, data is lost and a new pod rebuilds from ISR; if using regional/zonal persistent disk (<code>PD</code>), pod must reschedule in the *same AZ* to reattach.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-28" data-id="T4-28" data-imp="3" data-diff="M" data-search="T4-28 Rolling updates, surge and unavailable settings, progressive delivery, GitOps. Helm or Kustomize? How do you roll back a bad configuration that has already synced everywhere?">
 <div class="q-meta">
@@ -409,6 +437,7 @@
 </div>
 <p class="q-prompt">Rolling updates, surge and unavailable settings, progressive delivery, GitOps. Helm or Kustomize?</p>
 <ul class="q-probes"><li>How do you roll back a bad configuration that has already synced everywhere?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>GitOps (ArgoCD/Flux)</strong>: declarative sync + drift detection; <strong>Kustomize</strong> (clean overlays without template soup) vs <strong>Helm</strong> (good for packaged third-party charts).</li><li><strong>Bad config synced everywhere</strong>: <code>git revert</code> the commit (GitOps heals forward cleanly) + progressive ring promotion (<code>dev → canary → prod-1 → prod-all</code>) stops bad config before reaching everywhere.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-29" data-id="T4-29" data-imp="3" data-diff="M" data-search="T4-29 Cluster upgrades across three Kubernetes flavours with 12 tenants: API deprecations, node rotation, testing, rollback. A tenant uses a removed API. Who fixes it, and who can block the upgrade?">
 <div class="q-meta">
@@ -421,6 +450,7 @@
 </div>
 <p class="q-prompt">Cluster upgrades across three Kubernetes flavours with 12 tenants: API deprecations, node rotation, testing, rollback.</p>
 <ul class="q-probes"><li>A tenant uses a removed API. Who fixes it, and who can block the upgrade?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Upgrades across 3 K8s flavours</strong>: run <strong><code>pluto</code> / <code>kubent</code></strong> in CI to block deprecated APIs months ahead, test upgrades in staging with synthetic tenant workloads, drain/rotate node pools with PDBs, and define a clear deprecation deadline—no single tenant can block security/EOL upgrades indefinitely.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-30" data-id="T4-30" data-imp="2" data-diff="M" data-search="T4-30 Secrets: native secrets, external secret stores, rotation without restarts. A secret leaks into a log. What is the procedure?">
 <div class="q-meta">
@@ -433,6 +463,7 @@
 </div>
 <p class="q-prompt">Secrets: native secrets, external secret stores, rotation without restarts.</p>
 <ul class="q-probes"><li>A secret leaks into a log. What is the procedure?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Secrets</strong>: External Secrets Operator / CSI Driver pulling from Vault or GCP Secret Manager (never commit plain K8s secrets to Git); reload/rotate via short-lived Workload Identity tokens or zero-downtime secret watcher.</li><li><strong>Secret leaked in log</strong>: <strong>revoke &amp; rotate immediately</strong> → purge/expire affected log indices → trace source &amp; add regex scrubbing/pre-commit secret scanning (<code>gitleaks</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-31" data-id="T4-31" data-imp="2" data-diff="H" data-search="T4-31 Pods are running and ready, but p99 latency tripled after a node-pool change. How do you debug it? It turns out to be CPU throttling. How could you have seen that sooner?">
 <div class="q-meta">
@@ -445,6 +476,7 @@
 </div>
 <p class="q-prompt">Pods are running and ready, but p99 latency tripled after a node-pool change. How do you debug it?</p>
 <ul class="q-probes"><li>It turns out to be CPU throttling. How could you have seen that sooner?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>p99 tripled after node-pool change</strong>: compare CPU/arch/kernel/NUMA/network NIC of new node type, check <code>cfs_throttled_periods_total</code>, <code>container_cpu_cfs_throttled_seconds_total</code>, JVM GC pause times, and <code>runqueue</code> latency.</li><li><strong>See CPU throttling sooner</strong>: alert on CPU throttling %, remove arbitrary CPU limits on latency services, or adjust JVM <code>-XX:ActiveProcessorCount</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-32" data-id="T4-32" data-imp="2" data-diff="M" data-search="T4-32 Operators and custom resources. Would you model a pipeline as a custom resource? What do you gain over a deployment template, and what do you take on?">
 <div class="q-meta">
@@ -457,6 +489,7 @@
 </div>
 <p class="q-prompt">Operators and custom resources. Would you model a pipeline as a custom resource?</p>
 <ul class="q-probes"><li>What do you gain over a deployment template, and what do you take on?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pipeline as CRD</strong>: gains native <code>kubectl</code>/GitOps status, reconciliation loops, and clean declarative API; takes on operator lifecycle maintenance, webhook availability risk, and CRD versioning complexity—worth it only at high scale (e.g., 8,000 pipelines) with strong Go/operator skills.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-33" data-id="T4-33" data-imp="3" data-diff="M" data-search="T4-33 On-premises Kubernetes: who runs it, what are the capacity lead times and how does it differ from a managed service? How long to add capacity, and how do you plan around that?">
 <div class="q-meta">
@@ -469,6 +502,7 @@
 </div>
 <p class="q-prompt">On-premises Kubernetes: who runs it, what are the capacity lead times and how does it differ from a managed service?</p>
 <ul class="q-probes"><li>How long to add capacity, and how do you plan around that?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>On-prem K8s</strong>: managed internally (OpenShift/Rancher/vanilla), hardware procurement &amp; rack/network lead times take <strong>months</strong> (vs minutes in GCP)—must forecast capacity 6–12 months ahead, reserve month-end peak buffers, and offload elastic bursts to cloud.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-34" data-id="T4-34" data-imp="2" data-diff="M" data-search="T4-34 A pod is stuck in CrashLoopBackOff only in one region. Walk me through it. The logs are empty. Now what?">
 <div class="q-meta">
@@ -481,6 +515,7 @@
 </div>
 <p class="q-prompt">A pod is stuck in CrashLoopBackOff only in one region. Walk me through it.</p>
 <ul class="q-probes"><li>The logs are empty. Now what?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Single-region CrashLoopBackOff</strong>: check <code>kubectl describe pod</code> (exit code <code>137</code> OOM vs <code>1</code> app error, probe timing, missing region-specific ConfigMap/Secret/IAM permission, or regional endpoint/firewall block).</li><li><strong>Empty logs</strong>: inspect <code>kubectl logs --previous</code>, check container entrypoint/binary arch mismatch (<code>arm64</code> vs <code>amd64</code>), or immediate OOM kill before stdout flushes.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="finops">
 <div class="section-header">
@@ -499,6 +534,7 @@
 </div>
 <p class="q-prompt">How do you manage a USD 3m infrastructure budget: visibility, allocation, forecasting, anomaly detection?</p>
 <ul class="q-probes"><li>How early do you see an overspend?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>$3m budget governance</strong>: enforce 100% labelling (<code>tenant, app, env, owner</code>), daily automated cost ingestion + showback dashboards, rolling quarterly forecasts, and automated <strong>daily anomaly alerts</strong> (catch runaway Dataflow/BigQuery/egress within 24 hours, not on next month&#x27;s invoice).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-36" data-id="T4-36" data-imp="3" data-diff="M" data-search="T4-36 Rightsizing, commitments, spot capacity, autoscaling, storage tiering, log volume, egress. Which lever gave you the most? Which lever did you avoid because of resilience risk?">
 <div class="q-meta">
@@ -511,6 +547,7 @@
 </div>
 <p class="q-prompt">Rightsizing, commitments, spot capacity, autoscaling, storage tiering, log volume, egress. Which lever gave you the most?</p>
 <ul class="q-probes"><li>Which lever did you avoid because of resilience risk?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Biggest levers</strong>: (1) <strong>Idle infra &amp; legacy retirement</strong>, (2) <strong>Pod consolidation &amp; rightsizing</strong>, (3) <strong>Log volume trimming</strong>, (4) <strong>Committed Use Discounts (CUDs)</strong> on steady baseline + storage tiering.</li><li><strong>Avoided for risk</strong>: putting stateful/tier-0 latency services on <strong>preemptible/spot VMs</strong> or cutting multi-AZ redundancy.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-37" data-id="T4-37" data-imp="4" data-diff="M" data-search="T4-37 Do you know your unit cost — per pipeline, per tenant, per report? How has it moved over two years?">
 <div class="q-meta">
@@ -523,6 +560,7 @@
 </div>
 <p class="q-prompt">Do you know your unit cost — per pipeline, per tenant, per report?</p>
 <ul class="q-probes"><li>How has it moved over two years?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Unit economics</strong>: track <code>$/pipeline/month</code>, <code>$/TB processed</code>, and <code>$/client report</code>—drives meaningful efficiency conversations rather than raw cloud spend panic, showing steady reduction over two years ($1.26m savings).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-38" data-id="T4-38" data-imp="4" data-diff="H" data-search="T4-38 Finance wants 20% off infrastructure next year without adding risk. What is your plan? What would you refuse to cut?">
 <div class="q-meta">
@@ -535,6 +573,7 @@
 </div>
 <p class="q-prompt">Finance wants 20% off infrastructure next year without adding risk. What is your plan?</p>
 <ul class="q-probes"><li>What would you refuse to cut?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>20% cut plan</strong>: target unused pipelines, over-allocated pod requests, un-committed on-demand compute (apply CUDs), excessive log/trace retention, and cross-region egress.</li><li><strong>Refuse to cut</strong>: DR backup/restore testing, multi-AZ HA for tier-0 services, security patching/scanning, and essential monitoring.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-39" data-id="T4-39" data-imp="4" data-diff="M" data-search="T4-39 How do you stop engineers treating cloud as free? Do teams see their own bill?">
 <div class="q-meta">
@@ -547,6 +586,7 @@
 </div>
 <p class="q-prompt">How do you stop engineers treating cloud as free?</p>
 <ul class="q-probes"><li>Do teams see their own bill?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cost awareness</strong>: embed cost impact in PR/design reviews, show every squad their monthly infra bill alongside DORA/SLO metrics, and celebrate FinOps wins just like feature launches.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="resilience-dr">
 <div class="section-header">
@@ -565,6 +605,7 @@
 </div>
 <p class="q-prompt">Define RTO, RPO, MTTR. Three dependencies at 99.9% in series — what is your availability?</p>
 <ul class="q-probes"><li>What recovery time have you demonstrated, as opposed to documented?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Definitions</strong>: <strong>RTO</strong> (max tolerable downtime), <strong>RPO</strong> (max tolerable data loss), <strong>MTTR</strong> (mean time to restore).</li><li><strong>Three 99.9% dependencies in series</strong>: <code>0.999^3 ≈ 99.7%</code> (~26 hours downtime/yr, far worse than three nines!).</li><li><strong>Demonstrated vs documented</strong>: only counts what was timed in a real restore/failover drill.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-41" data-id="T4-41" data-imp="4" data-diff="M" data-search="T4-41 Backup and restore, pilot light, warm standby, active-passive, active-active. Which do you use for each of your platforms and why? Which platform&#x27;s DR are you least confident in?">
 <div class="q-meta">
@@ -577,6 +618,7 @@
 </div>
 <p class="q-prompt">Backup and restore, pilot light, warm standby, active-passive, active-active. Which do you use for each of your platforms and why?</p>
 <ul class="q-probes"><li>Which platform&#x27;s DR are you least confident in?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>DR tiers</strong>: <strong>Active-Active</strong> (tier-0 low-RTO APIs/messaging where cost is justified), <strong>Active-Passive / Warm Standby</strong> (core custody ODS/Unity regional clusters), <strong>Pilot Light / Backup-Restore</strong> (internal reporting/batch/dev).</li><li><strong>Least confident</strong>: whichever platform hasn&#x27;t executed a live end-to-end failover with real production load in the last 6–12 months.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-42" data-id="T4-42" data-imp="5" data-diff="H" data-search="T4-42 The GCP resilience review: what was the scope and method? How did you assess that many teams quickly and consistently? What did the October outage actually affect, for how long and with what client impact? What are the three systemic findings? What did you recommend, what does it cost and who owns delivery? Which recommendation was rejected and why?">
 <div class="q-meta">
@@ -589,6 +631,7 @@
 </div>
 <p class="q-prompt">The GCP resilience review: what was the scope and method? How did you assess that many teams quickly and consistently?</p>
 <ul class="q-probes"><li>What did the October outage actually affect, for how long and with what client impact?</li><li>What are the three systemic findings?</li><li>What did you recommend, what does it cost and who owns delivery?</li><li>Which recommendation was rejected and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>GCP Resilience Review</strong>: rapid structured questionnaire + deep-dive architecture/evidence interviews across Securities Services critical platforms after October 2026 outage.</li><li><strong>Systemic findings</strong>: (1) hidden <strong>global control-plane/IAM/DNS dependencies</strong> breaking &#x27;multi-region&#x27; assumptions, (2) gap between <strong>documented vs tested DR</strong>, (3) <strong>coupled monitoring/CI/CD</strong> hosted in the same failure domain.</li><li><strong>Outputs</strong>: prioritised remediation roadmap with owners, cost tiers, and clear executive trade-offs (e.g., rejecting ultra-expensive active-multi-cloud where warm standby/static stability sufficed).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-43" data-id="T4-43" data-imp="5" data-diff="H" data-search="T4-43 Single region, multi-region or multi-cloud for important business services? A regional outage and a global control-plane outage are different. Multi-region does not save you from the second — what does? What does that cost, and who should pay?">
 <div class="q-meta">
@@ -601,6 +644,7 @@
 </div>
 <p class="q-prompt">Single region, multi-region or multi-cloud for important business services? A regional outage and a global control-plane outage are different. Multi-region does not save you from the second — what does?</p>
 <ul class="q-probes"><li>What does that cost, and who should pay?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Regional vs Global control plane</strong>: multi-region protects against a regional outage, <strong>not</strong> a global IAM/DNS/API push outage.</li><li><strong>What saves you</strong>: <strong>static stability</strong> (data plane keeps running with cached credentials/routing), <strong>out-of-band break-glass access/runbooks</strong>, and <strong>off-provider immutable backups</strong>—funded explicitly per tier-0 Important Business Service tolerance.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-44" data-id="T4-44" data-imp="4" data-diff="M" data-search="T4-44 If you cannot deploy, scale or change configuration for six hours, what keeps running? What about autoscaling and certificate renewal during that window?">
 <div class="q-meta">
@@ -613,6 +657,7 @@
 </div>
 <p class="q-prompt">If you cannot deploy, scale or change configuration for six hours, what keeps running?</p>
 <ul class="q-probes"><li>What about autoscaling and certificate renewal during that window?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>6-hour control-plane freeze</strong>: static workloads, running K8s pods, and existing Kafka traffic keep flowing if pre-provisioned with headroom; <strong>autoscaling (new node provisioning), new deployments, and automated ACME/short-lived cert renewals</strong> may stall—mitigate with &gt;30-day cert renewal windows and pre-peak capacity buffers.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-45" data-id="T4-45" data-imp="3" data-diff="M" data-search="T4-45 How do you find hidden dependencies — identity, DNS, key management, the artifact registry, CI/CD, even the monitoring that runs in the same cloud? Which hidden dependency surprised people in your review?">
 <div class="q-meta">
@@ -625,6 +670,7 @@
 </div>
 <p class="q-prompt">How do you find hidden dependencies — identity, DNS, key management, the artifact registry, CI/CD, even the monitoring that runs in the same cloud?</p>
 <ul class="q-probes"><li>Which hidden dependency surprised people in your review?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Discover hidden dependencies</strong>: map runtime call graphs + build/deploy chains + auth/KMS/DNS/Artifact Registry/observability planes, then test by blackholing control/cloud endpoints in staging.</li><li><strong>Surprise</strong>: teams assuming &#x27;multi-region&#x27; failed to realise their CI/CD, container registry, secret manager, or monitoring lived in the single failed region/account.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-46" data-id="T4-46" data-imp="4" data-diff="M" data-search="T4-46 How does your review map to regulatory expectations: important business services, impact tolerances, severe but plausible scenarios, third-party and critical-third-party rules, DORA? Which important business services depend on your platforms?">
 <div class="q-meta">
@@ -637,6 +683,7 @@
 </div>
 <p class="q-prompt">How does your review map to regulatory expectations: important business services, impact tolerances, severe but plausible scenarios, third-party and critical-third-party rules, DORA?</p>
 <ul class="q-probes"><li>Which important business services depend on your platforms?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Regulatory mapping (FCA/PRA &amp; DORA)</strong>: anchor every tech component to <strong>Important Business Services (IBS)</strong> (e.g., Custody Settlement, Client Reporting, NAV/Valuations), define <strong>Impact Tolerances</strong>, test <strong>severe-but-plausible</strong> scenarios (regional loss, cyber wipe, 3rd-party provider outage), and prove recovery within tolerance.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-47" data-id="T4-47" data-imp="4" data-diff="H" data-search="T4-47 Is a stressed exit from a cloud provider realistic? What would you tell the regulator? What is the honest timescale?">
 <div class="q-meta">
@@ -649,6 +696,7 @@
 </div>
 <p class="q-prompt">Is a stressed exit from a cloud provider realistic? What would you tell the regulator?</p>
 <ul class="q-probes"><li>What is the honest timescale?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Stressed cloud exit</strong>: an instant live hot-swap to another hyperscaler in weeks is <strong>not realistic</strong> for complex managed estates—be honest with regulators: focus on <strong>portable data/containers</strong>, <strong>escrowed backups</strong>, and an honest <strong>6–18 month</strong> phased exit capability for critical services.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-48" data-id="T4-48" data-imp="4" data-diff="M" data-search="T4-48 How often do you test DR, and how real is the test? What did the last one find? Was production traffic actually served from the secondary?">
 <div class="q-meta">
@@ -661,6 +709,7 @@
 </div>
 <p class="q-prompt">How often do you test DR, and how real is the test? What did the last one find?</p>
 <ul class="q-probes"><li>Was production traffic actually served from the secondary?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Real DR testing</strong>: quarterly/semi-annual exercises—highest confidence comes from <strong>serving real production traffic from the secondary site</strong> (or shadow-prod failover) rather than isolated Sunday ping tests; always log &amp; remediate every failure found.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-49" data-id="T4-49" data-imp="4" data-diff="M" data-search="T4-49 Corrupt data replicates to the DR site as faithfully as good data. How do you recover? How do you prove restores work? How far back can you restore, and how long does it take?">
 <div class="q-meta">
@@ -673,6 +722,7 @@
 </div>
 <p class="q-prompt">Corrupt data replicates to the DR site as faithfully as good data. How do you recover? How do you prove restores work?</p>
 <ul class="q-probes"><li>How far back can you restore, and how long does it take?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Logical corruption recovery</strong>: replication copies corruption instantly—defend with <strong>immutable point-in-time snapshots / WORM Object Lock backups</strong> + Kafka replay offsets.</li><li><strong>Prove restores</strong>: automate scheduled restore drills into an isolated sandbox and verify row counts, checksums, and app boot time (recording actual RTO).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-50" data-id="T4-50" data-imp="4" data-diff="M" data-search="T4-50 Chaos engineering and game days in a bank. What is allowed in production and what have you run? What would you like to run and are not allowed to?">
 <div class="q-meta">
@@ -685,6 +735,7 @@
 </div>
 <p class="q-prompt">Chaos engineering and game days in a bank. What is allowed in production and what have you run?</p>
 <ul class="q-probes"><li>What would you like to run and are not allowed to?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bank Chaos Engineering</strong>: start in prod-like staging (pod kills, AZ blackholes, latency injection, DB failover); in <strong>production</strong>, run tightly scoped, automated blast-radius-bounded drills (single-pod/single-AZ drain during safe windows with instant abort)—avoid uncontrolled prod corruption or peak-settlement-window experiments.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-51" data-id="T4-51" data-imp="5" data-diff="H" data-search="T4-51 A regional outage starts at 06:30 London time on month-end. You are incident lead for Unity. Talk me through the first hour. At what point do you invoke failover, and who authorises it?">
 <div class="q-meta">
@@ -697,6 +748,7 @@
 </div>
 <p class="q-prompt">A regional outage starts at 06:30 London time on month-end. You are incident lead for Unity. Talk me through the first hour.</p>
 <ul class="q-probes"><li>At what point do you invoke failover, and who authorises it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>06:30 London month-end regional outage</strong>: (1) Confirm regional provider outage vs app issue in first 5–10 mins; (2) Establish P1 bridge (Tech + Ops + Comms); (3) Check automated static stability / secondary health &amp; RPO lag; (4) If provider ETA exceeds tolerance or cut-off is threatened (~15–20 mins), execute <strong>pre-authorised failover decision</strong> (Incident Commander + Business/Ops lead sign-off); (5) Verify data integrity &amp; notify clients.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-52" data-id="T4-52" data-imp="4" data-diff="M" data-search="T4-52 Resilience costs money. How do you tier services and decide which get active-active? Who decides the tier — technology or the business?">
 <div class="q-meta">
@@ -709,6 +761,7 @@
 </div>
 <p class="q-prompt">Resilience costs money. How do you tier services and decide which get active-active?</p>
 <ul class="q-probes"><li>Who decides the tier — technology or the business?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Service tiering</strong>: <strong>Business owns the Impact Tolerance / Tier</strong> (Platinum/Gold/Silver) based on client/regulatory harm; <strong>Technology prices the architecture</strong> (<code>active-active</code> vs <code>active-passive</code> vs <code>restore</code>) so Business makes an informed cost-vs-risk call.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-53" data-id="T4-53" data-imp="4" data-diff="M" data-search="T4-53 What is the role of Operations and manual workarounds in resilience? When were the manual procedures last rehearsed?">
 <div class="q-meta">
@@ -721,6 +774,7 @@
 </div>
 <p class="q-prompt">What is the role of Operations and manual workarounds in resilience?</p>
 <ul class="q-probes"><li>When were the manual procedures last rehearsed?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Manual workarounds</strong>: Ops fallback (manual SWIFT/settlement instructions, contingency client notifications) bridges tech recovery gaps—only valid if <strong>rehearsed semi-annually</strong> with current contact lists and data exports.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="sre-incidents">
 <div class="section-header">
@@ -739,6 +793,7 @@
 </div>
 <p class="q-prompt">SLI, SLO, SLA, error budget. Define an SLO for client report delivery and one for a Unity pipeline.</p>
 <ul class="q-probes"><li>What happens when the error budget is exhausted?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Definitions</strong>: <strong>SLI</strong> (measured ratio, e.g., <code>% reports delivered before 07:00</code>), <strong>SLO</strong> (internal target, e.g., <code>99.9%</code> monthly), <strong>SLA</strong> (external contractual penalty).</li><li><strong>Unity SLO</strong>: <code>&gt;= 99.95%</code> pipelines starting within 2 mins of schedule &amp; completing inside SLA.</li><li><strong>Budget exhausted</strong>: pause non-reliability feature deploys and focus 100% on stability fixes until budget recovers.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-55" data-id="T4-55" data-imp="5" data-diff="H" data-search="T4-55 How is a major incident run: roles, communication, severity, escalation? What is your own role during a P1? When do you take over from your lead, and when do you stay out?">
 <div class="q-meta">
@@ -751,6 +806,7 @@
 </div>
 <p class="q-prompt">How is a major incident run: roles, communication, severity, escalation? What is your own role during a P1?</p>
 <ul class="q-probes"><li>When do you take over from your lead, and when do you stay out?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Major incident roles</strong>: <strong>Incident Commander (IC)</strong> runs coordination &amp; decisions, <strong>Tech Lead</strong> drives diagnosis/fix, <strong>Comms Lead</strong> updates execs/Ops/clients, <strong>Scribe</strong> logs timeline.</li><li><strong>My role as Head</strong>: unblock escalations, handle exec/MD/regulator comms, and stay <strong>out</strong> of keyboard-level debugging unless the IC is overwhelmed or a strategic trade-off (like regional failover) is needed.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-56" data-id="T4-56" data-imp="5" data-diff="H" data-search="T4-56 How do you run a blameless post-incident review and make sure the actions are done? Name one that changed your architecture. What proportion of actions close on time?">
 <div class="q-meta">
@@ -763,6 +819,7 @@
 </div>
 <p class="q-prompt">How do you run a blameless post-incident review and make sure the actions are done? Name one that changed your architecture.</p>
 <ul class="q-probes"><li>What proportion of actions close on time?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Blameless PIR</strong>: timeline of facts → contributing systemic factors (not &#x27;who clicked wrong&#x27;) → concrete preventive actions (engineering fixes, not &#x27;be more careful&#x27;) with named owners &amp; due dates.</li><li><strong>Action closure</strong>: review overdue PIR actions weekly in leadership ops review; block new feature work on repeat-incident services until actions close.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-57" data-id="T4-57" data-imp="5" data-diff="H" data-search="T4-57 Mechanically, how did you run the CDW stability programme: cadence, tracking, prioritisation, exit criteria? How did you decide it was finished?">
 <div class="q-meta">
@@ -775,6 +832,7 @@
 </div>
 <p class="q-prompt">Mechanically, how did you run the CDW stability programme: cadence, tracking, prioritisation, exit criteria?</p>
 <ul class="q-probes"><li>How did you decide it was finished?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>CDW stability mechanics</strong>: weekly war-room cadence reviewing Pareto of incidents &amp; client queries, dedicated capacity ring-fence for top root causes (DB tuning, IBM fixes, monitoring), tracked burn-down, and clear <strong>exit criteria</strong> (sustained 1–2 incidents/mo over 2+ quarters with handed-over BAU SLOs).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-58" data-id="T4-58" data-imp="3" data-diff="M" data-search="T4-58 Toil and on-call health across four locations. What does your follow-the-sun model look like? How many out-of-hours pages per engineer per week?">
 <div class="q-meta">
@@ -787,6 +845,7 @@
 </div>
 <p class="q-prompt">Toil and on-call health across four locations. What does your follow-the-sun model look like?</p>
 <ul class="q-probes"><li>How many out-of-hours pages per engineer per week?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Follow-the-sun</strong>: HK/Guangzhou → Pune → London handovers with explicit 30-min overlap, shared incident/queue boards, and clear escalation rules.</li><li><strong>On-call health</strong>: track <strong>pages per engineer per week</strong> (target &lt;2 actionable out-of-hours pages), eliminate noisy non-actionable alerts, and give comp/recovery time after heavy P1 nights.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-59" data-id="T4-59" data-imp="4" data-diff="M" data-search="T4-59 Change is the top cause of incidents. Are change freezes a good idea? What happens in the first week after a freeze lifts?">
 <div class="q-meta">
@@ -799,6 +858,7 @@
 </div>
 <p class="q-prompt">Change is the top cause of incidents. Are change freezes a good idea?</p>
 <ul class="q-probes"><li>What happens in the first week after a freeze lifts?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Change freezes</strong>: justified only for high-risk peak windows (year-end freeze / regulatory cutover), <strong>bad as a permanent crutch</strong>—causes huge batch-size release queues that explode into incidents the week the freeze lifts. Better: small frequent automated changes with progressive canary rollout.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-60" data-id="T4-60" data-imp="4" data-diff="H" data-search="T4-60 When incident count is your KPI, how do you keep reporting honest? Have you ever reclassified an incident downwards?">
 <div class="q-meta">
@@ -811,6 +871,7 @@
 </div>
 <p class="q-prompt">When incident count is your KPI, how do you keep reporting honest?</p>
 <ul class="q-probes"><li>Have you ever reclassified an incident downwards?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Prevent KPI gaming (Goodhart&#x27;s Law)</strong>: audit severity classifications independently, pair incident count with <strong>client-impact minutes</strong>, <strong>SLO burn</strong>, and <strong>escaped defects</strong>, and reward teams for raising near-misses honestly rather than downgrading P2s to P3s.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-61" data-id="T4-61" data-imp="4" data-diff="M" data-search="T4-61 How do you decide between fixing forward and rolling back? Who makes the call at 2 a.m.?">
 <div class="q-meta">
@@ -823,6 +884,7 @@
 </div>
 <p class="q-prompt">How do you decide between fixing forward and rolling back?</p>
 <ul class="q-probes"><li>Who makes the call at 2 a.m.?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Fix forward vs Rollback</strong>: <strong>default to immediate rollback</strong> whenever customer impact is active and rollback is safe (reversible DB/code); <strong>fix forward</strong> only when rollback is impossible (destructive schema/data state) or the root cause + 1-line fix is 100% certain and faster.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="observability">
 <div class="section-header">
@@ -841,6 +903,7 @@
 </div>
 <p class="q-prompt">Metrics, logs and traces. What is on the Unity dashboard you personally look at?</p>
 <ul class="q-probes"><li>What is missing from it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Unity Exec Dashboard</strong>: (1) Active P1/P2s &amp; SLO error-budget burn across tenants, (2) Pipeline success rate &amp; SLA lateness by region (GCP/Alibaba/on-prem), (3) Kafka consumer lag &amp; DLQ age, (4) Daily Cloud/K8s spend anomaly.</li><li><strong>Missing</strong>: often end-to-end <strong>business freshness/completeness</strong> vs upstream external cut-offs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-63" data-id="T4-63" data-imp="3" data-diff="M" data-search="T4-63 Symptom alerts versus cause alerts, burn-rate alerts, alert fatigue. How exactly did better alerting reduce incidents? What share of pages needed a human to act?">
 <div class="q-meta">
@@ -853,6 +916,7 @@
 </div>
 <p class="q-prompt">Symptom alerts versus cause alerts, burn-rate alerts, alert fatigue. How exactly did better alerting reduce incidents?</p>
 <ul class="q-probes"><li>What share of pages needed a human to act?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Symptom vs Cause</strong>: page humans <strong>only on symptoms threatening user/SLA SLOs</strong> (multi-window <strong>burn-rate alerts</strong>), not transient CPU spikes.</li><li><strong>How it reduced incidents</strong>: eliminated alert fatigue so real warnings got immediate attention before cascading into client-facing P1s.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-64" data-id="T4-64" data-imp="3" data-diff="M" data-search="T4-64 OpenTelemetry: context propagation across asynchronous boundaries, sampling, cardinality and cost. What does observability cost as a share of infrastructure?">
 <div class="q-meta">
@@ -865,6 +929,7 @@
 </div>
 <p class="q-prompt">OpenTelemetry: context propagation across asynchronous boundaries, sampling, cardinality and cost.</p>
 <ul class="q-probes"><li>What does observability cost as a share of infrastructure?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>OpenTelemetry</strong>: propagate <code>traceparent</code> across HTTP, Kafka headers, and async pools; avoid <strong>high-cardinality labels</strong> (<code>user_id</code>, <code>trade_id</code>, <code>uuid</code>) in Prometheus metrics (explode RAM/cost—put those in structured logs/traces!); keep observability spend ~5–10% of infra.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-65" data-id="T4-65" data-imp="4" data-diff="M" data-search="T4-65 Business-level observability: how do you detect a late or incomplete data feed before the client does? Give an example where you caught it first.">
 <div class="q-meta">
@@ -877,6 +942,7 @@
 </div>
 <p class="q-prompt">Business-level observability: how do you detect a late or incomplete data feed before the client does?</p>
 <ul class="q-probes"><li>Give an example where you caught it first.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Business observability</strong>: track expected-vs-actual feed arrival windows, row-count anomalies (<code>-30%</code> vs 30-day rolling day-of-week), and stale timestamp watermarks—alerting Ops <strong>before</strong> market open or client portal login.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-66" data-id="T4-66" data-imp="3" data-diff="M" data-search="T4-66 Log cost, retention, structure and personal data in logs. How do you find personal data that is already in the logs?">
 <div class="q-meta">
@@ -889,6 +955,7 @@
 </div>
 <p class="q-prompt">Log cost, retention, structure and personal data in logs.</p>
 <ul class="q-probes"><li>How do you find personal data that is already in the logs?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Logs</strong>: enforce structured JSON with dynamic log levels, short hot retention + cheap cold archive, and strict <strong>PII redaction</strong> at SDK/collector layer.</li><li><strong>PII already in logs</strong>: run automated DLP scanner over log buckets → purge affected indices/partitions → patch emitter immediately.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-67" data-id="T4-67" data-imp="3" data-diff="M" data-search="T4-67 What is your tooling, and what would you change? How many tools, and how many do engineers actually open?">
 <div class="q-meta">
@@ -901,6 +968,7 @@
 </div>
 <p class="q-prompt">What is your tooling, and what would you change?</p>
 <ul class="q-probes"><li>How many tools, and how many do engineers actually open?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Tooling</strong>: consolidate fragmented dashboards onto one standard stack (e.g., Prometheus/Grafana + OpenTelemetry + central log platform) so engineers actually use 1–2 tools during a P1 instead of juggling 6.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-68" data-id="T4-68" data-imp="4" data-diff="M" data-search="T4-68 AI in operations: anomaly detection, incident summarisation, automated remediation. What is real today? Would you let it act in production unattended?">
 <div class="q-meta">
@@ -913,6 +981,7 @@
 </div>
 <p class="q-prompt">AI in operations: anomaly detection, incident summarisation, automated remediation. What is real today?</p>
 <ul class="q-probes"><li>Would you let it act in production unattended?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>AI in Ops today</strong>: genuinely strong at <strong>correlating noisy alerts, summarising P1 chat timelines, and surfacing similar past incidents</strong>.</li><li><strong>Unattended prod actions</strong>: allow <strong>safe, reversible</strong> automation (auto-scaling, pod restart, traffic drain) via deterministic runbooks; require <strong>human sign-off</strong> for stateful failover, data mutations, or config rollbacks.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="networking-perf">
 <div class="section-header">
@@ -931,6 +1000,7 @@
 </div>
 <p class="q-prompt">Walk through a TLS handshake and mutual TLS. How do you prevent a certificate-expiry outage?</p>
 <ul class="q-probes"><li>Has a certificate expiry ever caused you an outage?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>TLS &amp; mTLS</strong>: TCP handshake → TLS ClientHello/ServerHello → key exchange (ECDHE) + server cert verification (plus client cert verification in <strong>mTLS</strong>) → symmetric encrypted session.</li><li><strong>Prevent cert expiry</strong>: automate renewal via <code>cert-manager</code> / ACME / short-lived workload identity certs + alert at 30/14/7 days remaining.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-70" data-id="T4-70" data-imp="3" data-diff="M" data-search="T4-70 Why do averages lie? Explain tail latency amplification and coordinated omission. Which percentile do you alert on, and why?">
 <div class="q-meta">
@@ -943,6 +1013,7 @@
 </div>
 <p class="q-prompt">Why do averages lie? Explain tail latency amplification and coordinated omission.</p>
 <ul class="q-probes"><li>Which percentile do you alert on, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why averages lie</strong>: 99 fast calls (10 ms) + 1 slow call (10 s) = 110 ms average, hiding severe pain; <strong>tail latency amplification</strong> means 10 parallel microservice calls hit the p99 slow node ~10% of the time; <strong>coordinated omission</strong> occurs when load generators pause during stalls instead of recording true queued wait time.</li><li><strong>Alert on</strong>: <strong>p95 / p99</strong> (plus error-budget burn).</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-71" data-id="T4-71" data-imp="3" data-diff="M" data-search="T4-71 Your release gate requires performance evidence. What counts as acceptable evidence? Who checks the evidence, and have you rejected any?">
 <div class="q-meta">
@@ -955,6 +1026,7 @@
 </div>
 <p class="q-prompt">Your release gate requires performance evidence. What counts as acceptable evidence?</p>
 <ul class="q-probes"><li>Who checks the evidence, and have you rejected any?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Release perf evidence</strong>: automated load test at 2x expected peak with production-like skew showing p95/p99 latency, error rate, CPU/memory stability (no leak), and DB connection usage—verified automatically by CI gate against baseline.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-72" data-id="T4-72" data-imp="3" data-diff="M" data-search="T4-72 Why does latency rise sharply as utilisation approaches 100%? How does that inform headroom? What utilisation do you target?">
 <div class="q-meta">
@@ -967,6 +1039,7 @@
 </div>
 <p class="q-prompt">Why does latency rise sharply as utilisation approaches 100%? How does that inform headroom?</p>
 <ul class="q-probes"><li>What utilisation do you target?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Queuing theory (Little&#x27;s Law / M/M/1)</strong>: wait time scales with <code>1 / (1 - utilisation)</code>—above ~70–80% utilisation, tiny traffic bursts cause exponential latency spikes.</li><li><strong>Target</strong>: ~50–65% steady-state utilisation for latency-sensitive APIs to preserve N-1 AZ failover &amp; burst headroom.</li></ul></div></details>
 </article>
 <article class="q-card" id="T4-73" data-id="T4-73" data-imp="2" data-diff="M" data-search="T4-73 A service is slow only when called from another region. What do you check? How would you prove it is the network and not the application?">
 <div class="q-meta">
@@ -979,6 +1052,7 @@
 </div>
 <p class="q-prompt">A service is slow only when called from another region. What do you check?</p>
 <ul class="q-probes"><li>How would you prove it is the network and not the application?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cross-region slowness</strong>: check RTT (<code>ping</code>/TCP handshake), TLS session resumption vs repeated handshakes, chatty sequential RPCs (<code>N × 80 ms = seconds!</code>), TCP window scaling, and packet loss/retransmits.</li><li><strong>Prove network vs app</strong>: compare server-side processing duration (<code>app span</code>) vs client round-trip (<code>network + TLS span</code>) in distributed traces + <code>iperf</code>/<code>mtr</code>.</li></ul></div></details>
 </article>
 </section>
   <div class="page-pager">

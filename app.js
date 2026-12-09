@@ -23,12 +23,14 @@
   const searchInput = document.getElementById('q-search');
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
   const toggleProbesBtn = document.getElementById('toggle-probes');
+  const toggleAnswersBtn = document.getElementById('toggle-answers');
   const countEl = document.getElementById('visible-count');
   const reviewedEl = document.getElementById('reviewed-count');
   const emptyEl = document.getElementById('empty-state');
 
   let activeFilter = 'all';
   let probesHidden = false;
+  let answersExpanded = false;
 
   // Initialize checkboxes
   cards.forEach((card) => {
@@ -118,6 +120,17 @@
       });
       toggleProbesBtn.textContent = probesHidden ? 'Show follow-up probes' : 'Hide follow-up probes';
       toggleProbesBtn.classList.toggle('active', probesHidden);
+    });
+  }
+
+  if (toggleAnswersBtn) {
+    toggleAnswersBtn.addEventListener('click', () => {
+      answersExpanded = !answersExpanded;
+      document.querySelectorAll('details.q-answer').forEach((el) => {
+        el.open = answersExpanded;
+      });
+      toggleAnswersBtn.textContent = answersExpanded ? 'Collapse all answers' : 'Expand all answers';
+      toggleAnswersBtn.classList.toggle('active', answersExpanded);
     });
   }
 

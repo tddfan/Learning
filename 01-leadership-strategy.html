@@ -35,6 +35,7 @@
       <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
       <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
       <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+      <button type="button" class="filter-btn" id="toggle-answers">Expand all answers</button>
     </div>
   </div>
   <div class="toolbar-status">
@@ -67,6 +68,7 @@
 </div>
 <p class="q-prompt">How do you design an engineering organisation of 50–300 people across multiple time zones without creating coordination bottlenecks?</p>
 <ul class="q-probes"><li>How do you apply Team Topologies (stream-aligned, platform, enabling, complicated-subsystem) to your estate?</li><li>Where are decision rights held locally versus centrally?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Clear boundaries via Team Topologies</strong>: align stream-aligned pods to business domains (e.g., custody, valuations, client reporting), backed by a small <strong>platform team</strong> (Unity) offering self-service paved roads, and targeted <strong>enabling</strong> expertise (SRE, AI ways-of-working).</li><li><strong>Regional ownership, not regional silos</strong>: give each hub (London, Pune, Guangzhou, HK) end-to-end ownership of services or follow-the-sun shifts rather than splitting UI in one city and DB in another.</li><li><strong>Decision rights</strong>: local pods own implementation, testing, and run-time operations; cross-cutting standards, platform contracts, and risk tolerances sit in an explicit architecture/engineering forum (~300 engineers).</li><li><strong>Probe — avoiding bottlenecks</strong>: push interfaces and SLAs down to team leads, keep dependencies asynchronous via contracts/events, and audit cognitive load quarterly.</li></ul></div></details>
 </article>
 <article class="q-card" id="L1-02" data-id="L1-02" data-imp="5" data-diff="H" data-search="L1-02 Managing managers versus managing individual contributors: what changes when you lead through nine direct reports? How do you spot an underperforming Engineering Manager early? How do you stay close enough to technical reality without becoming a bottleneck or undermining your leads?">
 <div class="q-meta">
@@ -79,6 +81,7 @@
 </div>
 <p class="q-prompt">Managing managers versus managing individual contributors: what changes when you lead through nine direct reports?</p>
 <ul class="q-probes"><li>How do you spot an underperforming Engineering Manager early?</li><li>How do you stay close enough to technical reality without becoming a bottleneck or undermining your leads?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Shift from doing to designing mechanisms</strong>: stop solving tickets yourself; invest in clear outcomes, weekly 1:1s with direct reports, peer review of roadmaps, and skip-level listening.</li><li><strong>Spotting weak management early</strong>: watch leading signals—rising attrition/toil, surprise escalations, defensive status updates, missed risk disclosures, or leads hoarding decisions instead of growing deputies.</li><li><strong>Staying technically grounded without undermining</strong>: read design docs, join P1 postmortems, inspect dashboards/code trends, and ask hard architectural questions rather than dictating line-level implementations.</li><li><strong>Probe — managing 9 directs</strong>: group into clear domain pods, standardise monthly business/ops reviews, and delegate tactical execution while holding accountability for people, risk, and delivery.</li></ul></div></details>
 </article>
 <article class="q-card" id="L1-03" data-id="L1-03" data-imp="5" data-diff="M" data-search="L1-03 How do you allocate and govern a $9m combined workforce and infrastructure budget across run-the-bank, risk, tech debt, and new features? What proportion goes to reliability and debt, and how do you defend it? When business demand exceeds capacity 2:1, how do you force explicit trade-offs?">
 <div class="q-meta">
@@ -91,6 +94,7 @@
 </div>
 <p class="q-prompt">How do you allocate and govern a $9m combined workforce and infrastructure budget across run-the-bank, risk, tech debt, and new features?</p>
 <ul class="q-probes"><li>What proportion goes to reliability and debt, and how do you defend it?</li><li>When business demand exceeds capacity 2:1, how do you force explicit trade-offs?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bucket the $9m transparently</strong>: separate Run-the-Bank (ops, licences, cloud baseline), Mandatory/Regulatory/Risk (resilience, vulnerabilities, DORA), Tech Debt/Platform Health, and Strategic Change.</li><li><strong>Defend stability &amp; debt in business terms</strong>: never ask for &#x27;refactoring budget&#x27;; tie debt to incident count, client query volume, release speed, and unit cost (e.g., CDW incidents cut 90%, $1.26m/yr recurring savings).</li><li><strong>2:1 oversubscription trade-off</strong>: rank initiatives by cost-of-delay, regulatory deadline, and revenue/risk impact; force a joint Product/Ops/Risk portfolio sign-off where adding X explicitly displaces Y.</li></ul></div></details>
 </article>
 <article class="q-card" id="L1-04" data-id="L1-04" data-imp="5" data-diff="M" data-search="L1-04 How do you set and calibrate the hiring bar across London, Pune, Guangzhou, and Hong Kong? What do you test for senior and Staff+ engineers beyond coding? Tell me about a time you turned down a strong technical candidate on values or ownership.">
 <div class="q-meta">
@@ -103,6 +107,7 @@
 </div>
 <p class="q-prompt">How do you set and calibrate the hiring bar across London, Pune, Guangzhou, and Hong Kong?</p>
 <ul class="q-probes"><li>What do you test for senior and Staff+ engineers beyond coding?</li><li>Tell me about a time you turned down a strong technical candidate on values or ownership.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Consistent bar across hubs</strong>: use structured rubrics—system design (trade-offs &amp; failure modes), practical coding/debugging, operational ownership, and behavioural values—scored independently before debrief.</li><li><strong>Senior / Staff+ signal</strong>: test ambiguity handling, cross-team influence, blast-radius thinking, and ability to simplify rather than over-engineer.</li><li><strong>Probe — rejecting on values</strong>: [Insert your real example: e.g., strong coder who dismissed operational accountability, security controls, or junior teammates] — skills without ownership create long-term drag.</li></ul></div></details>
 </article>
 <article class="q-card" id="L1-05" data-id="L1-05" data-imp="4" data-diff="M" data-search="L1-05 How do you build succession and eliminate single points of failure in key people? What got your two Business Partner promotions over the line? What happens if your strongest principal engineer leaves next month?">
 <div class="q-meta">
@@ -115,6 +120,7 @@
 </div>
 <p class="q-prompt">How do you build succession and eliminate single points of failure in key people?</p>
 <ul class="q-probes"><li>What got your two Business Partner promotions over the line?</li><li>What happens if your strongest principal engineer leaves next month?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Map single points of failure</strong>: audit every critical platform (Unity, CDW, FRTB, Vault) for &#x27;bus factor = 1&#x27; across architecture, prod access, and stakeholder relationships.</li><li><strong>Grow bench deliberately</strong>: pair deputies onto P1 command, executive readouts, and cross-team design reviews—the approach behind sponsoring two Business Partner-level promotions.</li><li><strong>Probe — if a principal leaves</strong>: documented ADRs, runbooks, rotated on-call, and a designated #2 who already co-owns design authority keep continuity intact.</li></ul></div></details>
 </article>
 <article class="q-card" id="L1-06" data-id="L1-06" data-imp="4" data-diff="H" data-search="L1-06 How do you deploy Staff and Principal engineers so they multiply delivery teams rather than becoming ivory-tower reviewers? How do you measure a Staff engineer&#x27;s impact? What do you do when a Principal engineer and an Engineering Manager disagree on priority?">
 <div class="q-meta">
@@ -127,6 +133,7 @@
 </div>
 <p class="q-prompt">How do you deploy Staff and Principal engineers so they multiply delivery teams rather than becoming ivory-tower reviewers?</p>
 <ul class="q-probes"><li>How do you measure a Staff engineer&#x27;s impact?</li><li>What do you do when a Principal engineer and an Engineering Manager disagree on priority?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Multiply, don&#x27;t gatekeep</strong>: embed Staff/Principal engineers on the highest-risk programmes (e.g., GCP resilience review, FRTB 10x scaling, Kafka-to-ClickHouse mesh) with shared delivery outcomes, not isolated advisory slides.</li><li><strong>Measure leverage</strong>: judge by complexity removed, defects prevented, standards adopted voluntarily, and engineers levelled up—not RFC count.</li><li><strong>Probe — Staff vs EM disagreement</strong>: clarify who owns what (Staff owns technical direction/coherence; EM owns delivery/people), test options with small PoCs/data, and escalate cleanly if unresolved.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="cost-value">
 <div class="section-header">
@@ -145,6 +152,7 @@
 </div>
 <p class="q-prompt">Technology is my largest cost after people. Where is the waste?</p>
 <ul class="q-probes"><li>What would you stop funding tomorrow?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Top waste buckets</strong>: idle or over-provisioned cloud/on-prem compute, unused pipelines running nobody reads, duplicate platforms doing the same integration/reporting job, excessive log ingestion/retention, and manual ops toil.</li><li><strong>What to stop tomorrow</strong>: unowned or zero-consumer pipelines, bespoke one-off integrations where a shared platform exists, and low-value vanity features consuming scarce senior capacity.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-20" data-id="M2-20" data-imp="4" data-diff="H" data-search="M2-20 You saved USD 1.26m a year. Did my cost base go down, or did technology spend it elsewhere? How do you make sure a claimed saving is real and removed from the budget? Who decided where the saving went? Have you ever claimed a saving that did not materialise?">
 <div class="q-meta">
@@ -157,6 +165,7 @@
 </div>
 <p class="q-prompt">You saved USD 1.26m a year. Did my cost base go down, or did technology spend it elsewhere? How do you make sure a claimed saving is real and removed from the budget?</p>
 <ul class="q-probes"><li>Who decided where the saving went?</li><li>Have you ever claimed a saving that did not materialise?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Distinguish cost avoidance from cash removal</strong>: track savings from baseline → actual P&amp;L/invoice reduction (e.g., decommissioned servers, terminated licences, lower cloud run-rate) verified with Finance.</li><li><strong>How $1.26m/yr was realised</strong>: retiring two legacy platforms, consolidating pods/pipelines, removing idle infrastructure, and cutting redundant logging.</li><li><strong>Probes</strong>: Finance &amp; the business head govern whether savings reduce the cost base or fund agreed strategic priorities; never double-count &#x27;avoided theoretical spend&#x27; as cash saved.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-21" data-id="M2-21" data-imp="5" data-diff="H" data-search="M2-21 Why should I fund stability and technical debt instead of the features my clients are asking for? How much investment in stability and debt is enough?">
 <div class="q-meta">
@@ -169,6 +178,7 @@
 </div>
 <p class="q-prompt">Why should I fund stability and technical debt instead of the features my clients are asking for?</p>
 <ul class="q-probes"><li>How much investment in stability and debt is enough?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Frame reliability as revenue &amp; SLA protection</strong>: outages and noisy incidents burn engineering hours on firefighting and expose the bank to client penalties and regulatory scrutiny.</li><li><strong>Prove ROI with evidence</strong>: cite CDW (incidents 15/mo → 1–2/mo, client queries -90%) and Unity (incidents halved)—stability directly freed capacity for features.</li><li><strong>Probe — how much is enough</strong>: tie investment to SLOs and error budgets; once reliability meets target tolerances, shift incremental spend back to growth.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-22" data-id="M2-22" data-imp="4" data-diff="M" data-search="M2-22 How do you show me what I get for the money — in terms I can use in my own business review? Describe the one page you would bring.">
 <div class="q-meta">
@@ -181,6 +191,7 @@
 </div>
 <p class="q-prompt">How do you show me what I get for the money — in terms I can use in my own business review?</p>
 <ul class="q-probes"><li>Describe the one page you would bring.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>One-page executive scorecard</strong>: (1) Run cost &amp; unit cost trend (per pipeline/tenant/report), (2) Reliability &amp; client impact (SLOs met, P1s, client queries), (3) Delivery velocity &amp; lead time, (4) Risk/control posture (open criticals, DR status), (5) Strategic milestones delivered vs budget.</li><li><strong>Speak business outcomes</strong>, not story points or pod counts.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-23" data-id="M2-23" data-imp="5" data-diff="H" data-search="M2-23 We could buy a vendor platform and stop building. Why should we not? What would have to be true for buying to be right?">
 <div class="q-meta">
@@ -193,6 +204,7 @@
 </div>
 <p class="q-prompt">We could buy a vendor platform and stop building. Why should we not?</p>
 <ul class="q-probes"><li>What would have to be true for buying to be right?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>When buying fails</strong>: core differentiation, heavy bank-specific integration/regulatory workflows, or vendor lock-in where customisation costs more than building (e.g., FRTB Dataflow/GCS at ~$0.5m/yr vs $5–8m/yr vendor/MongoDB scale-up).</li><li><strong>When buying IS right</strong>: commodity capabilities (HR, ticketing, standard observability, generic settlement engines) where vendor compliance updates and TCO beat in-house maintenance.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-24" data-id="M2-24" data-imp="4" data-diff="M" data-search="M2-24 What would you do with 20% more budget? And with 20% less? What would I notice as a business head in each case?">
 <div class="q-meta">
@@ -205,6 +217,7 @@
 </div>
 <p class="q-prompt">What would you do with 20% more budget? And with 20% less?</p>
 <ul class="q-probes"><li>What would I notice as a business head in each case?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>+20% budget</strong>: accelerate high-leverage simplification—retire remaining legacy platforms earlier, automate manual custody ops, and harden active-active resilience.</li><li><strong>-20% budget</strong>: cut discretionary low-adoption features, pause speculative PoCs, consolidate redundant tooling/logs, and tighten cloud FinOps—while explicitly refusing to cut core security controls, DR testing, or critical capacity.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-25" data-id="M2-25" data-imp="3" data-diff="M" data-search="M2-25 How do you price or cross-charge a shared platform fairly across businesses? What do you do when a business refuses to pay?">
 <div class="q-meta">
@@ -217,6 +230,7 @@
 </div>
 <p class="q-prompt">How do you price or cross-charge a shared platform fairly across businesses?</p>
 <ul class="q-probes"><li>What do you do when a business refuses to pay?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Start with transparent showback</strong>: attribute compute, storage, egress, and support by tenant/pipeline using consumption tags before enforcing hard chargeback.</li><li><strong>Fair model</strong>: fixed base fee for shared control-plane overhead + variable usage fee so tenants see the marginal cost of inefficient jobs.</li><li><strong>Probe — business refuses to pay</strong>: escalate to CFO/COO governance with usage data; un-funded consumption either gets throttled/retired or explicitly subsidised by executive sign-off.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="ops-efficiency">
 <div class="section-header">
@@ -235,6 +249,7 @@
 </div>
 <p class="q-prompt">Where is the manual work in custody operations that technology should have removed years ago? Why has it not?</p>
 <ul class="q-probes"><li>Which would you automate first, and what would it save?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Manual custody hotspots</strong>: exception/break handling, corporate-action elections, manual spreadsheet reconciliations, client SLA chasing, and bespoke report adjustments.</li><li><strong>Why it lingered</strong>: fragmented legacy feeds, lack of clean upstream data contracts, and teams automating symptoms instead of fixing source data.</li><li><strong>Automate first</strong>: high-volume, rule-based reconciliation and exception triage (like Vault reconciliation) with clear straight-through-processing (STP) metrics.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-27" data-id="M2-27" data-imp="3" data-diff="M" data-search="M2-27 How do you size the benefit of automation when Operations will not commit to reducing headcount? Who owns the benefit after go-live?">
 <div class="q-meta">
@@ -247,6 +262,7 @@
 </div>
 <p class="q-prompt">How do you size the benefit of automation when Operations will not commit to reducing headcount?</p>
 <ul class="q-probes"><li>Who owns the benefit after go-live?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Don&#x27;t count soft hours as savings</strong>: distinguish capacity release (Ops handling 2x volume with same staff, or fewer overtime/temp contractors) from hard headcount reduction.</li><li><strong>Joint accountability</strong>: Ops head signs off the operational KPI (e.g., manual touches/day, break resolution time) and owns realising the capacity/headcount plan post-launch.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-28" data-id="M2-28" data-imp="3" data-diff="M" data-search="M2-28 What problem does REAP solve for an Operations head, in one sentence? How will you know it worked? What would make an Operations manager refuse to use it?">
 <div class="q-meta">
@@ -259,6 +275,7 @@
 </div>
 <p class="q-prompt">What problem does REAP solve for an Operations head, in one sentence? How will you know it worked?</p>
 <ul class="q-probes"><li>What would make an Operations manager refuse to use it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>One-sentence pitch</strong>: REAP replaces fragmented spreadsheets with a governed, real-time workflow and forecasting platform so Operations can spot exceptions early and prove control.</li><li><strong>Success metrics</strong>: user adoption %, spreadsheets retired, exception turnaround time, and error reduction.</li><li><strong>Probe — Ops refusal risk</strong>: slow UI, missing edge-case overrides, or extra clicks compared to Excel—solve by co-designing workflows with Ops power users.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-29" data-id="M2-29" data-imp="3" data-diff="M" data-search="M2-29 Operations runs on spreadsheets and end-user tools. What is your approach — ban them, absorb them or support them? Which spreadsheet worries you most?">
 <div class="q-meta">
@@ -271,6 +288,7 @@
 </div>
 <p class="q-prompt">Operations runs on spreadsheets and end-user tools. What is your approach — ban them, absorb them or support them?</p>
 <ul class="q-probes"><li>Which spreadsheet worries you most?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Classify, don&#x27;t blanket-ban</strong>: trivial ad-hoc analysis stays in Excel; any End-User Computing (EUC) driving client reporting, NAV, cash movements, or regulatory numbers gets inventory, version control, and a planned migration onto governed platforms.</li><li><strong>Biggest worry</strong>: undocumented macro-heavy spreadsheets feeding external client statements or financial postings with no audit trail or reconciliation.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-30" data-id="M2-30" data-imp="4" data-diff="M" data-search="M2-30 What will AI do to my operations headcount over three years, and what should I do now? What should I not do?">
 <div class="q-meta">
@@ -283,6 +301,7 @@
 </div>
 <p class="q-prompt">What will AI do to my operations headcount over three years, and what should I do now?</p>
 <ul class="q-probes"><li>What should I not do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>3-year reality</strong>: AI shifts Ops from manual data re-keying and first-pass break investigation to exception oversight, complex client handling, and control governance—reducing growth in headcount rather than overnight zero-touch.</li><li><strong>Do now</strong>: clean data, build auditable workflows, pilot human-in-the-loop triage.</li><li><strong>Don&#x27;t do</strong>: cut headcount ahead of proven accuracy, or let unreviewed LLM outputs trigger cash/settlement actions.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="risk-data-reg">
 <div class="section-header">
@@ -301,6 +320,7 @@
 </div>
 <p class="q-prompt">NAV accuracy: where do errors come from, who pays when we get it wrong and what will your data quality strategy change for me this year?</p>
 <ul class="q-probes"><li>How will I measure whether it worked?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>NAV error sources</strong>: stale/wrong market prices, missed corporate actions, late trade bookings, accrual/FX errors, and broken position snapshots.</li><li><strong>Tech controls</strong>: automated staleness/price-tolerance checks, corporate-action completeness gates, pre-NAV reconciliation, and lineage tracking.</li><li><strong>Measure</strong>: NAV error count/bps severity, pre-cut-off catch rate, and time to root cause.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-32" data-id="M2-32" data-imp="4" data-diff="M" data-search="M2-32 After the cloud outage, can you tell me my important business services will stay within tolerance next time? What will it cost, and what are we choosing not to protect?">
 <div class="q-meta">
@@ -313,6 +333,7 @@
 </div>
 <p class="q-prompt">After the cloud outage, can you tell me my important business services will stay within tolerance next time?</p>
 <ul class="q-probes"><li>What will it cost, and what are we choosing not to protect?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Honest answer</strong>: state exact demonstrated RTO/RPO vs regulatory impact tolerances—highlight where regional failover works vs where global control-plane or third-party dependencies still pose exposure.</li><li><strong>Make trade-offs explicit</strong>: present tiered recovery options with cost so the business explicitly signs off what is active-active vs warm standby vs accepted risk.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-33" data-id="M2-33" data-imp="3" data-diff="M" data-search="M2-33 The regulator asks me whether I understand the technology risks in my business. What should I be able to say? What should I be asking you every quarter?">
 <div class="q-meta">
@@ -325,6 +346,7 @@
 </div>
 <p class="q-prompt">The regulator asks me whether I understand the technology risks in my business. What should I be able to say?</p>
 <ul class="q-probes"><li>What should I be asking you every quarter?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>What you should know</strong>: your Critical/Important Business Services, their impact tolerances, top 3 operational/cyber risks, open audit actions, and last real DR test result.</li><li><strong>Ask me quarterly</strong>: &#x27;Show me what failed in DR/chaos tests, oldest overdue critical vulnerability, and where documented resilience isn&#x27;t yet proven in production.&#x27;</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-34" data-id="M2-34" data-imp="4" data-diff="M" data-search="M2-34 What is the one technology risk in Securities Services that you think the business underestimates? What have you done about it?">
 <div class="q-meta">
@@ -337,6 +359,7 @@
 </div>
 <p class="q-prompt">What is the one technology risk in Securities Services that you think the business underestimates?</p>
 <ul class="q-probes"><li>What have you done about it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Underestimated risk</strong>: hidden upstream/downstream coupling and silent data divergence (e.g., brittle file feeds, undocumented DB readers, or global cloud control-plane dependencies masked by &#x27;multi-region&#x27; labels).</li><li><strong>Action</strong>: led the CIO-sponsored GCP resilience review, mapped hidden dependencies, and tightened data contracts &amp; reconciliation controls.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-35" data-id="M2-35" data-imp="3" data-diff="M" data-search="M2-35 How do you explain a technical risk to a business risk committee so that they make a real decision? Give a case where the committee chose differently from your recommendation.">
 <div class="q-meta">
@@ -349,6 +372,7 @@
 </div>
 <p class="q-prompt">How do you explain a technical risk to a business risk committee so that they make a real decision?</p>
 <ul class="q-probes"><li>Give a case where the committee chose differently from your recommendation.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Translate tech → business impact</strong>: frame in terms of probability, financial/client/regulatory exposure, options (mitigate vs accept vs transfer), cost, and clear recommendation.</li><li><strong>Force a decision</strong>: avoid jargon; state &#x27;if we don&#x27;t fund X, our exposure is Y hours of client statement delay.&#x27;</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-42" data-id="M1-42" data-imp="4" data-diff="M" data-search="M1-42 How do you build a culture where people raise risks early rather than hide them? Give an example where someone on your team raised something uncomfortable.">
 <div class="q-meta">
@@ -361,6 +385,7 @@
 </div>
 <p class="q-prompt">How do you build a culture where people raise risks early rather than hide them?</p>
 <ul class="q-probes"><li>Give an example where someone on your team raised something uncomfortable.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Psychological safety + mechanism</strong>: reward engineers who raise risks early (like raising a management self-identified control issue rather than hiding gaps), separate fact-finding from blame, and act visibly on what they raise.</li><li><strong>Probe</strong>: [Insert your real example of an engineer raising an uncomfortable risk and how you backed them].</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-43" data-id="M1-43" data-imp="4" data-diff="M" data-search="M1-43 Tell me about a time you took a risk decision that was yours to take and it went wrong. Who did you tell, and how quickly?">
 <div class="q-meta">
@@ -373,6 +398,7 @@
 </div>
 <p class="q-prompt">Tell me about a time you took a risk decision that was yours to take and it went wrong.</p>
 <ul class="q-probes"><li>Who did you tell, and how quickly?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Own it immediately</strong>: disclose upward to MD/Risk/Business without spin, state blast radius and containment plan, and run a blameless review to fix the systemic gap.</li><li><strong>Probe</strong>: [Insert your real example: context, who you notified, timeframe, and permanent control added].</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-44" data-id="M1-44" data-imp="3" data-diff="M" data-search="M1-44 How do you prepare for and handle a regulator or internal audit review? What was the hardest question you were asked?">
 <div class="q-meta">
@@ -385,6 +411,7 @@
 </div>
 <p class="q-prompt">How do you prepare for and handle a regulator or internal audit review?</p>
 <ul class="q-probes"><li>What was the hardest question you were asked?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Continuous readiness</strong>: keep evidence trails (ADRs, change logs, test gates, DR exercise reports, risk acceptances) as a by-product of delivery rather than a scramble.</li><li><strong>In the room</strong>: answer directly with verifiable artefacts, never guess, and distinguish between control design and operating effectiveness.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-45" data-id="M1-45" data-imp="4" data-diff="M" data-search="M1-45 What does personal accountability under a senior-manager regime mean for how you run technology? What evidence do you keep of your own decisions?">
 <div class="q-meta">
@@ -397,6 +424,7 @@
 </div>
 <p class="q-prompt">What does personal accountability under a senior-manager regime mean for how you run technology?</p>
 <ul class="q-probes"><li>What evidence do you keep of your own decisions?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>SMCR / Senior Manager mindset</strong>: reasonable steps—know your critical estate, delegate clearly with oversight, challenge assumptions, raise issues early, and document key risk decisions.</li><li><strong>Evidence kept</strong>: signed decision records, resilience review outputs, risk committee minutes, and remediation tracking logs.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="strategy-partnership">
 <div class="section-header">
@@ -415,6 +443,7 @@
 </div>
 <p class="q-prompt">What should our technology strategy be for the next three years, in business terms?</p>
 <ul class="q-probes"><li>What does it cost, and what do I give up?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Four pillars in business terms</strong>: (1) <strong>Protect</strong> (proven resilience, DORA compliance, zero-trust controls), (2) <strong>Simplify</strong> (retire legacy, consolidate onto Unity/modern stores), (3) <strong>Grow</strong> (self-service data products, faster client onboarding), (4) <strong>Leverage</strong> (governed AI &amp; automation).</li><li><strong>Explicit trade-offs</strong>: state run-cost trajectory, upfront investment, and what bespoke work stops to fund it.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-37" data-id="M2-37" data-imp="3" data-diff="M" data-search="M2-37 What are competitors doing with technology that we are not? How do you know?">
 <div class="q-meta">
@@ -427,6 +456,7 @@
 </div>
 <p class="q-prompt">What are competitors doing with technology that we are not?</p>
 <ul class="q-probes"><li>How do you know?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Industry benchmarks</strong>: real-time/intraday client reporting APIs, self-service data products, automated AI-assisted operations triage, and continuous cloud-native delivery.</li><li><strong>How you know</strong>: peer forums, vendor/cloud benchmarks, candidate interviews, and client RFPs.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-38" data-id="M2-38" data-imp="3" data-diff="M" data-search="M2-38 Where can technology grow revenue rather than cut cost? Give one idea with a rough size.">
 <div class="q-meta">
@@ -439,6 +469,7 @@
 </div>
 <p class="q-prompt">Where can technology grow revenue rather than cut cost?</p>
 <ul class="q-probes"><li>Give one idea with a rough size.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Revenue levers</strong>: faster client onboarding onto custody/reporting feeds (cutting weeks to days), premium intraday liquidity/data APIs, and higher SLA tier offerings.</li><li><strong>Size it</strong>: link faster onboarding directly to earlier fee-earning AUM/AUC activation or client retention.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-39" data-id="M2-39" data-imp="3" data-diff="M" data-search="M2-39 What would you want to change about how the business and technology work together here? What have you changed along those lines where you are now?">
 <div class="q-meta">
@@ -451,6 +482,7 @@
 </div>
 <p class="q-prompt">What would you want to change about how the business and technology work together here?</p>
 <ul class="q-probes"><li>What have you changed along those lines where you are now?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Shift from order-taker to joint outcome pods</strong>: replace annual wish-lists and project handoffs with persistent product-aligned pods, shared OKRs, and quarterly capacity reviews.</li><li><strong>Already done</strong>: restructured pods across Unity, CDW, and sibling platforms to align stability and delivery ownership.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-40" data-id="M2-40" data-imp="3" data-diff="M" data-search="M2-40 If you were in my seat, what would you ask technology to stop doing? And what would you ask the business to stop doing?">
 <div class="q-meta">
@@ -463,6 +495,7 @@
 </div>
 <p class="q-prompt">If you were in my seat, what would you ask technology to stop doing?</p>
 <ul class="q-probes"><li>And what would you ask the business to stop doing?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Ask Tech to stop</strong>: building unrequested complexity, gold-plating without user value, and hiding behind technical jargon.</li><li><strong>Ask Business to stop</strong>: bypassing prioritisation via side-channel requests, treating tech as a ticket queue, and deferring mandatory risk/debt until an outage forces it.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-41" data-id="M2-41" data-imp="4" data-diff="M" data-search="M2-41 How would you spend your first month with my team, and who would you meet first on the business side? What would you want to walk away with? What would you ask in those first business meetings, and what would you not promise?">
 <div class="q-meta">
@@ -475,6 +508,7 @@
 </div>
 <p class="q-prompt">How would you spend your first month with my team, and who would you meet first on the business side?</p>
 <ul class="q-probes"><li>What would you want to walk away with?</li><li>What would you ask in those first business meetings, and what would you not promise?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Month 1 listening &amp; mapping</strong>: meet business heads, Ops leads, Risk, and direct reports; map top client pain points, live incidents, commitments, $9m budget reality, and decision rights.</li><li><strong>First business questions</strong>: &#x27;Where do we hurt your clients today? Which commitments can&#x27;t slip? What trade-off frustrates you most?&#x27;</li><li><strong>Never promise on Day 1</strong>: delivery dates, reorganisations, or headcount commitments before verifying the estate facts.</li></ul></div></details>
 </article>
 <article class="q-card" id="M2-42" data-id="M2-42" data-imp="5" data-diff="H" data-search="M2-42 Why should I trust you? Who would I call to check?">
 <div class="q-meta">
@@ -487,6 +521,7 @@
 </div>
 <p class="q-prompt">Why should I trust you?</p>
 <ul class="q-probes"><li>Who would I call to check?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Track record over words</strong>: consistent delivery under pressure—CDW incidents down 90%, $1.26m verified savings, Unity incidents halved, proactive self-identified risk disclosure, and straight answers when things go wrong.</li><li><strong>References</strong>: CIO/MD sponsors, business heads, second-line Risk leads, and the direct reports promoted under your leadership.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="vendors-partners">
 <div class="section-header">
@@ -505,6 +540,7 @@
 </div>
 <p class="q-prompt">You are running an RFP for a cash management platform. What is the process, who is on the panel, and what are the weighted criteria?</p>
 <ul class="q-probes"><li>How do you stop the decision being made purely on a polished vendor demo?</li><li>What are your walk-away conditions?</li><li>If there is already a preferred vendor, how do you keep the process fair and defensible?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Structured RFP</strong>: define weighted business, NFR, security, TCO, and exit criteria upfront; lock scoring weights before vendor demos; run a representative PoC with real messy data/edge cases.</li><li><strong>Walk-away conditions</strong>: failing mandatory regulatory/residency rules, unacceptable exit lock-in, opaque pricing escalators, or weak operational support.</li><li><strong>Fairness with an incumbent/preferred vendor</strong>: blind scoring where possible, independent Risk/Procurement oversight, and documented rationale.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-48" data-id="M1-48" data-imp="4" data-diff="M" data-search="M1-48 How do you manage a strategic vendor that is underperforming but hard to replace? At what point do you decide to replace them?">
 <div class="q-meta">
@@ -517,6 +553,7 @@
 </div>
 <p class="q-prompt">How do you manage a strategic vendor that is underperforming but hard to replace?</p>
 <ul class="q-probes"><li>At what point do you decide to replace them?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Tighten governance first</strong>: baseline SLA breaches in contract terms, institute executive monthly service reviews, withhold discretionary scope/renewals, and invoke penalty/remediation clauses.</li><li><strong>When to replace</strong>: repeated breach of critical SLAs, structural architectural dead-end, or loss of trust after a formal remediation period—paired with a funded exit plan.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-49" data-id="M1-49" data-imp="4" data-diff="M" data-search="M1-49 What should always stay in-house? Give an example of something that was outsourced and should not have been.">
 <div class="q-meta">
@@ -529,6 +566,7 @@
 </div>
 <p class="q-prompt">What should always stay in-house?</p>
 <ul class="q-probes"><li>Give an example of something that was outsourced and should not have been.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Keep in-house</strong>: architecture &amp; platform ownership, core domain/IP logic, client-facing data contracts, production incident command, and risk/security accountability.</li><li><strong>Never outsource</strong>: core engineering leadership or anything where you lose the ability to diagnose a 3 a.m. outage or challenge vendor estimates.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-50" data-id="M1-50" data-imp="3" data-diff="M" data-search="M1-50 How do you negotiate and then govern a multi-year vendor contract — service levels, exit, price protection? Which clause have you regretted not having?">
 <div class="q-meta">
@@ -541,6 +579,7 @@
 </div>
 <p class="q-prompt">How do you negotiate and then govern a multi-year vendor contract — service levels, exit, price protection?</p>
 <ul class="q-probes"><li>Which clause have you regretted not having?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Key clauses</strong>: measurable SLAs with service credits, data ownership &amp; portability, termination-for-convenience / stressed exit assistance, price-increase caps, audit rights, and zero surprise consumption tiers.</li><li><strong>Common regret</strong>: weak exit assistance or vague &#x27;commercially reasonable efforts&#x27; on critical defect SLAs.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="influence-seniors">
 <div class="section-header">
@@ -559,6 +598,7 @@
 </div>
 <p class="q-prompt">Tell me about a time you disagreed with your MD or had to deliver a message they did not want to hear.</p>
 <ul class="q-probes"><li>How did you prepare for that conversation?</li><li>What happened to the relationship afterwards?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Structure</strong>: shared goal → facts &amp; evidence each side held → options laid out cleanly → candid delivery without surprises or public ambush → alignment after the call.</li><li><strong>Preparation</strong>: stress-test your numbers, bring options (not just &#x27;no&#x27;), and anticipate the MD&#x27;s business pressure.</li><li><strong>Probe</strong>: [Insert your real disagreement story and how trust held or strengthened].</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-53" data-id="M1-53" data-imp="4" data-diff="M" data-search="M1-53 How do you manage a peer who competes with you for scope and budget? Give a real example.">
 <div class="q-meta">
@@ -571,6 +611,7 @@
 </div>
 <p class="q-prompt">How do you manage a peer who competes with you for scope and budget?</p>
 <ul class="q-probes"><li>Give a real example.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Reframe to joint client/firm outcomes</strong>: map overlapping scope transparently, align on clear platform boundaries/interfaces, and share credit for cross-org wins.</li><li><strong>Escalate on principles, not politics</strong>: bring objective cost/duplication data to the joint sponsor only if bilateral alignment fails.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-54" data-id="M1-54" data-imp="5" data-diff="H" data-search="M1-54 The CIO gives you a mandate across teams that do not report to you. How do you get them to cooperate? What did you do about the team that would not?">
 <div class="q-meta">
@@ -583,6 +624,7 @@
 </div>
 <p class="q-prompt">The CIO gives you a mandate across teams that do not report to you. How do you get them to cooperate?</p>
 <ul class="q-probes"><li>What did you do about the team that would not?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Win adoption via utility + governance</strong>: co-create standards with respected leads (like your ~300-engineer forum), offer paved roads that remove their toil, and establish clear compliance timelines.</li><li><strong>Resistant team</strong>: sit down 1:1 to uncover real blockers (capacity, legacy constraints, edge cases); grant time-boxed exceptions if justified, or escalate transparently to the CIO sponsor if purely obstructive.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-55" data-id="M1-55" data-imp="5" data-diff="H" data-search="M1-55 How do you represent technology in a room of business MDs who think technology is slow and expensive? What do you concede, and what do you defend?">
 <div class="q-meta">
@@ -595,6 +637,7 @@
 </div>
 <p class="q-prompt">How do you represent technology in a room of business MDs who think technology is slow and expensive?</p>
 <ul class="q-probes"><li>What do you concede, and what do you defend?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Acknowledge friction with data</strong>: show lead-time/cost baselines honestly (e.g., Vault 3–4 days → 30 mins), separate mandatory regulatory/control load from feature capacity, and expose the cost of unmanaged tech debt.</li><li><strong>Concede</strong>: bureaucratic gates that add no risk value. <strong>Defend</strong>: resilience tolerances, data integrity, and security baselines.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-56" data-id="M1-56" data-imp="3" data-diff="M" data-search="M1-56 When did you last change your mind because someone junior challenged you? What was the issue, and what did you do differently?">
 <div class="q-meta">
@@ -607,6 +650,7 @@
 </div>
 <p class="q-prompt">When did you last change your mind because someone junior challenged you?</p>
 <ul class="q-probes"><li>What was the issue, and what did you do differently?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Signal of healthy culture</strong>: credit the junior engineer publicly, adopt the better design/fix immediately, and explain why the data beat seniority.</li><li><strong>Probe</strong>: [Insert your real example — e.g. an architecture assumption, pipeline simplification, or tooling decision].</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="change-culture">
 <div class="section-header">
@@ -625,6 +669,7 @@
 </div>
 <p class="q-prompt">You took over a platform with a poor reputation. How did you change the team&#x27;s belief that it could be fixed?</p>
 <ul class="q-probes"><li>What was the first visible win?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Stop the bleeding first</strong>: establish root-cause discipline over firefighting, pick one visible pain point (e.g., CDW recurring defects/client queries), fix it measurably, and broadcast the win to rebuild pride.</li><li><strong>Empower the team</strong>: remove organisational blockers, clarify ownership, and celebrate engineers who fix systemic causes.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-58" data-id="M1-58" data-imp="5" data-diff="H" data-search="M1-58 How do you lead a change people did not ask for — a new operating model, new tooling, AI? Who resisted most, and where are they now?">
 <div class="q-meta">
@@ -637,6 +682,7 @@
 </div>
 <p class="q-prompt">How do you lead a change people did not ask for — a new operating model, new tooling, AI?</p>
 <ul class="q-probes"><li>Who resisted most, and where are they now?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Explain the &#x27;why&#x27; + remove friction</strong>: connect change to engineers&#x27; daily pain, pilot with willing early adopters to generate real proof (e.g., 2 pods before scaling AI), provide training/office hours, and iterate on feedback.</li><li><strong>Handle resistors</strong>: listen for valid technical objections first; for persistent refusal once standard, set clear expectations through performance management.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-59" data-id="M1-59" data-imp="4" data-diff="M" data-search="M1-59 What engineering culture do you build, and what behaviour do you not tolerate? When did you last enforce that?">
 <div class="q-meta">
@@ -649,6 +695,7 @@
 </div>
 <p class="q-prompt">What engineering culture do you build, and what behaviour do you not tolerate?</p>
 <ul class="q-probes"><li>When did you last enforce that?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Culture</strong>: high-ownership, evidence-led, blameless learning after mistakes, and zero tolerance for hiding risks, blaming peers, or toxic &#x27;hero&#x27; behaviour.</li><li><strong>Enforce</strong>: address toxic behaviour early and privately with clear expectations—and follow through consistently regardless of seniority.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-60" data-id="M1-60" data-imp="4" data-diff="M" data-search="M1-60 How do you keep people motivated through a long stabilisation programme with no new features? Did you lose anyone during it?">
 <div class="q-meta">
@@ -661,6 +708,7 @@
 </div>
 <p class="q-prompt">How do you keep people motivated through a long stabilisation programme with no new features?</p>
 <ul class="q-probes"><li>Did you lose anyone during it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Give purpose &amp; visible milestones</strong>: tie stability directly to client trust and reduced 3 a.m. pages; celebrate weekly incident-rate drops; rotate people across gnarly root-cause work and high-leverage automation so nobody burns out.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-61" data-id="M1-61" data-imp="4" data-diff="M" data-search="M1-61 How do you run a team across time zones and cultures so that Guangzhou and Pune have the same voice as London? When are your team meetings, and who is always the one awake at midnight?">
 <div class="q-meta">
@@ -673,6 +721,7 @@
 </div>
 <p class="q-prompt">How do you run a team across time zones and cultures so that Guangzhou and Pune have the same voice as London?</p>
 <ul class="q-probes"><li>When are your team meetings, and who is always the one awake at midnight?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Async-first + shared ownership</strong>: written RFCs/ADRs before meetings so non-native/remote voices can contribute equally; rotating meeting times so London isn&#x27;t always comfortable while APAC stays up at midnight; real technical ownership in Pune and Guangzhou, not just L1 support.</li></ul></div></details>
 </article>
 <article class="q-card" id="M1-62" data-id="M1-62" data-imp="3" data-diff="M" data-search="M1-62 What is your approach to hybrid working and its effect on junior development? What is your own pattern, and what do you expect of your leads?">
 <div class="q-meta">
@@ -685,6 +734,7 @@
 </div>
 <p class="q-prompt">What is your approach to hybrid working and its effect on junior development?</p>
 <ul class="q-probes"><li>What is your own pattern, and what do you expect of your leads?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Intentional in-person time</strong>: use office days for design whiteboarding, incident retros, pair programming, and onboarding graduates—not solo Zoom calls from a desk.</li><li><strong>Junior development</strong>: structured pairing, code-review mentoring, and clear feedback loops so remote days don&#x27;t isolate early-career engineers.</li></ul></div></details>
 </article>
 </section>
   <div class="page-pager">

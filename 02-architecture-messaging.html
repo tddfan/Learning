@@ -35,6 +35,7 @@
       <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
       <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
       <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+      <button type="button" class="filter-btn" id="toggle-answers">Expand all answers</button>
     </div>
   </div>
   <div class="toolbar-status">
@@ -67,6 +68,7 @@
 </div>
 <p class="q-prompt">How do you make and record an architecture decision? Show me the last decision of yours that deserved a written record.</p>
 <ul class="q-probes"><li>Who could veto it, and what evidence would have changed your mind?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Lightweight ADR in Git</strong>: Context &amp; constraints → Options considered (including &#x27;do nothing&#x27;) → Decision &amp; trade-offs → Reversal triggers &amp; owner.</li><li><strong>Example</strong>: Kafka-to-ClickHouse simplification over S3-file streaming, or FRTB GCS/Parquet/Dataflow over MongoDB scale-up.</li><li><strong>Probes</strong>: Architecture forum/Risk can veto on security, regulatory, or cross-domain coupling; new benchmark evidence, unexpected failure modes, or 10x cost divergence would change my mind.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-02" data-id="T1-02" data-imp="5" data-diff="H" data-search="T1-02 Draw Unity end to end: producer to consumer, control plane, data plane, tenancy, and how it is deployed across GCP, Alibaba Cloud and on-premises. Where is the single point of failure? Which part would you redesign if you started today?">
 <div class="q-meta">
@@ -79,6 +81,7 @@
 </div>
 <p class="q-prompt">Draw Unity end to end: producer to consumer, control plane, data plane, tenancy, and how it is deployed across GCP, Alibaba Cloud and on-premises.</p>
 <ul class="q-probes"><li>Where is the single point of failure?</li><li>Which part would you redesign if you started today?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>End-to-end flow</strong>: Producers (files/APIs/CDC/events) → Ingress/Validation → Core Transport &amp; Execution (Kafka + ETL/API/Distribution runtimes) → Target Sinks &amp; Client Delivery.</li><li><strong>Planes &amp; Tenancy</strong>: Shared/GitOps <strong>control plane</strong> (pipeline definitions, schema validation, scheduling, RBAC, telemetry) separated from <strong>data plane</strong> running in isolated tenant namespaces/pools across GCP, Alibaba Cloud (China residency), and on-prem Kubernetes.</li><li><strong>Probes</strong>: Watch shared control-plane DB/scheduler, global identity/DNS, and schema registry as SPOFs; redesigning today, I&#x27;d enforce stricter schema/data-contract linting upfront and cleaner declarative CRDs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-03" data-id="T1-03" data-imp="5" data-diff="H" data-search="T1-03 The business says &quot;it must be fast and never go down&quot;. How do you turn that into non-functional requirements you can test? How do you test them before go-live rather than discover them in production?">
 <div class="q-meta">
@@ -91,6 +94,7 @@
 </div>
 <p class="q-prompt">The business says &quot;it must be fast and never go down&quot;. How do you turn that into non-functional requirements you can test?</p>
 <ul class="q-probes"><li>How do you test them before go-live rather than discover them in production?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Quantify &#x27;fast&#x27;</strong>: p50/p95/p99 latency budgets per endpoint/flow, throughput (peak/month-end TPS), and freshness SLAs (e.g., report ready before 07:00 regional cut-off).</li><li><strong>Quantify &#x27;never go down&#x27;</strong>: availability SLO (99.9% vs 99.99%), RTO, RPO, and error budget.</li><li><strong>Pre-prod verification</strong>: synthetic production-like load tests (with skew and month-end bursts), chaos/failover drills, and release gates checking p99 regression.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-04" data-id="T1-04" data-imp="5" data-diff="H" data-search="T1-04 Tell me about an architecture decision you got wrong. How did you find out and what did it cost? Who told you it was wrong, and how long had they known?">
 <div class="q-meta">
@@ -103,6 +107,7 @@
 </div>
 <p class="q-prompt">Tell me about an architecture decision you got wrong. How did you find out and what did it cost?</p>
 <ul class="q-probes"><li>Who told you it was wrong, and how long had they known?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Structure</strong>: what seemed right with the information at the time → early warning signs → actual cost (incidents, rework, delay) → how you corrected course.</li><li><strong>Probes</strong>: [Insert your real example — e.g., over-complex mesh/abstraction or delayed deprecation] — emphasise shortening the feedback loop so engineers feel safe surfacing bad news immediately.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-05" data-id="T1-05" data-imp="5" data-diff="H" data-search="T1-05 What is your build, buy or reuse framework? Apply it to the cash management platform. When did you last recommend buying over building, against your engineers&#x27; instincts?">
 <div class="q-meta">
@@ -115,6 +120,7 @@
 </div>
 <p class="q-prompt">What is your build, buy or reuse framework? Apply it to the cash management platform.</p>
 <ul class="q-probes"><li>When did you last recommend buying over building, against your engineers&#x27; instincts?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Framework</strong>: (1) Strategic differentiation vs commodity, (2) Regulatory/control/residency fit, (3) TCO over 3–5 years (build + run + upgrade), (4) Time to value, (5) Exit cost &amp; vendor risk, (6) Internal skills.</li><li><strong>Cash management</strong>: buy/configure core commodity ledger/payment rails if standard SWIFT/ISO20022; build/own differentiated client portals, integration glue, and liquidity analytics.</li><li><strong>Probe</strong>: [Insert example where buying beat building — e.g., commodity SaaS/vendor engine over custom build despite team enthusiasm].</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-06" data-id="T1-06" data-imp="4" data-diff="H" data-search="T1-06 How do you evaluate a technology you have not run in production before? Use ClickHouse as the example. What did the proof of concept deliberately try to break?">
 <div class="q-meta">
@@ -127,6 +133,7 @@
 </div>
 <p class="q-prompt">How do you evaluate a technology you have not run in production before? Use ClickHouse as the example.</p>
 <ul class="q-probes"><li>What did the proof of concept deliberately try to break?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Time-boxed PoC with kill criteria</strong>: test against production-like volume, cardinality, concurrent readers, and operational failure modes—not vendor happy-path benchmarks.</li><li><strong>ClickHouse PoC</strong>: deliberately tried to break <strong>frequent updates/mutations</strong>, <strong>high-cardinality joins</strong>, <strong>too-many-parts</strong> on small Kafka inserts, <strong>ZooKeeper/Keeper split</strong>, and <strong>noisy-neighbour runaway queries</strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-07" data-id="T1-07" data-imp="4" data-diff="H" data-search="T1-07 You argued for the simpler data mesh design. When is the simpler design the wrong one? Give me a case where you chose the more complex option. How do you tell simple from simplistic?">
 <div class="q-meta">
@@ -139,6 +146,7 @@
 </div>
 <p class="q-prompt">You argued for the simpler data mesh design. When is the simpler design the wrong one? Give me a case where you chose the more complex option.</p>
 <ul class="q-probes"><li>How do you tell simple from simplistic?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Simple vs simplistic</strong>: simple removes accidental complexity while preserving essential invariants; simplistic ignores scale, failure modes, security, or evolution.</li><li><strong>When complex is warranted</strong>: bitemporal auditability in custody, strict per-key ordering/idempotency in settlement, or multi-layer isolation in a 12-tenant platform.</li><li><strong>Example</strong>: choosing GCS + Beam/Dataflow + Parquet layout over a naive single-DB store for FRTB 10x scale.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-08" data-id="T1-08" data-imp="4" data-diff="H" data-search="T1-08 How do you stop a five-year target-state architecture and the real estate from drifting apart? When did you last change the target state, and what triggered it?">
 <div class="q-meta">
@@ -151,6 +159,7 @@
 </div>
 <p class="q-prompt">How do you stop a five-year target-state architecture and the real estate from drifting apart?</p>
 <ul class="q-probes"><li>When did you last change the target state, and what triggered it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Anti-drift mechanisms</strong>: publish clear target principles &amp; paved roads, enforce guardrails in CI/CD &amp; design reviews, require time-boxed exception records for deviations, and track legacy retirement quarterly.</li><li><strong>Updating target state</strong>: refresh annually or on major triggers (new regulatory rule like DORA, cloud outage findings, or step-change tech like ClickHouse/AI).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-09" data-id="T1-09" data-imp="3" data-diff="M" data-search="T1-09 How do you make architecture qualities measurable — coupling, latency budgets, deployability? Have you used automated fitness functions? Give one architecture metric you check automatically in the pipeline.">
 <div class="q-meta">
@@ -163,6 +172,7 @@
 </div>
 <p class="q-prompt">How do you make architecture qualities measurable — coupling, latency budgets, deployability? Have you used automated fitness functions?</p>
 <ul class="q-probes"><li>Give one architecture metric you check automatically in the pipeline.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Fitness functions in CI/CD</strong>: automated checks for API backward compatibility (OpenAPI/Protobuf breaking checks), dependency cycles (ArchUnit), bundle/container size, p95 latency in perf tests, and test coverage.</li><li><strong>Deployability</strong>: track DORA deployment frequency and lead time per service automatically.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-10" data-id="T1-10" data-imp="5" data-diff="H" data-search="T1-10 How do you decide between evolving a platform and replacing it? What signals tell you a platform is past saving?">
 <div class="q-meta">
@@ -175,6 +185,7 @@
 </div>
 <p class="q-prompt">How do you decide between evolving a platform and replacing it?</p>
 <ul class="q-probes"><li>What signals tell you a platform is past saving?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Evolve when</strong>: core domain model and data boundaries are sound, defects are localised, and incremental strangler-fig refactoring lowers risk faster.</li><li><strong>Replace when</strong>: coupled schema/code prevents safe change, vendor/runtime is EOL, run cost grows super-linearly (e.g., MongoDB for FRTB), or every release triggers cascading P1s.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-11" data-id="T1-11" data-imp="4" data-diff="M" data-search="T1-11 What does &quot;good enough&quot; architecture documentation look like for a platform with 12 tenant teams? Which documents do tenants actually read?">
 <div class="q-meta">
@@ -187,6 +198,7 @@
 </div>
 <p class="q-prompt">What does &quot;good enough&quot; architecture documentation look like for a platform with 12 tenant teams?</p>
 <ul class="q-probes"><li>Which documents do tenants actually read?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Tenants actually read</strong>: quickstart/onboarding guide, golden-path templates, API/event contracts, SLA/error-budget terms, and &#x27;who owns what at 3 a.m.&#x27; runbooks.</li><li><strong>Keep living</strong>: store ADRs and contracts in Git next to code/pipelines; delete stale wiki pages.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="distributed-systems">
 <div class="section-header">
@@ -205,6 +217,7 @@
 </div>
 <p class="q-prompt">Explain CAP and PACELC using one of your own platforms. Where did you choose availability over consistency?</p>
 <ul class="q-probes"><li>What does the user see during the partition?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>CAP / PACELC</strong>: during a network partition (<code>P</code>), choose Consistency (<code>C</code>) or Availability (<code>A</code>); <code>Else</code> (normal operation), trade Latency (<code>L</code>) vs Consistency (<code>C</code>).</li><li><strong>Bank split</strong>: core settlement/positions choose <strong>CP/PC</strong> (reject or queue rather than double-spend/corrupt); read-heavy client dashboards/telemetry choose <strong>PA/EL</strong> (serve slightly stale cached snapshot with a clear &#x27;as-of timestamp&#x27; banner).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-13" data-id="T1-13" data-imp="3" data-diff="M" data-search="T1-13 Linearizable, serializable, snapshot isolation, read committed, eventual. Which does a custody position store need, and where? What anomaly does snapshot isolation still allow? Give a financial example of write skew.">
 <div class="q-meta">
@@ -217,6 +230,7 @@
 </div>
 <p class="q-prompt">Linearizable, serializable, snapshot isolation, read committed, eventual. Which does a custody position store need, and where?</p>
 <ul class="q-probes"><li>What anomaly does snapshot isolation still allow? Give a financial example of write skew.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Levels</strong>: Custody <strong>settlement/ledger writes</strong> need <strong>Serializable</strong> (or strict <code>SELECT FOR UPDATE</code> / CAS); <strong>reporting/client views</strong> work well on <strong>Snapshot Isolation</strong>; telemetry can be <strong>Eventual</strong>.</li><li><strong>Write skew</strong>: two concurrent txns read the same snapshot (e.g., cash balance $100) and each inserts a distinct withdrawal/transfer of $80 that individually passes the check, violating total balance invariant (<code>-$60</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-14" data-id="T1-14" data-imp="3" data-diff="M" data-search="T1-14 Is exactly-once delivery real? How do you get effectively-once from Kafka into Oracle or ClickHouse? What breaks the guarantee in practice?">
 <div class="q-meta">
@@ -229,6 +243,7 @@
 </div>
 <p class="q-prompt">Is exactly-once delivery real? How do you get effectively-once from Kafka into Oracle or ClickHouse?</p>
 <ul class="q-probes"><li>What breaks the guarantee in practice?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Not physically</strong>: networks drop/duplicate packets, so transport is at-least-once or at-most-once. <strong>Effectively-once</strong> = at-least-once delivery + <strong>idempotent consumer</strong>.</li><li><strong>Kafka → Oracle/ClickHouse</strong>: persist <code>(topic, partition, offset)</code> or business <code>event_id</code> in the same DB transaction (<code>MERGE</code>/unique constraint) in Oracle; in ClickHouse use deterministic insert block deduplication + <code>ReplacingMergeTree(version)</code>.</li><li><strong>What breaks</strong>: non-idempotent side effects, rebalance before offset commit, or ClickHouse background merges not yet completed (<code>FINAL</code> / query-time dedup needed).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-15" data-id="T1-15" data-imp="3" data-diff="M" data-search="T1-15 Design an idempotent API for submitting a settlement instruction. Where is the idempotency key stored and for how long? Two identical requests arrive 5 ms apart on different nodes. What happens? Same key, different payload. What do you return?">
 <div class="q-meta">
@@ -241,6 +256,7 @@
 </div>
 <p class="q-prompt">Design an idempotent API for submitting a settlement instruction.</p>
 <ul class="q-probes"><li>Where is the idempotency key stored and for how long?</li><li>Two identical requests arrive 5 ms apart on different nodes. What happens?</li><li>Same key, different payload. What do you return?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design</strong>: require client-generated <code>Idempotency-Key</code> (UUID) header; store <code>(tenant_id, key, payload_hash, status, response)</code> in a strongly consistent store with a unique constraint + TTL (e.g., 24–72h or business-date window).</li><li><strong>5 ms race on two nodes</strong>: DB unique constraint / atomic <code>INSERT ... ON CONFLICT</code> lets only one node execute; the second receives <code>409 Conflict / In-Progress</code> (or awaits/returns cached result).</li><li><strong>Same key, different payload</strong>: compare <code>payload_hash</code>; return <code>422 Unprocessable Entity</code> / <code>409</code> error—never silently return the old response.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-16" data-id="T1-16" data-imp="3" data-diff="M" data-search="T1-16 Explain Raft at whiteboard level: leader election, log replication, what happens during a network partition. Where does consensus run in your estate (KRaft, etcd, ClickHouse Keeper)? Why an odd number of nodes? What happens to a five-node cluster split 3/2 across two data centres?">
 <div class="q-meta">
@@ -253,6 +269,7 @@
 </div>
 <p class="q-prompt">Explain Raft at whiteboard level: leader election, log replication, what happens during a network partition.</p>
 <ul class="q-probes"><li>Where does consensus run in your estate (KRaft, etcd, ClickHouse Keeper)?</li><li>Why an odd number of nodes? What happens to a five-node cluster split 3/2 across two data centres?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Raft</strong>: leader elected via majority vote + randomised election timeouts + up-to-date log check; leader appends entries and commits once replicated to a quorum (<code>N/2 + 1</code>).</li><li><strong>In estate</strong>: KRaft (Kafka metadata), etcd (Kubernetes), ClickHouse Keeper.</li><li><strong>Odd nodes &amp; 3/2 split</strong>: odd N gives max fault tolerance per node (<code>2f+1</code> tolerates <code>f</code> failures); in a 3/2 DC split, the 3-node side keeps quorum and continues accepting writes; the 2-node side loses quorum and steps down/rejects writes (split-brain prevented).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-17" data-id="T1-17" data-imp="3" data-diff="M" data-search="T1-17 Why can you not trust wall clocks in a distributed system? How do you order events that originate in three regions? What is a hybrid logical clock, and would you use one?">
 <div class="q-meta">
@@ -265,6 +282,7 @@
 </div>
 <p class="q-prompt">Why can you not trust wall clocks in a distributed system? How do you order events that originate in three regions?</p>
 <ul class="q-probes"><li>What is a hybrid logical clock, and would you use one?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why wall clocks lie</strong>: NTP drift, leap seconds, VM pauses, and asymmetric network delays make <code>t1 &lt; t2</code> across hosts unreliable.</li><li><strong>Cross-region ordering</strong>: partition by business key with sequence numbers / causal IDs, or use <strong>Hybrid Logical Clocks (HLC)</strong> (combines physical NTP bounded time + logical counter) where causal ordering + approximate wall time is needed (e.g., Spanner TrueTime / distributed logs).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-18" data-id="T1-18" data-imp="3" data-diff="M" data-search="T1-18 Partitioning strategies: range, hash, consistent hashing. How do you deal with hot partitions and rebalancing? You must add a shard under load. What happens to in-flight data?">
 <div class="q-meta">
@@ -277,6 +295,7 @@
 </div>
 <p class="q-prompt">Partitioning strategies: range, hash, consistent hashing. How do you deal with hot partitions and rebalancing?</p>
 <ul class="q-probes"><li>You must add a shard under load. What happens to in-flight data?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Range</strong> (good for range scans, risks hot tail), <strong>Hash</strong> (even spread, loses range queries, resharding moves most keys), <strong>Consistent hashing</strong> (ring + virtual nodes minimises key movement when adding nodes).</li><li><strong>Hot partitions</strong>: key salting (<code>accountId#0..N</code>), dedicated shard/tier for whale accounts, or two-stage aggregation.</li><li><strong>Adding shard under load</strong>: dual-write/backfill + atomic routing cutover or consistent-hash range split while draining in-flight batches cleanly.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-19" data-id="T1-19" data-imp="3" data-diff="M" data-search="T1-19 Synchronous versus asynchronous replication, quorums and read-your-writes. What does each choice do to your RPO? A replica is 30 seconds behind and the primary dies. What has the client lost, and how do you find out?">
 <div class="q-meta">
@@ -289,6 +308,7 @@
 </div>
 <p class="q-prompt">Synchronous versus asynchronous replication, quorums and read-your-writes. What does each choice do to your RPO?</p>
 <ul class="q-probes"><li>A replica is 30 seconds behind and the primary dies. What has the client lost, and how do you find out?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Sync replication / quorum (<code>W + R &gt; N</code>)</strong>: <code>RPO = 0</code> at the cost of cross-AZ/region write latency and availability if quorum is lost. <strong>Async</strong>: low latency, <code>RPO &gt; 0</code>.</li><li><strong>30s lag &amp; primary dies</strong>: up to 30s of committed transactions are lost (<code>RPO ≈ 30s</code>); detect by reconciling client/upstream sequence numbers, outbox/Kafka offsets, or transaction logs against downstream systems.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-20" data-id="T1-20" data-imp="4" data-diff="M" data-search="T1-20 Two-phase commit, saga, transactional outbox. Why is 2PC usually avoided, and when would you still use it? What happens when the coordinator itself fails mid-commit?">
 <div class="q-meta">
@@ -301,6 +321,7 @@
 </div>
 <p class="q-prompt">Two-phase commit, saga, transactional outbox. Why is 2PC usually avoided, and when would you still use it?</p>
 <ul class="q-probes"><li>What happens when the coordinator itself fails mid-commit?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why avoid 2PC</strong>: blocking protocol (holds locks across network calls), low availability if any participant slows, and poor fit across heterogeneous services/Kafka.</li><li><strong>Still use</strong>: inside a single distributed DB/engine or tightly coupled XA resources where strict atomicity is mandatory.</li><li><strong>Coordinator fails mid-commit</strong>: participants stay in <code>PREPARED</code> state holding locks until the coordinator recovers (or an operator manually resolves heuristics).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-21" data-id="T1-21" data-imp="3" data-diff="M" data-search="T1-21 How is backpressure handled end to end on your pipeline platform? What happens when a consumer is ten times slower than the producer? When is load shedding the right answer in a bank?">
 <div class="q-meta">
@@ -313,6 +334,7 @@
 </div>
 <p class="q-prompt">How is backpressure handled end to end on your pipeline platform? What happens when a consumer is ten times slower than the producer?</p>
 <ul class="q-probes"><li>When is load shedding the right answer in a bank?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>End-to-end backpressure</strong>: bounded queues/buffers → consumer pause (<code>KafkaConsumer.pause()</code>) / pull-based backpressure → HTTP <code>429</code> with <code>Retry-After</code> at ingress.</li><li><strong>Slow consumer (10x)</strong>: isolate slow consumers onto separate consumer groups/topics or spill/buffer to Kafka/GCS so they don&#x27;t stall fast tenants.</li><li><strong>Load shedding in a bank</strong>: shed non-critical telemetry, heavy ad-hoc exports, or rate-limit noisy tenants—never silently drop settled trades or regulatory postings.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-22" data-id="T1-22" data-imp="3" data-diff="H" data-search="T1-22 Gray failures, metastable failures, retry storms, thundering herds. Have you seen one in production? How did you diagnose it? What design change stops it recurring, as opposed to restarting things?">
 <div class="q-meta">
@@ -325,6 +347,7 @@
 </div>
 <p class="q-prompt">Gray failures, metastable failures, retry storms, thundering herds. Have you seen one in production? How did you diagnose it?</p>
 <ul class="q-probes"><li>What design change stops it recurring, as opposed to restarting things?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Mechanisms</strong>: <strong>Gray failure</strong> (node looks &#x27;up&#x27; to health checks while dropping/slowing traffic); <strong>Metastable failure</strong> (retries/caches keep system stuck in degraded state even after trigger clears); <strong>Thundering herd</strong> (simultaneous reconnect/cache miss).</li><li><strong>Permanent fixes</strong>: bounded retries with exponential backoff + full jitter, retry budgets, circuit breakers, connection jitter on startup, request coalescing (<code>singleflight</code>), and health probes testing real work.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-23" data-id="T1-23" data-imp="3" data-diff="M" data-search="T1-23 Caching: strategies, invalidation, stampede protection. Where would you refuse to cache in a bank? How do you invalidate cached entitlements when access is revoked?">
 <div class="q-meta">
@@ -337,6 +360,7 @@
 </div>
 <p class="q-prompt">Caching: strategies, invalidation, stampede protection. Where would you refuse to cache in a bank?</p>
 <ul class="q-probes"><li>How do you invalidate cached entitlements when access is revoked?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Strategies</strong>: cache-aside, read/write-through, single-flight stampede protection, jittered TTLs.</li><li><strong>Refuse to cache</strong>: live cash/position balances during settlement decisions, real-time FX execution quotes, and un-invalidated security entitlements.</li><li><strong>Revoking entitlements</strong>: short-lived tokens (minutes) + push invalidation event (Kafka/PubSub) to edge/cache + critical-action re-check against source of truth.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-24" data-id="T1-24" data-imp="3" data-diff="M" data-search="T1-24 Ordering guarantees: per key versus global. A consumer needs trade, amend and cancel in order, but they arrive on different partitions. What do you do? What if strict global order really is required?">
 <div class="q-meta">
@@ -349,6 +373,7 @@
 </div>
 <p class="q-prompt">Ordering guarantees: per key versus global. A consumer needs trade, amend and cancel in order, but they arrive on different partitions. What do you do?</p>
 <ul class="q-probes"><li>What if strict global order really is required?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Trade/Amend/Cancel on wrong partitions</strong>: fix the producer partition key to the root entity (<code>trade_id</code> or <code>account_id</code>, never random/round-robin).</li><li><strong>If arriving out-of-order anyway</strong>: include <code>version</code>/<code>sequence_number</code>, buffer briefly or apply state-machine/resequencing logic so an early Cancel isn&#x27;t overwritten by a late Trade.</li><li><strong>Strict global order</strong>: single partition / single sequencer (limits throughput)—only use for global sequence assignment, then fan out.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-25" data-id="T1-25" data-imp="3" data-diff="M" data-search="T1-25 The dual-write problem. Where does it exist in your estate right now? How would you remove it without a rewrite?">
 <div class="q-meta">
@@ -361,6 +386,7 @@
 </div>
 <p class="q-prompt">The dual-write problem. Where does it exist in your estate right now?</p>
 <ul class="q-probes"><li>How would you remove it without a rewrite?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Dual-write problem</strong>: updating DB + publishing to Kafka/Solace in one method without atomicity—one succeeds, the other fails, leaving permanent inconsistency.</li><li><strong>Remove without rewrite</strong>: adopt the <strong>Transactional Outbox</strong> pattern (insert event into an <code>outbox</code> table in the same DB txn) + CDC (Debezium/IBM CDC) or polling publisher to push to Kafka idempotently.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-26" data-id="T1-26" data-imp="2" data-diff="M" data-search="T1-26 How do you design for clock-independent, replayable processing so a rerun produces the same output? How do you handle &#x27;now&#x27; and reference data that changes between runs?">
 <div class="q-meta">
@@ -373,6 +399,7 @@
 </div>
 <p class="q-prompt">How do you design for clock-independent, replayable processing so a rerun produces the same output?</p>
 <ul class="q-probes"><li>How do you handle &#x27;now&#x27; and reference data that changes between runs?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Deterministic replay</strong>: inject <code>business_date</code> and <code>as_of_ts</code> as explicit parameters (never <code>Instant.now()</code> inside core logic), and version/snapshot reference data (<code>SCD2</code> / immutable ref-data tag per run).</li><li><strong>Pinning inputs</strong>: record exact input offsets/file manifests + code version + ref-data snapshot ID so reruns reproduce identical outputs.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="microservices">
 <div class="section-header">
@@ -391,6 +418,7 @@
 </div>
 <p class="q-prompt">When should you not use microservices?</p>
 <ul class="q-probes"><li>Modular monolith versus microservices for a team of eight.</li><li>Give me your honest assessment of the Insight platform at RBS.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Avoid microservices when</strong>: small team (&lt;10–15), domain boundaries are still unclear, low-latency ACID joins across entities are required, or org lacks CI/CD, observability, and automation maturity.</li><li><strong>Team of 8</strong>: a <strong>modular monolith</strong> (clear package/module boundaries, single deployment, shared transactional DB) beats 15 microservices on delivery speed and ops simplicity.</li><li><strong>Insight @ RBS</strong>: [Insert your honest assessment — where service proliferation added coordination/ops overhead vs clear domain seams].</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-28" data-id="T1-28" data-imp="4" data-diff="M" data-search="T1-28 How do you decide service boundaries? Propose bounded contexts for a custody domain: settlement, positions, corporate actions, cash, client reporting. Where do shared reference data (instruments, accounts, standing settlement instructions) live? Which boundary would you expect to get wrong first?">
 <div class="q-meta">
@@ -403,6 +431,7 @@
 </div>
 <p class="q-prompt">How do you decide service boundaries? Propose bounded contexts for a custody domain: settlement, positions, corporate actions, cash, client reporting.</p>
 <ul class="q-probes"><li>Where do shared reference data (instruments, accounts, standing settlement instructions) live?</li><li>Which boundary would you expect to get wrong first?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bounded contexts</strong>: <strong>Positions</strong> (holdings/balances), <strong>Settlement</strong> (instructions &amp; lifecycle), <strong>Corporate Actions</strong> (events/elections), <strong>Cash</strong> (movements/forecasts), <strong>Client Reporting</strong> (statements/extracts).</li><li><strong>Shared reference data</strong>: owned by dedicated <strong>Reference Data</strong> context (instruments, accounts, SSIs) published as versioned events/compacted topics + cached locally read-only.</li><li><strong>Wrong boundary first</strong>: splitting <strong>Cash</strong> and <strong>Settlement</strong> or <strong>Positions</strong> too finely before clarifying whether cash movements belong inside or alongside position keeping.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-29" data-id="T1-29" data-imp="3" data-diff="M" data-search="T1-29 What are the symptoms of a distributed monolith? How do you detect one and how do you fix it? Which metric would reveal it — services deployed together, shared change sets?">
 <div class="q-meta">
@@ -415,6 +444,7 @@
 </div>
 <p class="q-prompt">What are the symptoms of a distributed monolith? How do you detect one and how do you fix it?</p>
 <ul class="q-probes"><li>Which metric would reveal it — services deployed together, shared change sets?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Symptoms</strong>: lock-step deployments (&#x27;release train&#x27; of 10 services), shared database tables, chatty synchronous call chains, and every small feature touching 5 repos.</li><li><strong>Metrics</strong>: deployment coupling (how often service A and B deploy together), PR blast radius across repos, and cross-service p99 fan-out.</li><li><strong>Fix</strong>: merge overly chatty services back together, eliminate shared DB access, and introduce async domain events.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-30" data-id="T1-30" data-imp="4" data-diff="M" data-search="T1-30 Synchronous calls (REST, gRPC) versus events. How do you choose? When is request-reply over messaging justified?">
 <div class="q-meta">
@@ -427,6 +457,7 @@
 </div>
 <p class="q-prompt">Synchronous calls (REST, gRPC) versus events. How do you choose?</p>
 <ul class="q-probes"><li>When is request-reply over messaging justified?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Synchronous (REST/gRPC)</strong>: caller needs an immediate decision/validation (<code>check balance</code>, <code>get position</code>, <code>auth</code>) and failure must propagate immediately.</li><li><strong>Events (Kafka/Solace)</strong>: state-change notifications, decoupling multiple consumers, buffering spikes, and cross-domain workflows.</li><li><strong>Request-reply over messaging</strong>: justified for legacy mainframe/broker bridges, guaranteed durable async tasks, or brokered routing (Solace) when HTTP coupling isn&#x27;t desirable.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-31" data-id="T1-31" data-imp="3" data-diff="M" data-search="T1-31 Saga: orchestration versus choreography. Design one for a corporate action election leading to an instruction and a cash posting. One step cannot be undone (a SWIFT message has gone out). How do you compensate? How do you make saga state visible to Operations?">
 <div class="q-meta">
@@ -439,6 +470,7 @@
 </div>
 <p class="q-prompt">Saga: orchestration versus choreography. Design one for a corporate action election leading to an instruction and a cash posting.</p>
 <ul class="q-probes"><li>One step cannot be undone (a SWIFT message has gone out). How do you compensate?</li><li>How do you make saga state visible to Operations?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Orchestration vs Choreography</strong>: use <strong>orchestration</strong> (explicit state machine / Temporal / saga coordinator) for multi-step financial flows like Corp Action Election → Instruction → Cash Posting so state and retries are visible.</li><li><strong>Irreversible step (SWIFT sent)</strong>: cannot &#x27;undo&#x27; externally—compensate via business reversal (SWIFT cancellation <code>MT599</code>/<code>camt.056</code>, reversing cash entry, raising Ops exception).</li><li><strong>Ops visibility</strong>: persist saga state transitions with correlation IDs and surface stuck/compensating cases in an Ops dashboard.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-32" data-id="T1-32" data-imp="3" data-diff="M" data-search="T1-32 Transactional outbox with CDC. How do you implement it, and how do you handle ordering, duplicates and table clean-up? The outbox publisher falls an hour behind. Who notices and what is the impact?">
 <div class="q-meta">
@@ -451,6 +483,7 @@
 </div>
 <p class="q-prompt">Transactional outbox with CDC. How do you implement it, and how do you handle ordering, duplicates and table clean-up?</p>
 <ul class="q-probes"><li>The outbox publisher falls an hour behind. Who notices and what is the impact?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Implementation</strong>: write domain change + outbox row (<code>event_id, aggregate_id, payload, created_at</code>) in one local DB txn; CDC reads WAL/redo log and publishes to Kafka keyed by <code>aggregate_id</code>.</li><li><strong>Ordering &amp; duplicates</strong>: partition by <code>aggregate_id</code>; consumers deduplicate on <code>event_id</code>. <strong>Clean-up</strong>: partitioned outbox table (<code>DROP PARTITION</code> daily) or periodic batch delete of published rows.</li><li><strong>Publisher 1h behind</strong>: monitor outbox lag metric/alert; downstream SLAs slip, Ops/consumers see stale state, and WAL/redo disk must be sized to survive backlog.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-33" data-id="T1-33" data-imp="3" data-diff="H" data-search="T1-33 CQRS and event sourcing. What do they give an audit-heavy bank, and what are the traps? Event schema evolution, replay time, snapshots, right to erasure.">
 <div class="q-meta">
@@ -463,6 +496,7 @@
 </div>
 <p class="q-prompt">CQRS and event sourcing. What do they give an audit-heavy bank, and what are the traps?</p>
 <ul class="q-probes"><li>Event schema evolution, replay time, snapshots, right to erasure.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Benefits</strong>: complete immutable audit trail of every state transition, temporal &#x27;time-travel&#x27; queries, and independent scaling/optimisation of read models.</li><li><strong>Traps</strong>: <strong>schema evolution</strong> (upcasters/versioned events), <strong>slow replay</strong> (mitigate with periodic snapshots), <strong>eventual consistency</strong> on read projections, and <strong>GDPR right to erasure</strong> (crypto-shredding: encrypt PII per customer key and delete the key).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-34" data-id="T1-34" data-imp="3" data-diff="M" data-search="T1-34 Database per service. How do you then build reports that join across services? How fresh must that reporting store be, and who owns it?">
 <div class="q-meta">
@@ -475,6 +509,7 @@
 </div>
 <p class="q-prompt">Database per service. How do you then build reports that join across services?</p>
 <ul class="q-probes"><li>How fresh must that reporting store be, and who owns it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cross-service reporting</strong>: never do distributed API joins at query time; publish domain events/CDC into a dedicated reporting store / ODS / warehouse (CDW or ClickHouse).</li><li><strong>Ownership &amp; freshness</strong>: clear data product contract defines freshness SLA (e.g., seconds in ODS vs T+1 batch in warehouse) and domain producers own schema stability.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-35" data-id="T1-35" data-imp="3" data-diff="M" data-search="T1-35 Service-to-service security: mTLS, OAuth2 client credentials, token exchange. How do you carry the end user&#x27;s identity and entitlements through five hops? How do you revoke access part-way through a session?">
 <div class="q-meta">
@@ -487,6 +522,7 @@
 </div>
 <p class="q-prompt">Service-to-service security: mTLS, OAuth2 client credentials, token exchange. How do you carry the end user&#x27;s identity and entitlements through five hops?</p>
 <ul class="q-probes"><li>How do you revoke access part-way through a session?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Five-hop identity</strong>: use <strong>mTLS</strong> (workload identity via SPIFFE/Workload Identity) for transport trust + <strong>OAuth2 Token Exchange (RFC 8693)</strong> or signed short-lived JWT carrying end-user <code>sub</code> and scopes/entitlements (without letting intermediate services escalate privileges).</li><li><strong>Mid-session revocation</strong>: short JWT TTLs (e.g., 5 mins) + token revocation list / introspection cache / event-driven session kill for high-risk entitlements.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-36" data-id="T1-36" data-imp="3" data-diff="M" data-search="T1-36 What does a service mesh give you and what does it cost? Sidecar versus ambient or eBPF. Did CFS adopt one? What did it cost in latency and operational complexity?">
 <div class="q-meta">
@@ -499,6 +535,7 @@
 </div>
 <p class="q-prompt">What does a service mesh give you and what does it cost? Sidecar versus ambient or eBPF. Did CFS adopt one?</p>
 <ul class="q-probes"><li>What did it cost in latency and operational complexity?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Gives you</strong>: zero-code mTLS, traffic shifting/canary, retries/timeouts, and uniform L7 telemetry.</li><li><strong>Costs</strong>: sidecar CPU/memory overhead (~1–3 ms per hop), complex debugging, and upgrade toil. <strong>Ambient / eBPF</strong> (Cilium/Istio Ambient) removes per-pod sidecar overhead.</li><li><strong>CFS context</strong>: be explicit on whether CFS used gateway/Spring starter conventions vs full service mesh and measure whether latency/ops overhead paid off.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-37" data-id="T1-37" data-imp="3" data-diff="L" data-search="T1-37 API gateway, backend-for-frontend and service mesh. Who is responsible for what? Where does authentication go, and where does authorisation go?">
 <div class="q-meta">
@@ -511,6 +548,7 @@
 </div>
 <p class="q-prompt">API gateway, backend-for-frontend and service mesh. Who is responsible for what?</p>
 <ul class="q-probes"><li>Where does authentication go, and where does authorisation go?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>API Gateway</strong>: north–south ingress—TLS termination, external authN (OAuth/OIDC), rate limiting, WAF, routing.</li><li><strong>BFF (Backend-for-Frontend)</strong>: aggregates/shapes payloads for a specific UI (e.g., REAP React app) and manages browser session/PKCE.</li><li><strong>Service Mesh</strong>: east–west service-to-service mTLS, coarse service identity authZ, traffic routing, observability.</li><li><strong>AuthN vs AuthZ</strong>: authenticate at the edge/gateway; enforce fine-grained business <strong>authorisation</strong> (account/client entitlements) inside domain services/data layer.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-38" data-id="T1-38" data-imp="3" data-diff="M" data-search="T1-38 Versioning and backward compatibility between services. How do you use consumer-driven contract tests, and how do you retire an old version? A consumer refuses to move off version one. What do you do?">
 <div class="q-meta">
@@ -523,6 +561,7 @@
 </div>
 <p class="q-prompt">Versioning and backward compatibility between services. How do you use consumer-driven contract tests, and how do you retire an old version?</p>
 <ul class="q-probes"><li>A consumer refuses to move off version one. What do you do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Compatibility</strong>: additive-only changes, semantic versioning, <strong>consumer-driven contract tests</strong> (Pact/OpenAPI diff in CI) so producers don&#x27;t silently break consumers.</li><li><strong>Retiring v1</strong>: publish deprecation notice + sunset header/timeline, track per-consumer traffic on v1, escalate via engineering forum/business sponsor, and enforce cut-off (or chargeback legacy maintenance).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-39" data-id="T1-39" data-imp="3" data-diff="M" data-search="T1-39 How do you trace a request through REST, Kafka and a batch job? What do you propagate and where does the trace usually break? What is your sampling strategy and what does it miss?">
 <div class="q-meta">
@@ -535,6 +574,7 @@
 </div>
 <p class="q-prompt">How do you trace a request through REST, Kafka and a batch job? What do you propagate and where does the trace usually break?</p>
 <ul class="q-probes"><li>What is your sampling strategy and what does it miss?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Propagation</strong>: pass W3C <code>traceparent</code> (<code>trace_id, span_id</code>) in HTTP headers, Kafka record headers, and batch job metadata/correlation tables.</li><li><strong>Where it breaks</strong>: async queues/executors without context propagation, batch consolidations (many-to-one fan-in), or external MQ/file drops.</li><li><strong>Sampling</strong>: head-based (e.g., 1–5%) misses rare errors; use <strong>tail-based sampling</strong> (keep 100% of errors and slow p99 traces, sample normal traffic).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-40" data-id="T1-40" data-imp="3" data-diff="M" data-search="T1-40 Testing strategy for 50 services. What sits at each level, and why do you keep end-to-end tests few? How do you stop the suite taking four hours?">
 <div class="q-meta">
@@ -547,6 +587,7 @@
 </div>
 <p class="q-prompt">Testing strategy for 50 services. What sits at each level, and why do you keep end-to-end tests few?</p>
 <ul class="q-probes"><li>How do you stop the suite taking four hours?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pyramid</strong>: fast unit tests (domain logic) → component/integration tests (Testcontainers) → <strong>consumer-driven contract tests</strong> (replaces fragile mesh E2E) → small curated smoke/E2E suite for critical journeys.</li><li><strong>Avoid 4-hour suites</strong>: run contracts independently per repo, parallelise tests, use synthetic minimal fixtures, and run full E2E asynchronously/post-merge or on release candidates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-41" data-id="T1-41" data-imp="3" data-diff="M" data-search="T1-41 Zero-downtime deployment with a database schema change. Walk through expand and contract. Blue-green versus canary versus rolling. Which for a stateful consumer?">
 <div class="q-meta">
@@ -559,6 +600,7 @@
 </div>
 <p class="q-prompt">Zero-downtime deployment with a database schema change. Walk through expand and contract.</p>
 <ul class="q-probes"><li>Blue-green versus canary versus rolling. Which for a stateful consumer?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Expand and Contract</strong>: (1) *Expand*: add nullable column/new table + dual-write/backfill; (2) Deploy new code reading/writing both; (3) *Contract*: drop old column/code once old instances are gone.</li><li><strong>Stateful consumer</strong>: <strong>rolling update</strong> with cooperative Kafka rebalancing (<code>static membership</code>) or controlled <strong>blue-green</strong> drain—avoid running two conflicting versions consuming the same stateful group unless idempotent.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-42" data-id="T1-42" data-imp="4" data-diff="H" data-search="T1-42 CFS is &quot;opinionated microservice hosting&quot;. What are the opinions? What can a team not do? What happens when a team has a legitimate need to break a rule? How do you roll a JDK or Spring Boot upgrade across every hosted service? How does CFS compare with an internal developer platform built on Backstage and golden paths?">
 <div class="q-meta">
@@ -571,6 +613,7 @@
 </div>
 <p class="q-prompt">CFS is &quot;opinionated microservice hosting&quot;. What are the opinions? What can a team not do?</p>
 <ul class="q-probes"><li>What happens when a team has a legitimate need to break a rule?</li><li>How do you roll a JDK or Spring Boot upgrade across every hosted service?</li><li>How does CFS compare with an internal developer platform built on Backstage and golden paths?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Opinionated hosting (CFS)</strong>: standardised Spring Boot/runtime base images, baked-in observability/mTLS/config/secrets, mandatory health probes, and approved deployment templates.</li><li><strong>Breaking a rule</strong>: formal time-boxed architecture exception with clear risk/exit plan (or build an escape hatch only if multiple teams prove the gap).</li><li><strong>Estate-wide JDK/Spring upgrades</strong>: automated PR bots (OpenRewrite/Renovate), platform base-image rebuilds, canary tenants, and tracked compliance deadlines. <strong>vs Backstage</strong>: CFS enforces runtime/infra opinions; Backstage provides the discovery portal and golden-path scaffolding.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-43" data-id="T1-43" data-imp="3" data-diff="M" data-search="T1-43 Conway&#x27;s law and team topology. How many services per team is too many? Have you had a service owned by nobody? What did you do?">
 <div class="q-meta">
@@ -583,6 +626,7 @@
 </div>
 <p class="q-prompt">Conway&#x27;s law and team topology. How many services per team is too many?</p>
 <ul class="q-probes"><li>Have you had a service owned by nobody? What did you do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Conway&#x27;s Law</strong>: align team boundaries to desired bounded contexts rather than technical layers.</li><li><strong>Too many services</strong>: once a 6–8 person pod owns &gt;4–6 active production services, cognitive load, upgrade toil, and on-call context switching erode quality.</li><li><strong>Orphaned service</strong>: assign an interim owner immediately via forum/VP, freeze feature work, verify consumers, and either adopt into a domain pod or schedule retirement.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-44" data-id="T1-44" data-imp="3" data-diff="H" data-search="T1-44 A client sees cash updated but not the position, because two services are eventually consistent. How do you design that away or make it acceptable? Would a single transactional store have been the better design?">
 <div class="q-meta">
@@ -595,6 +639,7 @@
 </div>
 <p class="q-prompt">A client sees cash updated but not the position, because two services are eventually consistent. How do you design that away or make it acceptable?</p>
 <ul class="q-probes"><li>Would a single transactional store have been the better design?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design fixes</strong>: expose an explicit <code>pending / settling</code> state in UI/API, read from a consistent projection/ODS keyed by correlation/as-of version, or trigger cash &amp; position updates from the same atomic ledger event.</li><li><strong>Single transactional store?</strong> Yes—if strict real-time cross-entity read consistency is core to the product and scale fits one bounded store, don&#x27;t split across services unnecessarily.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-45" data-id="T1-45" data-imp="2" data-diff="M" data-search="T1-45 Shared libraries, sidecars or platform services for cross-cutting concerns. What is the &quot;common library&quot; trap? How do you upgrade a library used by 60 services?">
 <div class="q-meta">
@@ -607,6 +652,7 @@
 </div>
 <p class="q-prompt">Shared libraries, sidecars or platform services for cross-cutting concerns. What is the &quot;common library&quot; trap?</p>
 <ul class="q-probes"><li>How do you upgrade a library used by 60 services?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Common library trap</strong>: embedding business logic or heavy runtime dependencies into a shared JAR couples 60 services to lock-step upgrades and version conflicts.</li><li><strong>Choose</strong>: thin pure-utility libraries (OpenTelemetry SDK, DTOs) vs <strong>sidecars/platform proxies</strong> (networking/mTLS) vs <strong>platform services</strong> (auth, notifications).</li><li><strong>Upgrading 60 services</strong>: semantic versioning, automated PR generation (Renovate/OpenRewrite), and dashboard tracking of vulnerable/stale versions.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-46" data-id="T1-46" data-imp="4" data-diff="M" data-search="T1-46 Strangler-fig migration from a monolith. How do you find seams, where do you put the anti-corruption layer and what do you extract first? How do you keep old and new consistent while both are live?">
 <div class="q-meta">
@@ -619,6 +665,7 @@
 </div>
 <p class="q-prompt">Strangler-fig migration from a monolith. How do you find seams, where do you put the anti-corruption layer and what do you extract first?</p>
 <ul class="q-probes"><li>How do you keep old and new consistent while both are live?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Strangler-fig</strong>: identify clean seams via domain boundaries/high-change modules; place an <strong>Anti-Corruption Layer (ACL)</strong> translating legacy schemas to clean domain models; extract <strong>read-heavy or high-change capabilities first</strong> before touching core ledger writes.</li><li><strong>Dual-live consistency</strong>: single source of truth during transition (either legacy writes + CDC to new, or new writes + sync back to legacy) verified by automated continuous reconciliation.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-47" data-id="T1-47" data-imp="4" data-diff="M" data-search="T1-47 Microservices cost more to run. How do you know they are paying for themselves? What number would make you merge services back together?">
 <div class="q-meta">
@@ -631,6 +678,7 @@
 </div>
 <p class="q-prompt">Microservices cost more to run. How do you know they are paying for themselves?</p>
 <ul class="q-probes"><li>What number would make you merge services back together?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>ROI check</strong>: microservices pay off only if independent team deployability, fault isolation, and scaling speed outweigh the extra cloud, network, observability, and ops cost.</li><li><strong>Merge back trigger</strong>: when two services always deploy together, share the same data model, add &gt;20% latency/infra overhead, or sit idle under one team&#x27;s ownership.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-48" data-id="T1-48" data-imp="3" data-diff="M" data-search="T1-48 Configuration, secrets and feature flags across environments. How do you prevent configuration drift? How long may a feature flag live before it counts as debt?">
 <div class="q-meta">
@@ -643,6 +691,7 @@
 </div>
 <p class="q-prompt">Configuration, secrets and feature flags across environments. How do you prevent configuration drift?</p>
 <ul class="q-probes"><li>How long may a feature flag live before it counts as debt?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Prevent drift</strong>: GitOps single source of truth for config, schema-validated config files in CI, externalised secret managers (Vault/GCP Secret Manager), and immutable artifact promotion.</li><li><strong>Feature flag debt</strong>: temporary release flags expire in <strong>2–4 weeks</strong> (CI lint/alert on stale flags with an owner); only long-lived ops kill-switches stay permanently.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-49" data-id="T1-49" data-imp="1" data-diff="M" data-search="T1-49 Service discovery and client-side versus server-side load balancing on Kubernetes. What goes wrong with long-lived gRPC connections? How do you rebalance connections after a scale-out?">
 <div class="q-meta">
@@ -655,6 +704,7 @@
 </div>
 <p class="q-prompt">Service discovery and client-side versus server-side load balancing on Kubernetes. What goes wrong with long-lived gRPC connections?</p>
 <ul class="q-probes"><li>How do you rebalance connections after a scale-out?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Long-lived gRPC on K8s</strong>: standard K8s <code>ClusterIP</code> (<code>kube-proxy</code>) load-balances per <strong>TCP connection</strong>, not per HTTP/2 RPC—so all requests pin to old pods and new scale-out pods receive zero traffic.</li><li><strong>Fix</strong>: client-side load balancing (headless service + xDS/gRPC DNS resolver), L7 proxy/service mesh (Envoy/Linkerd), or <code>MAX_CONNECTION_AGE</code> on server so connections periodically recycle.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-50" data-id="T1-50" data-imp="3" data-diff="H" data-search="T1-50 One slow dependency takes down 20 services. Explain the mechanism and the design that prevents it. Where exactly do you put the timeout, and what value?">
 <div class="q-meta">
@@ -667,6 +717,7 @@
 </div>
 <p class="q-prompt">One slow dependency takes down 20 services. Explain the mechanism and the design that prevents it.</p>
 <ul class="q-probes"><li>Where exactly do you put the timeout, and what value?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Cascade mechanism</strong>: slow dependency holds threads/connections open → caller&#x27;s thread pool/DB pool exhausts → caller stalls its upstream callers → 20 services hang until OOM/health-check failure.</li><li><strong>Prevention</strong>: strict timeouts (shorter than caller&#x27;s deadline), <strong>bulkheads</strong> (isolated pools per downstream), <strong>circuit breakers</strong> (fail fast), and bounded queues.</li><li><strong>Timeout placement &amp; value</strong>: on every outbound client call/socket (<code>connect + read</code>); set from p99.9 baseline + reasonable tail margin (not infinite defaults).</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="api-design">
 <div class="section-header">
@@ -685,6 +736,7 @@
 </div>
 <p class="q-prompt">Design the REST API for querying positions as of a date, with filtering and pagination.</p>
 <ul class="q-probes"><li>Offset versus cursor pagination. How do you keep pages consistent while data is changing?</li><li>How do you express &quot;as of&quot; and &quot;as at&quot; in the contract?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Contract</strong>: <code>GET /v1/positions?asOfDate=2026-11-27&amp;asAt=2026-11-28T06:00:00Z&amp;accountId=...&amp;limit=100&amp;cursor=...</code> (<code>asOf</code> = business/value date; <code>asAt</code> = bitemporal knowledge timestamp).</li><li><strong>Pagination</strong>: <strong>cursor/keyset pagination</strong> <code>(account_id, isin)</code> beats <code>OFFSET/LIMIT</code> (no missed/duplicated rows when data changes, O(1) index seek instead of O(N) scan). Snapshot/anchor <code>asAt</code> keeps pages consistent.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-52" data-id="T1-52" data-imp="3" data-diff="M" data-search="T1-52 REST, gRPC, GraphQL, asynchronous APIs. When do you use each? Which of those choices have you regretted?">
 <div class="q-meta">
@@ -697,6 +749,7 @@
 </div>
 <p class="q-prompt">REST, gRPC, GraphQL, asynchronous APIs. When do you use each?</p>
 <ul class="q-probes"><li>Which of those choices have you regretted?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>REST</strong>: external/partner APIs, standard CRUD/queries, cacheable HTTP semantics. <strong>gRPC</strong>: high-throughput internal service-to-service, strict Protobuf contracts, streaming.</li><li><strong>GraphQL</strong>: BFF aggregation for complex UIs with varied screen needs (watch N+1 &amp; query-cost limits). <strong>Async/Events</strong>: decoupled workflows &amp; bulk feeds.</li><li><strong>Regrets</strong>: exposing GraphQL directly over core databases or using REST for high-frequency internal chatty calls.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-53" data-id="T1-53" data-imp="2" data-diff="M" data-search="T1-53 Rate limiting and quotas per tenant. Which algorithm, where is it enforced and how do you keep counters consistent across nodes? Should the limiter fail open or closed?">
 <div class="q-meta">
@@ -709,6 +762,7 @@
 </div>
 <p class="q-prompt">Rate limiting and quotas per tenant. Which algorithm, where is it enforced and how do you keep counters consistent across nodes?</p>
 <ul class="q-probes"><li>Should the limiter fail open or closed?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Algorithms</strong>: <strong>Token Bucket</strong> (allows controlled bursts, smooth average) or <strong>Sliding Window Counter</strong> (low memory).</li><li><strong>Where &amp; Consistency</strong>: enforce at API Gateway/edge using local in-memory counters synced periodically or fast Redis Lua atomic scripts per tenant.</li><li><strong>Fail open vs closed</strong>: fail <strong>open</strong> for normal authenticated reads (protect availability over strict quota during Redis blip); fail <strong>closed</strong> for expensive unauthenticated/DDoS-prone endpoints.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-54" data-id="T1-54" data-imp="2" data-diff="M" data-search="T1-54 Error model, timeouts and retries. How do deadlines propagate through a call chain? Why is &#x27;no timeout&#x27; still the default in so many clients, and how do you find them?">
 <div class="q-meta">
@@ -721,6 +775,7 @@
 </div>
 <p class="q-prompt">Error model, timeouts and retries. How do deadlines propagate through a call chain?</p>
 <ul class="q-probes"><li>Why is &#x27;no timeout&#x27; still the default in so many clients, and how do you find them?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Error model</strong>: RFC 9457 (<code>Problem Details</code>) with stable machine code, correlation ID, retryable flag, and zero stack-trace leaks.</li><li><strong>Deadlines</strong>: propagate remaining time budget (<code>Grpc-Timeout</code> / <code>X-Request-Deadline</code>) so downstream aborts work once the caller has already timed out.</li><li><strong>No-timeout defaults</strong>: many HTTP/JDBC drivers default to <code>0</code>/infinite; catch via CI static-analysis rules, platform Spring starters, and chaos latency injection.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-55" data-id="T1-55" data-imp="2" data-diff="M" data-search="T1-55 Design an API for a long-running operation such as regenerating a year of client statements. The client disconnects half-way. What happens to the job?">
 <div class="q-meta">
@@ -733,6 +788,7 @@
 </div>
 <p class="q-prompt">Design an API for a long-running operation such as regenerating a year of client statements.</p>
 <ul class="q-probes"><li>The client disconnects half-way. What happens to the job?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Async 202 Accepted pattern</strong>: <code>POST /statements/regenerate</code> validates request + idempotency key → returns <code>202 Accepted</code> with <code>Location: /jobs/{jobId}</code>.</li><li><strong>Status &amp; Result</strong>: client polls <code>/jobs/{id}</code> (or subscribes via webhook/SSE) and downloads final artifact from signed object-storage URL. Client disconnect doesn&#x27;t kill the server-side job.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-56" data-id="T1-56" data-imp="4" data-diff="M" data-search="T1-56 API governance for 300 engineers: standards, linting, a catalogue, breaking-change detection. What is enforced by tooling and what by review? What do you do with an API that predates the standard?">
 <div class="q-meta">
@@ -745,6 +801,7 @@
 </div>
 <p class="q-prompt">API governance for 300 engineers: standards, linting, a catalogue, breaking-change detection. What is enforced by tooling and what by review?</p>
 <ul class="q-probes"><li>What do you do with an API that predates the standard?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Enforce by tooling</strong>: Spectral/OpenAPI &amp; Buf linting in CI, automated breaking-change detection blocking merge, and central API catalogue auto-populated from Git.</li><li><strong>Enforce by review</strong>: domain boundaries, security model, and strategic public APIs.</li><li><strong>Legacy APIs</strong>: wrap in gateway/ACL if exposed externally, freeze breaking additions, and grandfather with explicit retirement/migration milestones.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-57" data-id="T1-57" data-imp="2" data-diff="M" data-search="T1-57 An API returns 50 MB responses and clients time out. What are the options? Which would you try first, and what does each cost the consumer?">
 <div class="q-meta">
@@ -757,6 +814,7 @@
 </div>
 <p class="q-prompt">An API returns 50 MB responses and clients time out. What are the options?</p>
 <ul class="q-probes"><li>Which would you try first, and what does each cost the consumer?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Options</strong>: (1) <strong>Pagination + field projection</strong> (try first—cuts payload and memory immediately), (2) <strong>HTTP gzip/zstd compression</strong>, (3) <strong>Async export to GCS/S3 pre-signed URL</strong> for bulk extracts, (4) <strong>Streaming NDJSON / gRPC server stream</strong>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="resilience-patterns">
 <div class="section-header">
@@ -775,6 +833,7 @@
 </div>
 <p class="q-prompt">Timeouts, retries with backoff and jitter, circuit breakers, bulkheads. Explain each and say where each is dangerous.</p>
 <ul class="q-probes"><li>Retries at three layers multiply. How do you budget them?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Patterns</strong>: <strong>Timeouts</strong> (bound wait; dangerous if too short → false failures), <strong>Retries + exp backoff + full jitter</strong> (smooth transient blips; dangerous without idempotency or when retrying non-transient 4xx/overload → retry storm), <strong>Circuit breaker</strong> (shed failing calls; dangerous if thresholds trip on small traffic or block recovery), <strong>Bulkhead</strong> (isolate pools; dangerous if over-fragmented → underutilisation).</li><li><strong>Multi-layer retry amplification</strong>: 3×3×3 = 27x load! Fix by <strong>retrying at one layer only</strong> (typically caller/edge) and enforcing <strong>retry budgets</strong> (e.g., max 10% retry ratio).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-59" data-id="T1-59" data-imp="4" data-diff="M" data-search="T1-59 A downstream system is down for four hours. What does Unity do — queue, spill to disk, drop, stop the producer? What happens when it comes back and four hours of backlog arrives at once?">
 <div class="q-meta">
@@ -787,6 +846,7 @@
 </div>
 <p class="q-prompt">A downstream system is down for four hours. What does Unity do — queue, spill to disk, drop, stop the producer?</p>
 <ul class="q-probes"><li>What happens when it comes back and four hours of backlog arrives at once?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>During 4h outage</strong>: isolate the tenant&#x27;s connector/sink so it doesn&#x27;t fill shared memory; buffer in durable Kafka topic (sized for retention) or spill/park on disk/object storage—never silently drop client data or stall unrelated tenants.</li><li><strong>On recovery</strong>: <strong>rate-limit / throttle replay</strong> (token bucket / max concurrent batch) and prioritise current/SLA-critical feeds if needed so 4 hours of backlog doesn&#x27;t crush the recovering downstream.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-60" data-id="T1-60" data-imp="3" data-diff="M" data-search="T1-60 Poison messages and dead-letter queues. Who owns the DLQ, how is it replayed and how do you stop it becoming a graveyard? How old is the oldest message in your dead-letter queue today?">
 <div class="q-meta">
@@ -799,6 +859,7 @@
 </div>
 <p class="q-prompt">Poison messages and dead-letter queues. Who owns the DLQ, how is it replayed and how do you stop it becoming a graveyard?</p>
 <ul class="q-probes"><li>How old is the oldest message in your dead-letter queue today?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Ownership</strong>: domain/tenant owns the business payload and replay decision; platform owns the DLQ mechanism, alerting, and retention policy.</li><li><strong>Prevent graveyard</strong>: alert on DLQ depth &amp; message age (&gt;X hours), require metadata (<code>error_code, failed_at, schema_version</code>), and provide a self-service inspect-fix-replay tool + expiry/archival SLA.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-61" data-id="T1-61" data-imp="3" data-diff="M" data-search="T1-61 Explain static stability and control-plane versus data-plane separation. If your control plane is down, do running pipelines keep running? Have you tested it, or is it an assumption?">
 <div class="q-meta">
@@ -811,6 +872,7 @@
 </div>
 <p class="q-prompt">Explain static stability and control-plane versus data-plane separation. If your control plane is down, do running pipelines keep running?</p>
 <ul class="q-probes"><li>Have you tested it, or is it an assumption?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Static stability</strong>: system keeps functioning using its current cached config/routing even if the control plane (config DB, K8s API, deployment pipeline) goes offline.</li><li><strong>Proof &gt; assumption</strong>: verified only when you run a game day killing control-plane access (or observe it during a real control-plane outage) and confirm running pipelines stay green.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-62" data-id="T1-62" data-imp="2" data-diff="M" data-search="T1-62 How do you design a job to be safely restartable from any point? How do you checkpoint without applying a side effect twice?">
 <div class="q-meta">
@@ -823,6 +885,7 @@
 </div>
 <p class="q-prompt">How do you design a job to be safely restartable from any point?</p>
 <ul class="q-probes"><li>How do you checkpoint without applying a side effect twice?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Restartable jobs</strong>: break work into deterministic idempotent chunks/windows, checkpoint progress *after* sink commit (or store checkpoint + output in the same atomic transaction), and use atomic temp-file → rename/manifest swaps for object-store sinks.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="whiteboard-sd">
 <div class="section-header">
@@ -841,6 +904,7 @@
 </div>
 <p class="q-prompt">Design a multi-tenant integration platform for 8,000 pipelines, 12 tenant teams and three regions, one of them mainland China.</p>
 <ul class="q-probes"><li>Probes: isolation model, control plane, pipeline definition model, scheduling, backpressure, upgrades, cost attribution, data residency.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Architecture</strong>: declarative GitOps control plane (pipeline specs, schema validation, scheduler/DAG, RBAC) separated from regional data planes (GCP, Alibaba China, on-prem K8s).</li><li><strong>Tenancy &amp; Isolation</strong>: pooled Kafka/observability with strict ACLs + quotas; namespace-per-tenant compute with resource quotas/network policies; siloed pools/clusters for regulated/China data residency.</li><li><strong>Scale &amp; Ops</strong>: bounded backpressure, canary tenant upgrades, automated showback tagging (<code>tenant_id, pipeline_id</code>), and static stability if control plane degrades.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-02" data-id="SD-02" data-imp="4" data-diff="H" data-search="SD-02 Design a custody operational data store for trade and position reporting, fed by CDC from the core custody system and serving APIs and client reports. Probes: bitemporal model, ingestion consistency, corrections, query patterns, entitlements, reconciliation back to source.">
 <div class="q-meta">
@@ -853,6 +917,7 @@
 </div>
 <p class="q-prompt">Design a custody operational data store for trade and position reporting, fed by CDC from the core custody system and serving APIs and client reports.</p>
 <ul class="q-probes"><li>Probes: bitemporal model, ingestion consistency, corrections, query patterns, entitlements, reconciliation back to source.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Ingestion</strong>: Log-based CDC from core custody → Kafka (partitioned by <code>account_id</code> / <code>trade_id</code>, compacted/retained) → idempotent writer into <strong>Bitemporal ODS</strong> (<code>valid_from/to</code> business date + <code>tx_from/to</code> system timestamp).</li><li><strong>Serving</strong>: API layer enforcing client entitlements (ABAC/row-level) + cursor pagination; continuous source-to-target control-total reconciliation; corrections append new system versions without overwriting reported history.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-03" data-id="SD-03" data-imp="3" data-diff="H" data-search="SD-03 Design client report generation and distribution: statements, SWIFT messages, files and a portal, with an on-time delivery SLA across time zones. Probes: cut-offs, dependency on upstream completeness, retries, re-issue, proof of delivery, peak load at month-end.">
 <div class="q-meta">
@@ -865,6 +930,7 @@
 </div>
 <p class="q-prompt">Design client report generation and distribution: statements, SWIFT messages, files and a portal, with an on-time delivery SLA across time zones.</p>
 <ul class="q-probes"><li>Probes: cut-offs, dependency on upstream completeness, retries, re-issue, proof of delivery, peak load at month-end.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pipeline</strong>: Cut-off/Completeness Gate (verifies all upstream feeds/NAV closed) → Report Job Orchestrator (idempotent per <code>client, date, report_type, version</code>) → Renderers (PDF/CSV/SWIFT/Portal) → Distribution Channels with signed proof of delivery.</li><li><strong>Month-end peak</strong>: autoscaled stateless render workers, priority queues by client SLA/time-zone (APAC → EMEA → Americas), and controlled re-issue versioning (<code>v1, v2 RESTATED</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-04" data-id="SD-04" data-imp="3" data-diff="H" data-search="SD-04 Design the store and distribution layer for FRTB P&amp;L vectors at ten times today&#x27;s volume, with restatements and seven years of retention. Probes: file layout, partitioning, cost model, consumer access, late and corrected data, lineage.">
 <div class="q-meta">
@@ -877,6 +943,7 @@
 </div>
 <p class="q-prompt">Design the store and distribution layer for FRTB P&amp;L vectors at ten times today&#x27;s volume, with restatements and seven years of retention.</p>
 <ul class="q-probes"><li>Probes: file layout, partitioning, cost model, consumer access, late and corrected data, lineage.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Storage</strong>: Immutable <strong>Parquet</strong> on GCS partitioned by <code>business_date / run_type / desk / version</code>, small-file compaction, lifecycle tiering (hot 90d → Nearline/Coldline/Archive for 7-year retention with Object Lock).</li><li><strong>Compute &amp; Distribution</strong>: Apache Beam/Dataflow for vector stripping &amp; aggregation; manifest/catalog pointer marking <code>official</code> vs <code>restated</code> run; desk-scoped IAM/API access.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-05" data-id="SD-05" data-imp="4" data-diff="H" data-search="SD-05 Design a generic reconciliation service: two sources, hundreds of millions of rows, tolerances, break management and workflow. Probes: matching algorithm, many-to-many, incremental reconciliation, break ageing, auditability.">
 <div class="q-meta">
@@ -889,6 +956,7 @@
 </div>
 <p class="q-prompt">Design a generic reconciliation service: two sources, hundreds of millions of rows, tolerances, break management and workflow.</p>
 <ul class="q-probes"><li>Probes: matching algorithm, many-to-many, incremental reconciliation, break ageing, auditability.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Matching engine</strong>: partition both sources by canonical matching key <code>(account, isin, ccy, date)</code> → deterministic 1:1 exact match first → tolerant/fuzzy pass (fixed + relative bps tolerance, date window) → constrained many-to-many / subset solver on remaining subset.</li><li><strong>Workflow</strong>: incremental delta runs, break lifecycle state machine (New → Assigned → Aged → Resolved/Waived) with full audit trail.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-06" data-id="SD-06" data-imp="4" data-diff="H" data-search="SD-06 Design an intraday cash and liquidity forecasting service for Treasury. Probes: event sources, projected versus actual, currencies and cut-offs, latency, what-if, accuracy measurement.">
 <div class="q-meta">
@@ -901,6 +969,7 @@
 </div>
 <p class="q-prompt">Design an intraday cash and liquidity forecasting service for Treasury.</p>
 <ul class="q-probes"><li>Probes: event sources, projected versus actual, currencies and cut-offs, latency, what-if, accuracy measurement.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Streaming core</strong>: ingest SWIFT/payment messages, settled/pending trades, and repo/margin events into Kafka keyed by <code>(legal_entity, ccy)</code> → stateful stream processor (Flink/Beam) maintaining projected vs actual intraday ladder per cut-off.</li><li><strong>Features</strong>: currency cut-off clocks, what-if stress simulation over snapshot state, and post-close forecast-vs-actual accuracy scoring.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-07" data-id="SD-07" data-imp="4" data-diff="H" data-search="SD-07 Design an agentic service that risk-scores change requests and integrates with Jira and the change-management tool. Probes: inputs, model choice, evaluation, false negatives, prompt injection, human override, audit trail, cost.">
 <div class="q-meta">
@@ -913,6 +982,7 @@
 </div>
 <p class="q-prompt">Design an agentic service that risk-scores change requests and integrates with Jira and the change-management tool.</p>
 <ul class="q-probes"><li>Probes: inputs, model choice, evaluation, false negatives, prompt injection, human override, audit trail, cost.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Hybrid deterministic + agentic</strong>: deterministic rules first (blast radius, tier-0 service check, freeze calendar, test/vuln gates) → LLM agent reads Jira/PR diff/incident history via read-only MCP tools to score qualitative risk &amp; cite evidence.</li><li><strong>Safety</strong>: prompt-injection sandboxing (untrusted Jira text never triggers writes), offline eval set tracking false negatives, human override logged in change audit trail, token/latency budget.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-08" data-id="SD-08" data-imp="3" data-diff="H" data-search="SD-08 Design a data quality control framework for NAV accuracy. Probes: rule definition, where controls run, thresholds, quarantine versus flag, break workflow, attestation, metrics.">
 <div class="q-meta">
@@ -925,6 +995,7 @@
 </div>
 <p class="q-prompt">Design a data quality control framework for NAV accuracy.</p>
 <ul class="q-probes"><li>Probes: rule definition, where controls run, thresholds, quarantine versus flag, break workflow, attestation, metrics.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Framework</strong>: declarative versioned DQ rules (completeness, staleness, price-jump tolerance, accrual checks) running inline on stream ingestion and pre-NAV batch gates.</li><li><strong>Action</strong>: severe/critical breaks <strong>quarantine</strong> + halt NAV sign-off; minor warnings <strong>flag-and-pass</strong> into a break workflow with business attestation and SLA tracking.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-09" data-id="SD-09" data-imp="3" data-diff="H" data-search="SD-09 Design a distributed rate limiter and quota service for a shared API platform. Probes: algorithm, accuracy versus latency, failure mode (open or closed), multi-region.">
 <div class="q-meta">
@@ -937,6 +1008,7 @@
 </div>
 <p class="q-prompt">Design a distributed rate limiter and quota service for a shared API platform.</p>
 <ul class="q-probes"><li>Probes: algorithm, accuracy versus latency, failure mode (open or closed), multi-region.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design</strong>: edge gateways enforce local token-bucket counters synced asynchronously (every ~100–500 ms) with regional Redis cluster for low latency (&lt;2 ms) and global quota accuracy.</li><li><strong>Multi-region &amp; Failure</strong>: regional quota allocations rebalanced dynamically; fail <strong>open</strong> with local fallback limits for core APIs so a limiter outage doesn&#x27;t cause a bank-wide outage.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-10" data-id="SD-10" data-imp="3" data-diff="H" data-search="SD-10 Design a tamper-evident audit log that satisfies a regulator: retention, search, proof of integrity. Probes: append-only storage, cryptographic hash chaining/Merkle trees, key rotation, legal hold, query latency.">
 <div class="q-meta">
@@ -949,6 +1021,7 @@
 </div>
 <p class="q-prompt">Design a tamper-evident audit log that satisfies a regulator: retention, search, proof of integrity.</p>
 <ul class="q-probes"><li>Probes: append-only storage, cryptographic hash chaining/Merkle trees, key rotation, legal hold, query latency.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design</strong>: append-only ingestion → cryptographic <strong>hash-chained / Merkle tree</strong> batches anchored periodically to immutable WORM storage (GCS Bucket Lock / S3 Object Lock) + KMS-signed roots.</li><li><strong>Search &amp; Ops</strong>: indexed metadata in Elasticsearch/ClickHouse for fast regulator queries; cryptographic verification CLI proves zero tampering/gaps.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-11" data-id="SD-11" data-imp="3" data-diff="H" data-search="SD-11 Design alert routing for a platform with 12 tenant teams: ownership, de-duplication, escalation, follow-the-sun. Probes: ownership metadata, storm suppression, SLO burn-rate routing, handover across London/Pune/Guangzhou/HK.">
 <div class="q-meta">
@@ -961,6 +1034,7 @@
 </div>
 <p class="q-prompt">Design alert routing for a platform with 12 tenant teams: ownership, de-duplication, escalation, follow-the-sun.</p>
 <ul class="q-probes"><li>Probes: ownership metadata, storm suppression, SLO burn-rate routing, handover across London/Pune/Guangzhou/HK.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design</strong>: mandatory ownership metadata on every pipeline/service → event ingestion → deduplication/correlation window (collapse cascading downstream alerts to root cause) → SLO burn-rate severity → PagerDuty/follow-the-sun schedule (HK/Guangzhou → Pune → London) with escalation timers.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-12" data-id="SD-12" data-imp="3" data-diff="H" data-search="SD-12 Design a scheduler for 8,000 batch pipelines with dependencies, market-holiday calendars, SLAs and catch-up after an outage (scheduling vs event-triggering). It is a holiday in Hong Kong but not in London. What runs? Probes: DAG evaluation, backfill throttling, SLA breach prediction, static stability if scheduler DB degrades.">
 <div class="q-meta">
@@ -973,6 +1047,7 @@
 </div>
 <p class="q-prompt">Design a scheduler for 8,000 batch pipelines with dependencies, market-holiday calendars, SLAs and catch-up after an outage (scheduling vs event-triggering).</p>
 <ul class="q-probes"><li>It is a holiday in Hong Kong but not in London. What runs?</li><li>Probes: DAG evaluation, backfill throttling, SLA breach prediction, static stability if scheduler DB degrades.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Design</strong>: separate <strong>Schedule/Calendar service</strong> (market-holiday calendars per exchange/country: HK holiday skips HK-dependent jobs while London jobs still run) + <strong>DAG State Engine</strong> (supports time triggers + upstream event completion) + <strong>Catch-up Controller</strong>.</li><li><strong>Outage catch-up</strong>: coalesce duplicate missed ticks or throttle backfill concurrency by SLA priority so 8,000 jobs don&#x27;t stampede workers.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-13" data-id="SD-13" data-imp="2" data-diff="H" data-search="SD-13 Design REAP for bank-wide use: data model, forecasting, multi-team access, entitlements, scaling from three teams to three hundred. Probes: tenancy model, schema extensibility, RBAC/ABAC, noisy-neighbour isolation.">
 <div class="q-meta">
@@ -985,6 +1060,7 @@
 </div>
 <p class="q-prompt">Design REAP for bank-wide use: data model, forecasting, multi-team access, entitlements, scaling from three teams to three hundred.</p>
 <ul class="q-probes"><li>Probes: tenancy model, schema extensibility, RBAC/ABAC, noisy-neighbour isolation.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Scale 3 → 300 teams</strong>: multi-tenant data isolation (tenant_id + row-level ABAC entitlements), domain-configurable rule/forecast templates, async batch/stream ingestion, React UI with server-side pagination/virtualisation, and dedicated compute pools for heavy forecasters.</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-14" data-id="SD-14" data-imp="4" data-diff="H" data-search="SD-14 Design the zero-downtime migration of 1,000 data flows from a legacy integration platform to a new one. Probes: inventory, parallel run, reconciliation, cutover waves, rollback, decommission evidence.">
 <div class="q-meta">
@@ -997,6 +1073,7 @@
 </div>
 <p class="q-prompt">Design the zero-downtime migration of 1,000 data flows from a legacy integration platform to a new one.</p>
 <ul class="q-probes"><li>Probes: inventory, parallel run, reconciliation, cutover waves, rollback, decommission evidence.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Phases</strong>: (1) Automated inventory &amp; hidden-consumer discovery, (2) Risk-tiered wave planning (low-risk pilot → high-volume → tier-0), (3) <strong>Shadow/parallel run</strong> + automated reconciliation comparing outputs, (4) Canary cutover with instant routing rollback, (5) Formal decommission checklist (data, access, licences, servers).</li></ul></div></details>
 </article>
 <article class="q-card" id="SD-15" data-id="SD-15" data-imp="4" data-diff="H" data-search="SD-15 Design an Internal Developer Platform (IDP) and golden-path deployment control plane for 300 engineers across multi-cloud Kubernetes. Probes: service catalogue, templates, policy-as-code, secrets/identity, progressive delivery, escape hatches.">
 <div class="q-meta">
@@ -1009,6 +1086,7 @@
 </div>
 <p class="q-prompt">Design an Internal Developer Platform (IDP) and golden-path deployment control plane for 300 engineers across multi-cloud Kubernetes.</p>
 <ul class="q-probes"><li>Probes: service catalogue, templates, policy-as-code, secrets/identity, progressive delivery, escape hatches.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>IDP</strong>: Backstage/portal + golden-path templates (Java/Spring, Python, Beam) → GitOps repo + opinionated CI/CD (SAST, SBOM, contract tests, perf gates) → policy-as-code (OPA/Kyverno) → progressive canary rollout → documented escape hatches with expiry.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="design-authority">
 <div class="section-header">
@@ -1027,6 +1105,7 @@
 </div>
 <p class="q-prompt">How do you run a design review? What is on your checklist and what makes you say no?</p>
 <ul class="q-probes"><li>How long does a review take, and what must the team bring?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Checklist</strong>: problem &amp; business SLA, data contracts &amp; ownership, failure modes &amp; blast radius, security/entitlements/residency, observability &amp; 3 a.m. runbook, cost &amp; exit plan.</li><li><strong>Say no on</strong>: unmitigated data-loss/security risk, hidden coupling creating a SPOF, or unowned operational toil.</li><li><strong>Process</strong>: 1-page pre-read 48h prior; 30–45 min focused challenge session—only bring cross-domain, high-risk, or non-standard designs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-64" data-id="T1-64" data-imp="5" data-diff="H" data-search="T1-64 How do you stop a weekly forum of 50 leads becoming a gate that slows 300 engineers down? How long does a team wait for a decision? What is decided outside the forum?">
 <div class="q-meta">
@@ -1039,6 +1118,7 @@
 </div>
 <p class="q-prompt">How do you stop a weekly forum of 50 leads becoming a gate that slows 300 engineers down?</p>
 <ul class="q-probes"><li>How long does a team wait for a decision?</li><li>What is decided outside the forum?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Avoid bottleneck</strong>: empower domain leads/Staff engineers for 80% of local/standard-pattern decisions using paved roads and lightweight async RFCs.</li><li><strong>SLA</strong>: async review within 48h; weekly forum reserved strictly for strategic, cross-cutting, or exception decisions with rapid clear verdicts.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-65" data-id="T1-65" data-imp="4" data-diff="H" data-search="T1-65 On the data mesh, whose proposal did you challenge and how did you win the argument without making enemies? They would say an object-store lakehouse is the industry pattern. Why was it wrong for you? Under what conditions would you reverse your position? What would you have done if you had lost the argument?">
 <div class="q-meta">
@@ -1051,6 +1131,7 @@
 </div>
 <p class="q-prompt">On the data mesh, whose proposal did you challenge and how did you win the argument without making enemies?</p>
 <ul class="q-probes"><li>They would say an object-store lakehouse is the industry pattern. Why was it wrong for you?</li><li>Under what conditions would you reverse your position?</li><li>What would you have done if you had lost the argument?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Data mesh simplification</strong>: acknowledged the textbook S3/Iceberg lakehouse strengths (open storage, Spark/batch ecosystem), then proved with real custody latency, ops team size, and streaming query patterns that Kafka → ClickHouse eliminated small-file/compaction/engine sprawl for our needs.</li><li><strong>Reversal trigger</strong>: if heavy multi-petabyte Spark/ML batch joins became dominant.</li><li><strong>Without enemies / if lost</strong>: argue on shared metrics &amp; PoCs, never ego; if overruled, commit cleanly while logging risks and review milestones.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-66" data-id="T1-66" data-imp="4" data-diff="M" data-search="T1-66 How does a technology get approved or banned in your division? What is the exception process? Give one exception you granted and one you refused.">
 <div class="q-meta">
@@ -1063,6 +1144,7 @@
 </div>
 <p class="q-prompt">How does a technology get approved or banned in your division? What is the exception process?</p>
 <ul class="q-probes"><li>Give one exception you granted and one you refused.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Tech Radar (Adopt / Trial / Assess / Hold)</strong>: new tech requires an owner, security/licensing review, PoC evidence, and support model before <code>Adopt</code>.</li><li><strong>Exceptions</strong>: time-boxed (6–12 months) with explicit exit/remediation owner; grant when business urgency + contained blast radius justify it; refuse when it introduces unpatched EOL risk or breaks tenant isolation.</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-67" data-id="T1-67" data-imp="5" data-diff="H" data-search="T1-67 How do you quantify technical debt and get it funded? What did you ask for last year, and how much did you get?">
 <div class="q-meta">
@@ -1075,6 +1157,7 @@
 </div>
 <p class="q-prompt">How do you quantify technical debt and get it funded?</p>
 <ul class="q-probes"><li>What did you ask for last year, and how much did you get?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Quantify in business terms</strong>: translate debt into monthly incident hours, P1 probability, delayed feature lead time, and wasted cloud/licence spend (e.g., CDW stability &amp; $1.26m savings).</li><li><strong>Funding ask</strong>: propose a clear 15–20% capacity ring-fence or dedicated stabilisation milestone with measurable exit criteria (e.g., incidents -50%).</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-68" data-id="T1-68" data-imp="5" data-diff="M" data-search="T1-68 How do you work with a central architecture function that has standards you disagree with? Give one case where you complied and one where you got the standard changed.">
 <div class="q-meta">
@@ -1087,6 +1170,7 @@
 </div>
 <p class="q-prompt">How do you work with a central architecture function that has standards you disagree with?</p>
 <ul class="q-probes"><li>Give one case where you complied and one where you got the standard changed.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Engage with evidence, not rebellion</strong>: comply where central standards protect enterprise risk (IAM, cyber, audit); bring production metrics/PoC data when a blanket rule hurts latency or cost.</li><li><strong>Probe</strong>: [Insert your real example of complying vs successfully amending a central standard via evidence].</li></ul></div></details>
 </article>
 <article class="q-card" id="T1-69" data-id="T1-69" data-imp="4" data-diff="M" data-search="T1-69 How do you review a design in a technology you know less well than the presenter? Which questions expose a weak design regardless of the technology?">
 <div class="q-meta">
@@ -1099,6 +1183,7 @@
 </div>
 <p class="q-prompt">How do you review a design in a technology you know less well than the presenter?</p>
 <ul class="q-probes"><li>Which questions expose a weak design regardless of the technology?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Universal probing questions</strong>: &#x27;Draw the failure modes and blast radius&#x27;, &#x27;What happens when a dependency slows 10x?&#x27;, &#x27;Who owns data quality &amp; 3 a.m. support?&#x27;, &#x27;What is the worst-case cost at 10x volume?&#x27;, &#x27;How do you migrate/roll back?&#x27;</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="platform-product">
 <div class="section-header">
@@ -1117,6 +1202,7 @@
 </div>
 <p class="q-prompt">What is Unity as a product? Who is the customer and why is it better than each team building its own integration?</p>
 <ul class="q-probes"><li>How do you measure platform success?</li><li>What is your cost per pipeline?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Product mindset</strong>: internal engineering teams (12 CIB tenants) are customers; Unity removes undifferentiated plumbing (connectors, auth, retries, monitoring, multi-cloud deployment, compliance) so product teams ship business logic.</li><li><strong>Measure</strong>: adoption/self-service %, onboarding lead time, reliability SLOs, incident rate, tenant NPS, and declining unit cost per pipeline.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-02" data-id="T2-02" data-imp="4" data-diff="M" data-search="T2-02 Silo, pool and bridge tenancy models. Which does Unity use at the compute, network, data and configuration layers? Describe a noisy-neighbour incident and what you changed. What is the blast radius of a bad platform release?">
 <div class="q-meta">
@@ -1129,6 +1215,7 @@
 </div>
 <p class="q-prompt">Silo, pool and bridge tenancy models. Which does Unity use at the compute, network, data and configuration layers?</p>
 <ul class="q-probes"><li>Describe a noisy-neighbour incident and what you changed.</li><li>What is the blast radius of a bad platform release?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Models</strong>: <strong>Pool</strong> at control plane, Kafka cluster, and shared observability (isolated by ACLs/quotas); <strong>Bridge</strong> at K8s (dedicated namespaces/node pools); <strong>Silo</strong> where regulatory/China residency or extreme noisy-neighbour isolation demands separate clusters.</li><li><strong>Blast radius</strong>: contain platform releases via canary tenant → regional rings → global; isolate tenant memory/CPU via K8s quotas &amp; separate JVM/worker pools.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-03" data-id="T2-03" data-imp="4" data-diff="M" data-search="T2-03 How does a tenant onboard and create a pipeline? Is it self-service? How long from request to production? Which step takes longest, and why is it not automated?">
 <div class="q-meta">
@@ -1141,6 +1228,7 @@
 </div>
 <p class="q-prompt">How does a tenant onboard and create a pipeline? Is it self-service? How long from request to production?</p>
 <ul class="q-probes"><li>Which step takes longest, and why is it not automated?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Self-service flow</strong>: Git repo PR with declarative pipeline config → automated schema/policy validation → CI test → progressive deploy.</li><li><strong>Slowest step</strong>: typically upstream data access approvals, firewall/private-link rules, or manual InfoSec/change approvals—target these first for pre-approved standard templates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-04" data-id="T2-04" data-imp="5" data-diff="H" data-search="T2-04 Twelve tenants on one platform. How do you upgrade it without coordinating 200 developers? What compatibility guarantees do you give? Do you have a canary tenant? How long do you support an old version?">
 <div class="q-meta">
@@ -1153,6 +1241,7 @@
 </div>
 <p class="q-prompt">Twelve tenants on one platform. How do you upgrade it without coordinating 200 developers?</p>
 <ul class="q-probes"><li>What compatibility guarantees do you give?</li><li>Do you have a canary tenant?</li><li>How long do you support an old version?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Zero-coordination upgrades</strong>: strict backward-compatible config/runtime contracts (support N and N-1 versions with clear deprecation windows), automated pre-upgrade static validation against all 8,000 configs, <strong>canary tenant</strong> + synthetic regression suite, and automated rollback.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-05" data-id="T2-05" data-imp="5" data-diff="H" data-search="T2-05 You defined platform-versus-tenant responsibilities. What is the split? A pipeline fails at 3 a.m. — who is paged? How do you decide quickly whether it is a platform fault or a tenant fault? What did tenants push back on? How is the model enforced?">
 <div class="q-meta">
@@ -1165,6 +1254,7 @@
 </div>
 <p class="q-prompt">You defined platform-versus-tenant responsibilities. What is the split? A pipeline fails at 3 a.m. — who is paged?</p>
 <ul class="q-probes"><li>How do you decide quickly whether it is a platform fault or a tenant fault?</li><li>What did tenants push back on?</li><li>How is the model enforced?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Split</strong>: <strong>Platform owns</strong> runtime availability, scheduling engine, connectors, security/isolation, and telemetry; <strong>Tenant owns</strong> pipeline config, business logic, data quality, schema contracts, and target readiness.</li><li><strong>3 a.m. triage</strong>: platform alert routing separates infra/runtime errors (pages platform SRE) from payload/schema/downstream errors (pages tenant on-call) within minutes.</li><li><strong>Enforced via</strong>: automated config lint gates and clear SLA/escalation runbooks.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-06" data-id="T2-06" data-imp="4" data-diff="M" data-search="T2-06 You defined &quot;hosting options&quot; for Unity. What are they, how does a tenant choose and how do the costs differ? Which option would you like to retire?">
 <div class="q-meta">
@@ -1177,6 +1267,7 @@
 </div>
 <p class="q-prompt">You defined &quot;hosting options&quot; for Unity. What are they, how does a tenant choose and how do the costs differ?</p>
 <ul class="q-probes"><li>Which option would you like to retire?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Hosting tiers</strong>: (1) Multi-tenant shared serverless/pooled runtime (lowest cost, strictest limits), (2) Dedicated tenant pool/node-group (medium cost, noisy-neighbour isolation), (3) Dedicated single-tenant cluster/silo (highest cost, strict residency/isolation).</li><li><strong>Retire</strong>: legacy bespoke VM/one-off hosting options that bypass golden-path automation.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-07" data-id="T2-07" data-imp="4" data-diff="M" data-search="T2-07 Showback or chargeback: how do you attribute USD 3m of infrastructure across tenants? Has it changed their behaviour? What did the most expensive tenant say when they saw the figure?">
 <div class="q-meta">
@@ -1189,6 +1280,7 @@
 </div>
 <p class="q-prompt">Showback or chargeback: how do you attribute USD 3m of infrastructure across tenants? Has it changed their behaviour?</p>
 <ul class="q-probes"><li>What did the most expensive tenant say when they saw the figure?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Attributing $3m</strong>: tag every K8s namespace, Dataflow job, storage bucket, and Kafka topic with <code>tenant_id</code>; allocate shared control-plane cost proportionally; publish monthly showback dashboards.</li><li><strong>Behaviour change</strong>: exposing idle jobs, verbose debug logging, and unpartitioned queries triggered tenants to clean up waste alongside our $1.26m savings push.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-08" data-id="T2-08" data-imp="5" data-diff="H" data-search="T2-08 Your largest tenant wants to leave the platform and build its own. What do you do? A tenant wants a feature only they need. What do you do?">
 <div class="q-meta">
@@ -1201,6 +1293,7 @@
 </div>
 <p class="q-prompt">Your largest tenant wants to leave the platform and build its own. What do you do?</p>
 <ul class="q-probes"><li>A tenant wants a feature only they need. What do you do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Largest tenant leaving</strong>: treat as a product discovery moment—understand the real pain (missing feature, latency, cost, governance friction). If Unity genuinely blocks them, fix the platform gap or let non-standard edge cases sit cleanly outside rather than twisting the core for one team.</li><li><strong>One-tenant feature</strong>: build an extension/plugin hook if generalisable; decline custom core forks or let the tenant build/own it via a clean escape hatch.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-09" data-id="T2-09" data-imp="4" data-diff="M" data-search="T2-09 Golden paths versus escape hatches. How opinionated should a platform be? Give an escape hatch you regret allowing.">
 <div class="q-meta">
@@ -1213,6 +1306,7 @@
 </div>
 <p class="q-prompt">Golden paths versus escape hatches. How opinionated should a platform be?</p>
 <ul class="q-probes"><li>Give an escape hatch you regret allowing.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Balance</strong>: golden paths cover 80–90% of workloads with zero friction; escape hatches exist for legitimate edge cases under explicit tenant ownership and time-boxed review.</li><li><strong>Regretted escape hatch</strong>: allowing custom unvalidated scripts/code inside shared runtime workers that caused memory leaks and cross-tenant incidents.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-10" data-id="T2-10" data-imp="5" data-diff="H" data-search="T2-10 How do you prioritise a roadmap across tenants with conflicting needs? What governance sits around it? Which tenant is least happy with the roadmap, and why?">
 <div class="q-meta">
@@ -1225,6 +1319,7 @@
 </div>
 <p class="q-prompt">How do you prioritise a roadmap across tenants with conflicting needs? What governance sits around it?</p>
 <ul class="q-probes"><li>Which tenant is least happy with the roadmap, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Governance</strong>: quarterly Product Advisory Board with all 12 tenant leads; score requests on breadth of benefit, reliability/risk reduction, and cost savings; reserve explicit % capacity for platform health/debt.</li><li><strong>Communication</strong>: publish a transparent &#x27;Now / Next / Not Doing (and why)&#x27; roadmap so unhappy tenants see the trade-off.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-11" data-id="T2-11" data-imp="4" data-diff="M" data-search="T2-11 What service levels does the platform promise? Do you run error budgets? What happens when one is exhausted? When did you last breach one, and what happened?">
 <div class="q-meta">
@@ -1237,6 +1332,7 @@
 </div>
 <p class="q-prompt">What service levels does the platform promise? Do you run error budgets? What happens when one is exhausted?</p>
 <ul class="q-probes"><li>When did you last breach one, and what happened?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>SLOs</strong>: pipeline schedule start latency, platform success rate (excluding tenant payload errors), API availability, and control-plane deployment availability.</li><li><strong>Error budget exhausted</strong>: freeze risky platform feature rollouts and redirect platform sprint capacity exclusively to reliability &amp; incident elimination.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-12" data-id="T2-12" data-imp="4" data-diff="M" data-search="T2-12 What is the developer experience for a tenant engineer: documentation, templates, local testing, CI for pipelines? How do you know it is good? How long before a new engineer ships a first pipeline?">
 <div class="q-meta">
@@ -1249,6 +1345,7 @@
 </div>
 <p class="q-prompt">What is the developer experience for a tenant engineer: documentation, templates, local testing, CI for pipelines? How do you know it is good?</p>
 <ul class="q-probes"><li>How long before a new engineer ships a first pipeline?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>DevEx stack</strong>: CLI/local runner + Docker Compose/Testcontainers for offline pipeline testing, starter templates, instant schema/lint feedback in IDE/PR, and clear error messages.</li><li><strong>Metric</strong>: time-to-first-pipeline for a new engineer (aim for hours/1 day, not weeks) and regular DevEx survey score.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-13" data-id="T2-13" data-imp="4" data-diff="M" data-search="T2-13 Map your organisation onto Team Topologies: platform, enabling, stream-aligned, complicated-subsystem. Where is cognitive load too high today?">
 <div class="q-meta">
@@ -1261,6 +1358,7 @@
 </div>
 <p class="q-prompt">Map your organisation onto Team Topologies: platform, enabling, stream-aligned, complicated-subsystem.</p>
 <ul class="q-probes"><li>Where is cognitive load too high today?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Mapping</strong>: Unity = <strong>Platform team</strong>; SRE/AI guild = <strong>Enabling team</strong>; 12 CIB delivery squads = <strong>Stream-aligned teams</strong>; complex core engines (e.g., matching/FRTB math) = <strong>Complicated-subsystem</strong>.</li><li><strong>High cognitive load</strong>: where stream-aligned teams still struggle with multi-cloud IAM, legacy CDC quirks, or manual release evidence.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-14" data-id="T2-14" data-imp="4" data-diff="H" data-search="T2-14 Three substrates — GCP, Alibaba Cloud and on-premises Kubernetes. How do you keep one platform and one codebase? Where does the abstraction leak? What is materially different on Alibaba Cloud? In what order do you release across regions and why?">
 <div class="q-meta">
@@ -1273,6 +1371,7 @@
 </div>
 <p class="q-prompt">Three substrates — GCP, Alibaba Cloud and on-premises Kubernetes. How do you keep one platform and one codebase? Where does the abstraction leak?</p>
 <ul class="q-probes"><li>What is materially different on Alibaba Cloud?</li><li>In what order do you release across regions and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Single codebase</strong>: abstract infrastructure behind GitOps/Terraform modules and K8s/OCI containers; keep pipeline DSL cloud-agnostic with thin provider adapters (storage, KMS, IAM).</li><li><strong>Where abstraction leaks</strong>: Alibaba Cloud service parity (managed Kafka/Dataflow equivalents, IAM federation, container registries, GFW latency), requiring a pragmatic China adapter &amp; regional release order (<strong>non-prod → canary region → APAC/China → EMEA/US</strong>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-15" data-id="T2-15" data-imp="5" data-diff="H" data-search="T2-15 How do you prevent the platform team becoming a ticket queue? What share of requests is self-service today?">
 <div class="q-meta">
@@ -1285,6 +1384,7 @@
 </div>
 <p class="q-prompt">How do you prevent the platform team becoming a ticket queue?</p>
 <ul class="q-probes"><li>What share of requests is self-service today?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Eliminate ticket queues</strong>: productise top 5 recurring requests into self-service Git PRs/APIs (topic creation, onboarding, quota bumps, log access) with automated guardrails.</li><li><strong>Track</strong>: % self-service vs manual platform tickets weekly; if a ticket type repeats 3 times, automate it.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="integration-patterns">
 <div class="section-header">
@@ -1303,6 +1403,7 @@
 </div>
 <p class="q-prompt">ETL, ELT and streaming. When is batch still the right answer?</p>
 <ul class="q-probes"><li>Which of your pipelines should be streaming and are not?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Batch is right when</strong>: source only cuts end-of-day snapshots/files, downstream needs full cross-sectional consistency (NAV/EOD risk), or cost/simplicity beats sub-minute freshness.</li><li><strong>ELT vs ETL</strong>: ELT when warehouse/ClickHouse has cheap elastic compute and raw lineage matters; ETL when masking PII or enforcing strict contracts before landing.</li><li><strong>Should be streaming</strong>: intraday cash/liquidity, trade/settlement status, and operational exception alerts.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-17" data-id="T2-17" data-imp="3" data-diff="M" data-search="T2-17 Unity runs ETL, API and distribution pipelines. Describe the runtime for each. What engine executes the transformations? What are the throughput limits of each?">
 <div class="q-meta">
@@ -1315,6 +1416,7 @@
 </div>
 <p class="q-prompt">Unity runs ETL, API and distribution pipelines. Describe the runtime for each. What engine executes the transformations?</p>
 <ul class="q-probes"><li>What are the throughput limits of each?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Runtimes</strong>: ETL/Batch (containerised workers / Spark / Beam for heavy transforms), API pipelines (stateless Spring/JVM microservices behind gateway with strict timeouts), Distribution (scheduled/event-driven formatters + SFTP/SWIFT/portal senders).</li><li><strong>Throughput limits</strong>: bounded by DB source read locks, network egress, file-parser memory (use streaming parsers), and downstream ingestion rate.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-18" data-id="T2-18" data-imp="2" data-diff="M" data-search="T2-18 Which enterprise integration patterns do you rely on — router, splitter and aggregator, claim check, idempotent receiver? Is a canonical data model a good idea or a trap?">
 <div class="q-meta">
@@ -1327,6 +1429,7 @@
 </div>
 <p class="q-prompt">Which enterprise integration patterns do you rely on — router, splitter and aggregator, claim check, idempotent receiver?</p>
 <ul class="q-probes"><li>Is a canonical data model a good idea or a trap?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Core EIPs</strong>: <strong>Idempotent Receiver</strong> (mandatory everywhere), <strong>Claim Check</strong> (large payloads in GCS/S3, pointer in Kafka), <strong>Splitter/Aggregator</strong> (chunk large custody files), <strong>Content-Based Router</strong>.</li><li><strong>Canonical model</strong>: useful inside a bounded integration contract for common core entities (account, instrument), <strong>trap</strong> when forced bank-wide across incompatible domains—causes endless schema committee paralysis.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-19" data-id="T2-19" data-imp="3" data-diff="M" data-search="T2-19 File-based integration still dominates custody. How do you make file transfer reliable: atomic arrival, partial files, duplicates, checksums, re-sends? A file arrives twice with different content. Which one wins?">
 <div class="q-meta">
@@ -1339,6 +1442,7 @@
 </div>
 <p class="q-prompt">File-based integration still dominates custody. How do you make file transfer reliable: atomic arrival, partial files, duplicates, checksums, re-sends?</p>
 <ul class="q-probes"><li>A file arrives twice with different content. Which one wins?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Reliable file transfer</strong>: atomic arrival (write <code>.tmp</code> then rename, or <code>.done</code> trigger file), SHA-256 checksum &amp; record-count trailer verification, file-hash/filename deduplication ledger, and automated quarantine + re-send protocol.</li><li><strong>Same filename, different content</strong>: never silently overwrite—quarantine and alert Ops/producer as a collision/restatement error unless explicitly versioned.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-20" data-id="T2-20" data-imp="4" data-diff="H" data-search="T2-20 Is Unity an enterprise service bus by another name? How do you avoid the classic ESB failure of business logic accumulating in the middle? Give an example of logic you pushed back to a tenant.">
 <div class="q-meta">
@@ -1351,6 +1455,7 @@
 </div>
 <p class="q-prompt">Is Unity an enterprise service bus by another name? How do you avoid the classic ESB failure of business logic accumulating in the middle?</p>
 <ul class="q-probes"><li>Give an example of logic you pushed back to a tenant.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Avoid ESB failure</strong>: keep Unity strictly <strong>dumb pipes + smart endpoints</strong>—platform handles routing, transformation syntax, retries, schema checks, and observability; <strong>zero domain/accounting/pricing rules</strong> in the platform.</li><li><strong>Pushback example</strong>: refused embedding client fee calculations or custody entitlement logic inside Unity routing configs—kept that in tenant domain services.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-21" data-id="T2-21" data-imp="3" data-diff="M" data-search="T2-21 A tenant discovers a week of bad data has flowed downstream. How does the platform support correction and replay? How do consumers know which records were corrected?">
 <div class="q-meta">
@@ -1363,6 +1468,7 @@
 </div>
 <p class="q-prompt">A tenant discovers a week of bad data has flowed downstream. How does the platform support correction and replay?</p>
 <ul class="q-probes"><li>How do consumers know which records were corrected?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Correction &amp; replay</strong>: immutable raw landing/archive + offset/timestamp replay + explicit <code>correction / restatement</code> markers (<code>version</code>, <code>supersedes_event_id</code>) so downstream stores overwrite or version cleanly.</li><li><strong>Notify consumers</strong>: publish formal restatement event / manifest status rather than silently mutating old rows.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-22" data-id="T2-22" data-imp="4" data-diff="M" data-search="T2-22 How do you prove a flow is complete end to end across several pipelines — counts, control totals, reconciliation? Who looks at the control report, and what happens when it breaks?">
 <div class="q-meta">
@@ -1375,6 +1481,7 @@
 </div>
 <p class="q-prompt">How do you prove a flow is complete end to end across several pipelines — counts, control totals, reconciliation?</p>
 <ul class="q-probes"><li>Who looks at the control report, and what happens when it breaks?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>End-to-end completeness</strong>: carry correlation/batch IDs across hops; emit control manifests (<code>record_count, hash_sum, total_notional</code>) at source and final sink; automate automated control-total comparison before market cut-off.</li><li><strong>On break</strong>: trigger P2/P1 alert + block automated client distribution until Ops/Tech signs off the break.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-24" data-id="T2-24" data-imp="3" data-diff="M" data-search="T2-24 Distribution to external clients: entitlements, formats, delivery SLAs and proof of delivery. How is this designed? How do you prove a file was delivered complete and unaltered?">
 <div class="q-meta">
@@ -1387,6 +1494,7 @@
 </div>
 <p class="q-prompt">Distribution to external clients: entitlements, formats, delivery SLAs and proof of delivery. How is this designed?</p>
 <ul class="q-probes"><li>How do you prove a file was delivered complete and unaltered?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>External distribution</strong>: strict client entitlement check before rendering → format adapters (PDF, CSV, ISO20022/SWIFT) → SLA scheduler by client timezone → transport (SFTP/AS2/API) with delivery receipt, checksum verification, and immutable audit log.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-25" data-id="T2-25" data-imp="3" data-diff="M" data-search="T2-25 Where should transformation logic live — producer, platform or consumer? A tenant puts business rules into the platform anyway. What do you do?">
 <div class="q-meta">
@@ -1399,6 +1507,7 @@
 </div>
 <p class="q-prompt">Where should transformation logic live — producer, platform or consumer?</p>
 <ul class="q-probes"><li>A tenant puts business rules into the platform anyway. What do you do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Where logic lives</strong>: <strong>Producer</strong> owns cleaning &amp; mapping its internal model to a clean public data contract; <strong>Platform</strong> handles only stateless format/transport conversions; <strong>Consumer</strong> owns its bespoke business aggregations.</li><li><strong>Enforcement</strong>: code/config review gates + linting disallowing complex stateful scripts in platform configs.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="kafka">
 <div class="section-header">
@@ -1417,6 +1526,7 @@
 </div>
 <p class="q-prompt">Explain Kafka&#x27;s architecture: brokers, topics, partitions, replicas, in-sync replicas and the KRaft controller.</p>
 <ul class="q-probes"><li>What happens when the controller quorum is lost?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Architecture</strong>: Brokers store topic partitions (append-only commit logs); one leader + <code>N-1</code> followers per partition; <strong>ISR (In-Sync Replicas)</strong> track replicas caught up within <code>replica.lag.time.max.ms</code>; <strong>KRaft</strong> Raft quorum replaces ZooKeeper for cluster metadata &amp; leader election.</li><li><strong>Controller quorum lost</strong>: running data-plane reads/writes continue briefly for existing leaders, but partition elections, topic changes, and broker joins stall until quorum recovers.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-27" data-id="T2-27" data-imp="3" data-diff="M" data-search="T2-27 Configure a producer and topic for zero data loss. Cover acks, idempotence, min.insync.replicas, unclean leader election and in-flight requests. What availability do you give up?">
 <div class="q-meta">
@@ -1429,6 +1539,7 @@
 </div>
 <p class="q-prompt">Configure a producer and topic for zero data loss. Cover acks, idempotence, min.insync.replicas, unclean leader election and in-flight requests.</p>
 <ul class="q-probes"><li>What availability do you give up?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Zero data loss config</strong>: Producer <code>acks=all</code> + <code>enable.idempotence=true</code> (<code>max.in.flight.requests.per.connection &lt;= 5</code>) + retries; Topic <code>replication.factor=3</code>, <code>min.insync.replicas=2</code>, <code>unclean.leader.election.enable=false</code>.</li><li><strong>Availability trade-off</strong>: if 2 of 3 replicas go down, writes reject with <code>NotEnoughReplicasException</code> (choosing durability over availability).</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-28" data-id="T2-28" data-imp="3" data-diff="M" data-search="T2-28 Consumer groups and rebalancing: eager versus cooperative, static membership, the newer broker-side protocol. What causes a rebalance storm? How do you stop one slow consumer evicting the whole group?">
 <div class="q-meta">
@@ -1441,6 +1552,7 @@
 </div>
 <p class="q-prompt">Consumer groups and rebalancing: eager versus cooperative, static membership, the newer broker-side protocol. What causes a rebalance storm?</p>
 <ul class="q-probes"><li>How do you stop one slow consumer evicting the whole group?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Rebalancing</strong>: *Eager* stops all consumers (stop-the-world); *CooperativeSticky* revokes only moved partitions incrementally; *Static membership* (<code>group.instance.id</code>) avoids rebalances on brief pod restarts; KIP-848 broker-side protocol eliminates client-side sync pauses.</li><li><strong>Rebalance storm</strong>: slow <code>poll()</code> exceeding <code>max.poll.interval.ms</code> or missing heartbeats—fix by bounding <code>max.poll.records</code>, offloading slow work carefully, and tuning session/poll timeouts.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-29" data-id="T2-29" data-imp="3" data-diff="H" data-search="T2-29 Offset management and delivery semantics. How do Kafka transactions give exactly-once for read-process-write, and where does that guarantee end? The sink is a database, not Kafka. Now what?">
 <div class="q-meta">
@@ -1453,6 +1565,7 @@
 </div>
 <p class="q-prompt">Offset management and delivery semantics. How do Kafka transactions give exactly-once for read-process-write, and where does that guarantee end?</p>
 <ul class="q-probes"><li>The sink is a database, not Kafka. Now what?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>EOS (read-process-write)</strong>: Kafka Transaction Coordinator + producer PID/epoch atomically commits output records and <code>__consumer_offsets</code> together (<code>isolation.level=read_committed</code> on downstream consumers).</li><li><strong>Ends at Kafka boundary</strong>: once sinking to Oracle/ClickHouse, Kafka transactions cannot span the external DB—use <strong>idempotent upserts / offset-in-DB-transaction</strong> instead.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-30" data-id="T2-30" data-imp="3" data-diff="M" data-search="T2-30 How do you choose a partition count and a key? What breaks if you add partitions later? You keyed on account ID and one account is 30% of volume. What now?">
 <div class="q-meta">
@@ -1465,6 +1578,7 @@
 </div>
 <p class="q-prompt">How do you choose a partition count and a key? What breaks if you add partitions later?</p>
 <ul class="q-probes"><li>You keyed on account ID and one account is 30% of volume. What now?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Partition count</strong>: <code>max(target_throughput / single_partition_write, target_throughput / single_consumer_read)</code> + growth headroom (don&#x27;t over-partition to 10k unnecessarily due to open files/election time). Adding partitions later <strong>breaks key-hash ordering</strong> for existing keys.</li><li><strong>30% hot account</strong>: salt key (<code>account_id#subkey</code>) if strict total order per account isn&#x27;t required, or isolate whale tenants onto dedicated topics/partitions.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-31" data-id="T2-31" data-imp="3" data-diff="M" data-search="T2-31 Log compaction versus time retention. What are tombstones? Give a use case for a compacted topic in custody. When would you use tiered storage?">
 <div class="q-meta">
@@ -1477,6 +1591,7 @@
 </div>
 <p class="q-prompt">Log compaction versus time retention. What are tombstones? Give a use case for a compacted topic in custody.</p>
 <ul class="q-probes"><li>When would you use tiered storage?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Compaction vs Retention</strong>: retention deletes old segments by time/size; compaction keeps the latest value per key + uses <code>null</code>-value <strong>tombstones</strong> (deleted after <code>delete.retention.ms</code>) for deletions.</li><li><strong>Custody use case</strong>: compacted topic for current <strong>Instrument Reference Data</strong> or <strong>Account SSI state</strong>.</li><li><strong>Tiered storage</strong>: offload older segments to GCS/S3 for cheap long retention &amp; replay without bloating broker SSDs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-32" data-id="T2-32" data-imp="3" data-diff="H" data-search="T2-32 Consumer lag is climbing on a critical topic at 07:00, before market open. Walk me through diagnosis and your options. What do you decide if it cannot be cleared before the cut-off?">
 <div class="q-meta">
@@ -1489,6 +1604,7 @@
 </div>
 <p class="q-prompt">Consumer lag is climbing on a critical topic at 07:00, before market open. Walk me through diagnosis and your options.</p>
 <ul class="q-probes"><li>What do you decide if it cannot be cleared before the cut-off?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>07:00 lag triage</strong>: (1) Check if producer spike vs consumer slowdown vs stuck partition/poison pill vs broker disk/ISR issue; (2) Scale consumer instances up to partition count; (3) Fix/skip poison message to DLQ; (4) Check downstream DB locks/throttling.</li><li><strong>Can&#x27;t clear before cut-off</strong>: escalate early to Ops/Business, prioritise critical accounts/topics, and communicate exact delayed ETA rather than missing cut-off silently.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-33" data-id="T2-33" data-imp="3" data-diff="H" data-search="T2-33 Kafka across regions: stretch cluster, MirrorMaker 2, cluster linking. How do you handle offset translation and active-active conflicts? What do you actually run between GCP, on-premises and Alibaba Cloud?">
 <div class="q-meta">
@@ -1501,6 +1617,7 @@
 </div>
 <p class="q-prompt">Kafka across regions: stretch cluster, MirrorMaker 2, cluster linking. How do you handle offset translation and active-active conflicts?</p>
 <ul class="q-probes"><li>What do you actually run between GCP, on-premises and Alibaba Cloud?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Options</strong>: <strong>Stretch cluster</strong> (single cluster across low-RTT AZs only, &lt;10 ms); <strong>MirrorMaker 2 / Cluster Linking</strong> (async cross-region replication, translates consumer offsets via checkpoints).</li><li><strong>Active-active</strong>: avoid conflicting writes on the same key across regions—home keys by region (<code>EU/APAC/US</code>) or run active-passive DR.</li><li><strong>Between GCP / on-prem / Alibaba</strong>: asynchronous replication (MM2/bridge) respecting China data-residency boundaries.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-34" data-id="T2-34" data-imp="4" data-diff="M" data-search="T2-34 Schema registry and compatibility modes: backward, forward, full. Avro, Protobuf or JSON Schema? Who is allowed to register a breaking schema?">
 <div class="q-meta">
@@ -1513,6 +1630,7 @@
 </div>
 <p class="q-prompt">Schema registry and compatibility modes: backward, forward, full. Avro, Protobuf or JSON Schema?</p>
 <ul class="q-probes"><li>Who is allowed to register a breaking schema?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Compatibility</strong>: <strong>Backward</strong> (new reader reads old data—upgrade consumers first), <strong>Forward</strong> (old reader reads new data—upgrade producers first), <strong>Full</strong> (both; safest for long retention).</li><li><strong>Format</strong>: <strong>Protobuf / Avro</strong> over JSON Schema for compact binary wire size and strict evolution rules.</li><li><strong>Breaking schema</strong>: blocked in CI/Registry; requires explicit versioning (<code>v2</code> topic) and governance sign-off.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-35" data-id="T2-35" data-imp="4" data-diff="M" data-search="T2-35 Kafka Connect, a custom consumer, Kafka Streams, Flink or Beam. How do you choose? Who operates it at 3 a.m., and does that change your answer?">
 <div class="q-meta">
@@ -1525,6 +1643,7 @@
 </div>
 <p class="q-prompt">Kafka Connect, a custom consumer, Kafka Streams, Flink or Beam. How do you choose?</p>
 <ul class="q-probes"><li>Who operates it at 3 a.m., and does that change your answer?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Choose</strong>: <strong>Kafka Connect</strong> for standard source/sink plumbing; <strong>Custom consumer</strong> for simple stateless service logic/DB writes; <strong>Kafka Streams</strong> for lightweight embedded stateful streaming in Java; <strong>Flink/Beam</strong> for large-scale joins, windowing, watermarks, and multi-source batch/stream.</li><li><strong>3 a.m. ops</strong>: strongly favours managed/well-known team tooling (Beam on Dataflow or Spring consumers) over introducing an unfamiliar Flink cluster.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-36" data-id="T2-36" data-imp="3" data-diff="M" data-search="T2-36 Kafka as a multi-tenant service: quotas, ACLs, topic naming, ownership. How do you control topic sprawl? How many topics have no identifiable owner?">
 <div class="q-meta">
@@ -1537,6 +1656,7 @@
 </div>
 <p class="q-prompt">Kafka as a multi-tenant service: quotas, ACLs, topic naming, ownership. How do you control topic sprawl?</p>
 <ul class="q-probes"><li>How many topics have no identifiable owner?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Multi-tenant Kafka</strong>: strict naming convention (<code>&lt;domain&gt;.&lt;dataset&gt;.&lt;env&gt;.v1</code>), mandatory owner/cost-centre tag in GitOps config, per-principal produce/consume <strong>quotas</strong>, least-privilege <strong>ACLs</strong>, and automated cleanup of zero-traffic topics.</li><li><strong>No owner</strong>: block new topic creation without owner metadata; run periodic ownership audits.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-37" data-id="T2-37" data-imp="3" data-diff="M" data-search="T2-37 How do you size a cluster? Which metrics tell you it is unhealthy? How much headroom do you keep, and what triggers adding brokers?">
 <div class="q-meta">
@@ -1549,6 +1669,7 @@
 </div>
 <p class="q-prompt">How do you size a cluster? Which metrics tell you it is unhealthy?</p>
 <ul class="q-probes"><li>How much headroom do you keep, and what triggers adding brokers?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Sizing</strong>: peak ingress/egress MB/s × replication factor × consumer fan-out + retention disk + CPU/page-cache headroom (keep disk &lt;70%, CPU &lt;50–60% for rebalance/catch-up bursts).</li><li><strong>Unhealthy signals</strong>: <code>UnderReplicatedPartitions &gt; 0</code>, <code>OfflinePartitionsCount &gt; 0</code>, ISR shrink/expand churn, high <code>RequestHandlerAvgIdlePercent</code> drop, disk IO wait.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-38" data-id="T2-38" data-imp="2" data-diff="M" data-search="T2-38 Kafka into ClickHouse: Kafka table engine with a materialised view, a Connect sink or a custom ingester. Which did you choose? How do you avoid duplicates after a retry? What happens on a schema change? What breaks at 3 a.m.?">
 <div class="q-meta">
@@ -1561,6 +1682,7 @@
 </div>
 <p class="q-prompt">Kafka into ClickHouse: Kafka table engine with a materialised view, a Connect sink or a custom ingester. Which did you choose?</p>
 <ul class="q-probes"><li>How do you avoid duplicates after a retry?</li><li>What happens on a schema change?</li><li>What breaks at 3 a.m.?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Options</strong>: ClickHouse Kafka Engine + MV (simple, fewer moving parts, harder retry/DLQ/schema-evolution control), Kafka Connect Sink, or <strong>Custom Batch Ingester</strong> (best control over batch size, retries, DLQ, and schema checks).</li><li><strong>Duplicates &amp; schema</strong>: deterministic batching + <code>ReplacingMergeTree</code>/dedup block; additive schema evolution in CI; at 3 a.m., watch out for poison JSON/schema mismatches stalling the Kafka Engine loop.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-39" data-id="T2-39" data-imp="2" data-diff="M" data-search="T2-39 Large messages: what are the options? When do you use claim check? What is your maximum message size, and who may exceed it?">
 <div class="q-meta">
@@ -1573,6 +1695,7 @@
 </div>
 <p class="q-prompt">Large messages: what are the options? When do you use claim check?</p>
 <ul class="q-probes"><li>What is your maximum message size, and who may exceed it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Options</strong>: keep Kafka <code>max.message.bytes</code> small (default ~1 MB) for broker stability; for large custody files/P&amp;L strips use <strong>Claim Check</strong> (write payload to GCS/S3, send URI + checksum in Kafka) or chunking.</li><li><strong>Exceptions</strong>: strictly governed; never blow broker page cache with 50 MB blobs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-40" data-id="T2-40" data-imp="3" data-diff="M" data-search="T2-40 When is Kafka the wrong tool — work queues, request-reply, per-message priority or expiry? What do share groups change? What do you use instead in each case?">
 <div class="q-meta">
@@ -1585,6 +1708,7 @@
 </div>
 <p class="q-prompt">When is Kafka the wrong tool — work queues, request-reply, per-message priority or expiry? What do share groups change?</p>
 <ul class="q-probes"><li>What do you use instead in each case?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Wrong tool</strong>: work queues with independent item ack/NACK, per-message TTL/priority, or synchronous request-reply (use <strong>SQS/RabbitMQ/Solace</strong> or gRPC/HTTP).</li><li><strong>Share groups (KIP-932 / Kafka 4.0)</strong>: adds queue-like competing-consumer semantics per message beyond partition count, though mature brokers like Solace/RabbitMQ still win on rich routing/priority.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-41" data-id="T2-41" data-imp="3" data-diff="M" data-search="T2-41 Kafka security: authentication, ACLs, encryption. How do you handle personal data and erasure in an immutable log? How do you rotate credentials for 200 developers&#x27; applications without an outage?">
 <div class="q-meta">
@@ -1597,6 +1721,7 @@
 </div>
 <p class="q-prompt">Kafka security: authentication, ACLs, encryption. How do you handle personal data and erasure in an immutable log?</p>
 <ul class="q-probes"><li>How do you rotate credentials for 200 developers&#x27; applications without an outage?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Security</strong>: TLS in transit, mTLS/SASL-SCRAM/OAuth authentication, topic-level ACLs, and encryption at rest (CMK).</li><li><strong>GDPR erasure in immutable log</strong>: keep PII out of logs via tokenisation/reference, or <strong>crypto-shredding</strong> (encrypt payload with per-customer key and delete key on erasure).</li><li><strong>Zero-downtime credential rotation</strong>: support overlapping dual active credentials/certs + external secret sync (Vault/Workload Identity).</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-42" data-id="T2-42" data-imp="2" data-diff="M" data-search="T2-42 A consumer processes each message in 2 seconds and must keep per-key ordering. How do you scale it? What is the maximum useful parallelism, and what limits it?">
 <div class="q-meta">
@@ -1609,6 +1734,7 @@
 </div>
 <p class="q-prompt">A consumer processes each message in 2 seconds and must keep per-key ordering. How do you scale it?</p>
 <ul class="q-probes"><li>What is the maximum useful parallelism, and what limits it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>2s/msg with per-key order</strong>: decouple <code>poll()</code> from processing using a <strong>sharded in-memory worker pool</strong> keyed by <code>hash(key) % N</code> (plus <code>pause/resume</code> backpressure and manual offset tracking per partition).</li><li><strong>Max useful parallelism</strong>: bounded by the <strong>number of distinct active keys</strong> (and downstream concurrency) rather than just partition count—though partition-level rebalancing caps multi-pod scale.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="solace-messaging">
 <div class="section-header">
@@ -1627,6 +1753,7 @@
 </div>
 <p class="q-prompt">Solace versus Kafka: broker model, hierarchical topics and wildcards, direct versus guaranteed messaging, queues, replay. Why did Vault use Solace? Would you choose it today?</p>
 <ul class="q-probes"><li>What did Solace do that you missed on Kafka?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Solace vs Kafka</strong>: Solace pushes over hierarchical topics with wildcards (<code>eq/uk/+/trade</code>), supports direct low-latency + guaranteed queues, per-message ack/expiry, and doesn&#x27;t bind consumer count to partition count; Kafka is a pull-based partitioned commit log built for massive replay and stream processing.</li><li><strong>Vault</strong>: Solace excelled at pub/sub wildcard fan-out and traditional enterprise queuing; today choose Kafka for event streaming/replay/ClickHouse pipelines, Solace/PubSub for wildcard routing or enterprise work queues.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-44" data-id="T2-44" data-imp="2" data-diff="M" data-search="T2-44 How do you bridge Solace and Kafka, and what happens to ordering and duplicates across the bridge? Who owns the bridge when it drops messages?">
 <div class="q-meta">
@@ -1639,6 +1766,7 @@
 </div>
 <p class="q-prompt">How do you bridge Solace and Kafka, and what happens to ordering and duplicates across the bridge?</p>
 <ul class="q-probes"><li>Who owns the bridge when it drops messages?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bridging</strong>: use idempotent connector/bridge carrying source <code>message_id</code> and preserving key order per queue/partition; expect <strong>at-least-once</strong> across the bridge (consumer must deduplicate).</li><li><strong>Bridge ownership</strong>: platform team owns bridge uptime, lag alerting, and DLQ mechanics; producer/consumer domains own payload contracts.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-45" data-id="T2-45" data-imp="4" data-diff="M" data-search="T2-45 On GCP, why run Kafka rather than Pub/Sub? What would make you switch?">
 <div class="q-meta">
@@ -1651,6 +1779,7 @@
 </div>
 <p class="q-prompt">On GCP, why run Kafka rather than Pub/Sub?</p>
 <ul class="q-probes"><li>What would make you switch?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Kafka over Pub/Sub</strong>: strict <strong>per-key ordering</strong> at scale, <strong>log compaction</strong>, configurable multi-day <strong>replay</strong>, rich Kafka ecosystem (Connect/Streams), and <strong>portability</strong> across GCP + Alibaba + on-prem K8s.</li><li><strong>Switch to Pub/Sub</strong>: for simple GCP-only async event fan-out where zero-ops serverless beats ordering/replay control.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-46" data-id="T2-46" data-imp="2" data-diff="M" data-search="T2-46 How does each broker handle a slow consumer? Which behaviour is safer for a client-facing feed?">
 <div class="q-meta">
@@ -1663,6 +1792,7 @@
 </div>
 <p class="q-prompt">How does each broker handle a slow consumer?</p>
 <ul class="q-probes"><li>Which behaviour is safer for a client-facing feed?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Slow consumer</strong>: <strong>Kafka</strong> lets consumer lag safely on disk until retention expires without affecting fast consumers; <strong>Solace</strong> queues spill to spool (capped by quota) or discard/disconnect slow direct subscribers.</li><li><strong>Client-facing feed</strong>: protect the broker and other clients—apply <strong>per-client bounded buffers + disconnect/drop-oldest or conflation</strong> for live quotes, or durable replayable pull queues for guaranteed feeds.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="operating-8000">
 <div class="section-header">
@@ -1681,6 +1811,7 @@
 </div>
 <p class="q-prompt">How did you identify unused pipelines and idle infrastructure? What was the signal, and how did you avoid switching off a quarterly or year-end job?</p>
 <ul class="q-probes"><li>How many did you switch off, and did any have to be restored?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Signal</strong>: cross-reference execution telemetry, downstream consumer reads/table queries, and network egress over <strong>13+ months</strong> (to catch annual/quarterly tax/year-end jobs) plus explicit owner attestation.</li><li><strong>Safe shutdown</strong>: disable schedule/alerts first (soft-off / park for 30–60 days) before deleting infra so rare jobs can be restored cleanly.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-56" data-id="T2-56" data-imp="3" data-diff="M" data-search="T2-56 The CV mentions pipeline optimisation and pod consolidation. What changed technically, what did it save and what did you trade away in isolation or scaling granularity? Has it caused an incident since?">
 <div class="q-meta">
@@ -1693,6 +1824,7 @@
 </div>
 <p class="q-prompt">The CV mentions pipeline optimisation and pod consolidation. What changed technically, what did it save and what did you trade away in isolation or scaling granularity?</p>
 <ul class="q-probes"><li>Has it caused an incident since?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Changes</strong>: right-sized over-provisioned JVM heaps/requests, consolidated tiny single-pipeline pods into multi-tenant worker pools, and tuned batch schedules.</li><li><strong>Trade-off</strong>: tighter blast-radius management required (memory/CPU isolation, tenant quotas) so one misbehaving pipeline doesn&#x27;t OOM a shared worker.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-57" data-id="T2-57" data-imp="2" data-diff="M" data-search="T2-57 You cut redundant logging. What did you remove, and how did you make sure you kept audit and forensic capability? Who signed off that the removed logs were not needed for audit?">
 <div class="q-meta">
@@ -1705,6 +1837,7 @@
 </div>
 <p class="q-prompt">You cut redundant logging. What did you remove, and how did you make sure you kept audit and forensic capability?</p>
 <ul class="q-probes"><li>Who signed off that the removed logs were not needed for audit?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Removed</strong>: verbose <code>INFO/DEBUG</code> payload dumps, duplicate trace/health-check logs, and redundant multi-destination forwarding.</li><li><strong>Kept audit</strong>: structured security, access, financial mutation, and error logs with guaranteed retention signed off explicitly with Audit/Compliance.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-58" data-id="T2-58" data-imp="5" data-diff="H" data-search="T2-58 Unity incidents halved. Give me the Pareto of causes. Which classes did you eliminate and what is left? How do you prevent tenant-caused incidents on a shared platform? What change control did you tighten, and did it slow delivery?">
 <div class="q-meta">
@@ -1717,6 +1850,7 @@
 </div>
 <p class="q-prompt">Unity incidents halved. Give me the Pareto of causes. Which classes did you eliminate and what is left?</p>
 <ul class="q-probes"><li>How do you prevent tenant-caused incidents on a shared platform?</li><li>What change control did you tighten, and did it slow delivery?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pareto causes</strong>: (1) bad tenant config/schema changes, (2) resource exhaustion/OOMs &amp; noisy neighbours, (3) brittle upstream file/DB timeouts, (4) platform upgrade regressions.</li><li><strong>Fixes</strong>: pre-deploy CI config validation, strict resource quotas &amp; isolation, standardised retry/timeout starters, canary rollouts, and tightening change controls on shared infra without slowing self-service safe configs.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-59" data-id="T2-59" data-imp="3" data-diff="M" data-search="T2-59 How do you plan capacity for month-end, quarter-end and corporate-action season? What was your worst peak, and how close to the limit were you?">
 <div class="q-meta">
@@ -1729,6 +1863,7 @@
 </div>
 <p class="q-prompt">How do you plan capacity for month-end, quarter-end and corporate-action season?</p>
 <ul class="q-probes"><li>What was your worst peak, and how close to the limit were you?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Peak planning</strong>: model 2–3x normal baseline for month-end/quarter-end/corp-action peaks, run load tests ahead of peak events, pre-warm/autoscale node pools and DB connections, and stagger non-critical batch windows.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-60" data-id="T2-60" data-imp="3" data-diff="M" data-search="T2-60 Pipelines are defined by configuration. How do you validate them before deployment so a tenant cannot ship something that hurts the platform? What is the worst thing a tenant has deployed?">
 <div class="q-meta">
@@ -1741,6 +1876,7 @@
 </div>
 <p class="q-prompt">Pipelines are defined by configuration. How do you validate them before deployment so a tenant cannot ship something that hurts the platform?</p>
 <ul class="q-probes"><li>What is the worst thing a tenant has deployed?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Config validation</strong>: strict JSON/YAML schema check, resource ceiling caps, schedule collision/frequency limits, SQL/transform dry-run linting, and canary execution before prod promotion.</li><li><strong>Worst tenant deploy</strong>: e.g., unbounded concurrency/poll loop, <code>SELECT *</code> full-table scan every minute, or memory-hogging unstreamed file load—caught now by pre-deploy policy gates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-61" data-id="T2-61" data-imp="5" data-diff="H" data-search="T2-61 With a clean sheet, would you build Unity again or assemble it from Flink, Beam, Airflow, Dagster, Temporal or Kafka Connect — or buy a commercial integration product? What is the case for retiring Unity?">
 <div class="q-meta">
@@ -1753,6 +1889,7 @@
 </div>
 <p class="q-prompt">With a clean sheet, would you build Unity again or assemble it from Flink, Beam, Airflow, Dagster, Temporal or Kafka Connect — or buy a commercial integration product?</p>
 <ul class="q-probes"><li>What is the case for retiring Unity?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Clean sheet</strong>: assemble from best-in-class open/managed primitives—<strong>Temporal / Dagster</strong> (orchestration), <strong>Kafka / Connect</strong> (streaming/CDC), <strong>Beam / Flink / dbt</strong> (transforms), <strong>K8s GitOps</strong>—connected via a thin internal IDP layer.</li><li><strong>Retire Unity case</strong>: only when migration cost is outweighed by lower maintenance toil and a clearly superior standard platform.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-62" data-id="T2-62" data-imp="5" data-diff="H" data-search="T2-62 What are the themes of the five-year roadmap, and what do you plan to retire? Which parts depend on funding you do not yet have?">
 <div class="q-meta">
@@ -1765,6 +1902,7 @@
 </div>
 <p class="q-prompt">What are the themes of the five-year roadmap, and what do you plan to retire?</p>
 <ul class="q-probes"><li>Which parts depend on funding you do not yet have?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>5-year themes</strong>: self-service declarative pipelines, unified streaming/batch governance, strong data contracts/lineage, regional resilience (active-passive/residency), legacy integration retirement, and AI-assisted mapping/triage.</li><li><strong>Unfunded parts</strong>: clearly gated behind business cases (e.g., full active-active multi-region upgrades).</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-63" data-id="T2-63" data-imp="4" data-diff="M" data-search="T2-63 What does AI change in an integration platform — pipeline generation, field mapping, self-healing? What have you actually tried? What stopped it going to production?">
 <div class="q-meta">
@@ -1777,6 +1915,7 @@
 </div>
 <p class="q-prompt">What does AI change in an integration platform — pipeline generation, field mapping, self-healing? What have you actually tried?</p>
 <ul class="q-probes"><li>What stopped it going to production?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Where AI helps</strong>: scaffolding boilerplate pipeline configs, suggesting field mappings against schemas, summarising failure logs, and flagging risky changes.</li><li><strong>Why not auto-prod</strong>: hallucinated field transforms or silent rounding/null bugs in custody data are unacceptable—require deterministic validation tests and human PR approval.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-64" data-id="T2-64" data-imp="4" data-diff="M" data-search="T2-64 How do you test a platform change against 8,000 pipelines you did not write? How representative is your regression set?">
 <div class="q-meta">
@@ -1789,6 +1928,7 @@
 </div>
 <p class="q-prompt">How do you test a platform change against 8,000 pipelines you did not write?</p>
 <ul class="q-probes"><li>How representative is your regression set?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Testing against 8,000 unseen pipelines</strong>: curate a stratified <strong>golden regression suite</strong> (covering every connector type, transform pattern, schedule edge case, and high-volume/skewed tenant), run dry-run config compilation across all 8,000 prod configs in CI, and promote via canary tenants.</li></ul></div></details>
 </article>
 <article class="q-card" id="T2-65" data-id="T2-65" data-imp="2" data-diff="M" data-search="T2-65 How do you find the owner of a pipeline whose team was reorganised two years ago? What is your policy for a pipeline with no owner?">
 <div class="q-meta">
@@ -1801,6 +1941,7 @@
 </div>
 <p class="q-prompt">How do you find the owner of a pipeline whose team was reorganised two years ago?</p>
 <ul class="q-probes"><li>What is your policy for a pipeline with no owner?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Finding lost owners</strong>: trace Git committers, service-catalogue CMDB links, IAM/service-account owners, downstream report consumers, and cost-centre codes.</li><li><strong>No-owner policy</strong>: freeze changes → send timed deprecation warning to business area → soft-park → decommission if unclaimed.</li></ul></div></details>
 </article>
 </section>
   <div class="page-pager">

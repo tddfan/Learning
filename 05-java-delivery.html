@@ -35,6 +35,7 @@
       <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
       <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
       <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+      <button type="button" class="filter-btn" id="toggle-answers">Expand all answers</button>
     </div>
   </div>
   <div class="toolbar-status">
@@ -67,6 +68,7 @@
 </div>
 <p class="q-prompt">State the equals and hashCode contract. What breaks when it is violated? What do records give you?</p>
 <ul class="q-probes"><li>Two objects are equal but have different hash codes. What does a HashSet do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Contract</strong>: <code>equals</code> is reflexive, symmetric, transitive, consistent; if <code>a.equals(b)</code>, then <code>a.hashCode() == b.hashCode()</code>.</li><li><strong>Violation</strong>: <code>HashMap</code>/<code>HashSet</code> looks in the wrong bucket → <code>contains</code> fails, duplicates accumulate.</li><li><strong>Java <code>record</code></strong>: generates <code>equals</code>, <code>hashCode</code>, and <code>toString</code> based on all record components automatically (careful if a component is an array!).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-02" data-id="T5-02" data-imp="2" data-diff="L" data-search="T5-02 How do you make a class truly immutable? Why does that matter for concurrency? A record holds a List. Is it immutable?">
 <div class="q-meta">
@@ -79,6 +81,7 @@
 </div>
 <p class="q-prompt">How do you make a class truly immutable? Why does that matter for concurrency?</p>
 <ul class="q-probes"><li>A record holds a List. Is it immutable?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>True immutability</strong>: <code>final</code> class, <code>private final</code> fields, no setters, defensive copies of mutable inputs/outputs (<code>List.copyOf(...)</code>), and deep-immutable components.</li><li><strong>Concurrency</strong>: safely published immutable objects need zero locking/synchronisation across threads.</li><li><strong>Record with a <code>List</code></strong>: shallowly immutable—if passed a mutable <code>ArrayList</code>, caller can still mutate it unless the compact constructor does <code>items = List.copyOf(items)</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-03" data-id="T5-03" data-imp="1" data-diff="L" data-search="T5-03 String immutability, the string pool, == versus equals, StringBuilder. Why should you not hold a password in a String?">
 <div class="q-meta">
@@ -91,6 +94,7 @@
 </div>
 <p class="q-prompt">String immutability, the string pool, == versus equals, StringBuilder.</p>
 <ul class="q-probes"><li>Why should you not hold a password in a String?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>String</code></strong>: immutable UTF-16/Latin-1 char sequence (<code>compact strings</code>), interned in String Pool (<code>==</code> compares references, <code>.equals()</code> compares chars); use <code>StringBuilder</code> inside loops.</li><li><strong>Passwords</strong>: remain in heap/String Pool until GC (visible in heap dumps); use <code>char[]</code> or <code>byte[]</code> and zero out immediately after use.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-04" data-id="T5-04" data-imp="1" data-diff="M" data-search="T5-04 Generics: type erasure, bounded wildcards and producer-extends-consumer-super (PECS). Why can you not write new T[]? What is heap pollution?">
 <div class="q-meta">
@@ -103,6 +107,7 @@
 </div>
 <p class="q-prompt">Generics: type erasure, bounded wildcards and producer-extends-consumer-super (PECS). Why can you not write new T[]?</p>
 <ul class="q-probes"><li>What is heap pollution?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Type erasure</strong>: generic type args erased at runtime (<code>List&lt;String&gt;</code> → <code>List</code>), so you cannot <code>new T[]</code> (arrays reify component types at runtime).</li><li><strong>PECS</strong>: Producer <code>extends</code> (<code>List&lt;? extends Number&gt;</code> to read), Consumer <code>super</code> (<code>List&lt;? super Integer&gt;</code> to write).</li><li><strong>Heap pollution</strong>: variable of parameterised type points to an incompatible object (e.g., via raw types or generic varargs) causing <code>ClassCastException</code> later.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-05" data-id="T5-05" data-imp="2" data-diff="M" data-search="T5-05 Checked versus unchecked exceptions. How do you handle exceptions inside streams and CompletableFuture chains? What do you do with InterruptedException?">
 <div class="q-meta">
@@ -115,6 +120,7 @@
 </div>
 <p class="q-prompt">Checked versus unchecked exceptions. How do you handle exceptions inside streams and CompletableFuture chains?</p>
 <ul class="q-probes"><li>What do you do with InterruptedException?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Checked vs Unchecked</strong>: checked for recoverable caller-expected failures; unchecked (<code>RuntimeException</code>) for programming bugs or non-recoverable infra faults.</li><li><strong>Streams / <code>CompletableFuture</code></strong>: wrap checked exceptions into domain unchecked exceptions inside lambda helpers; in <code>CompletableFuture</code>, handle via <code>.exceptionally()</code> / <code>.handle()</code>.</li><li><strong><code>InterruptedException</code></strong>: never swallow—restore flag <code>Thread.currentThread().interrupt()</code> and exit cleanly.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-06" data-id="T5-06" data-imp="3" data-diff="M" data-search="T5-06 BigDecimal versus double for money and quantities. When is double acceptable — for example in P&amp;L vectors? Which rounding mode, and where do you round?">
 <div class="q-meta">
@@ -127,6 +133,7 @@
 </div>
 <p class="q-prompt">BigDecimal versus double for money and quantities. When is double acceptable — for example in P&amp;L vectors?</p>
 <ul class="q-probes"><li>Which rounding mode, and where do you round?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>BigDecimal</code> vs <code>double</code></strong>: use <code>BigDecimal</code> (constructed from <code>String</code>, never <code>double</code>) for <strong>cash, prices, quantities, fees</strong> where exact decimal representation (<code>0.1</code>) is mandatory; <strong><code>double</code></strong> is right for <strong>Monte Carlo / FRTB P&amp;L vectors</strong> (huge arrays, SIMD/Vector API speed, statistical tolerance).</li><li><strong>Rounding</strong>: <code>RoundingMode.HALF_EVEN</code> (banker&#x27;s rounding) applied only at final accounting/reporting boundaries.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-07" data-id="T5-07" data-imp="2" data-diff="M" data-search="T5-07 Default methods, sealed interfaces, functional interfaces. Composition versus inheritance. When would you seal a hierarchy rather than use an enum?">
 <div class="q-meta">
@@ -139,6 +146,7 @@
 </div>
 <p class="q-prompt">Default methods, sealed interfaces, functional interfaces. Composition versus inheritance.</p>
 <ul class="q-probes"><li>When would you seal a hierarchy rather than use an enum?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Sealed interfaces</strong>: restrict permitted subtypes (<code>sealed interface Event permits New, Amend, Cancel</code>) enabling exhaustive compiler-checked <code>switch</code> pattern matching.</li><li><strong>Sealed hierarchy vs <code>enum</code></strong>: use <code>enum</code> for fixed singleton constants; use <strong>sealed interfaces + records</strong> when each variant carries distinct fields/payloads.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-08" data-id="T5-08" data-imp="2" data-diff="M" data-search="T5-08 What is wrong with Java serialisation? What do you use instead, and what are the risks of polymorphic JSON deserialisation? How do you evolve a message schema without breaking old readers?">
 <div class="q-meta">
@@ -151,6 +159,7 @@
 </div>
 <p class="q-prompt">What is wrong with Java serialisation? What do you use instead, and what are the risks of polymorphic JSON deserialisation?</p>
 <ul class="q-probes"><li>How do you evolve a message schema without breaking old readers?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Java <code>Serializable</code> flaws</strong>: brittle <code>serialVersionUID</code>, huge payload, slow reflection, and catastrophic RCE deserialisation gadget chains.</li><li><strong>Instead</strong>: Protobuf/Avro for Kafka, Jackson JSON with explicit DTOs. <strong>Polymorphic JSON risk</strong>: enabling <code>@JsonTypeInfo</code> with arbitrary class names allows RCE—always bind to explicit <code>@JsonSubTypes</code> whitelist.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-09" data-id="T5-09" data-imp="2" data-diff="M" data-search="T5-09 Instant, LocalDate, ZonedDateTime. How do you model business date versus timestamp across regions? Describe a daylight-saving bug you have seen. A trade is booked at 23:30 in New York. Which business date is it in Hong Kong?">
 <div class="q-meta">
@@ -163,6 +172,7 @@
 </div>
 <p class="q-prompt">Instant, LocalDate, ZonedDateTime. How do you model business date versus timestamp across regions? Describe a daylight-saving bug you have seen.</p>
 <ul class="q-probes"><li>A trade is booked at 23:30 in New York. Which business date is it in Hong Kong?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Types</strong>: <code>Instant</code> (UTC machine epoch), <code>LocalDate</code> (calendar/business date without timezone), <code>ZonedDateTime</code> (wall clock + zone rules).</li><li><strong>DST bug</strong>: adding <code>24 hours</code> instead of <code>.plusDays(1)</code> shifts midnight by 1h across DST change; <strong>23:30 NY trade</strong>: depends on trading-book cut-off convention—store <strong>both</strong> UTC <code>trade_ts</code> and explicit contractual <code>business_date</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-10" data-id="T5-10" data-imp="2" data-diff="M" data-search="T5-10 How do you design a value type for money: currency, scale, arithmetic, equality? How do you stop someone adding dollars to euros?">
 <div class="q-meta">
@@ -175,6 +185,7 @@
 </div>
 <p class="q-prompt">How do you design a value type for money: currency, scale, arithmetic, equality?</p>
 <ul class="q-probes"><li>How do you stop someone adding dollars to euros?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>Money</code> value type</strong>: immutable record <code>(BigDecimal amount, Currency ccy)</code> (or minor units <code>long</code> + scale), enforcing currency equality (<code>Objects.requireNonNull</code>, <code>if (!this.ccy.equals(other.ccy)) throw ...</code>) on <code>add/subtract/compareTo</code>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="collections-streams">
 <div class="section-header">
@@ -193,6 +204,7 @@
 </div>
 <p class="q-prompt">HashMap internals: buckets, load factor, resize, treeification. What does a poor hashCode do to it?</p>
 <ul class="q-probes"><li>What happens when many keys collide in one bucket?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>HashMap</code></strong>: array of buckets (default 16, load factor 0.75 → resize 2x); JDK 8+ converts linked bucket lists (<code>&gt;= 8</code> entries when table <code>&gt;= 64</code>) into <strong>Red-Black balanced trees</strong> (<code>O(log n)</code> worst case instead of <code>O(n)</code>).</li><li><strong>Poor <code>hashCode</code></strong>: heavy bucket collisions trigger treeification/linear scans, destroying <code>O(1)</code> lookup.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-12" data-id="T5-12" data-imp="2" data-diff="M" data-search="T5-12 ConcurrentHashMap internals: CAS, per-bin locking, atomicity of compute and merge, weakly consistent iterators. Why does it reject null keys and values?">
 <div class="q-meta">
@@ -205,6 +217,7 @@
 </div>
 <p class="q-prompt">ConcurrentHashMap internals: CAS, per-bin locking, atomicity of compute and merge, weakly consistent iterators.</p>
 <ul class="q-probes"><li>Why does it reject null keys and values?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>ConcurrentHashMap</code></strong>: lock-free CAS for empty bins, <strong><code>synchronized</code> on the head node of a single bin</strong> on writes, volatile reads (no global lock!), and weakly consistent iterators (no <code>ConcurrentModificationException</code>).</li><li><strong><code>compute</code> / <code>merge</code></strong>: atomic per key—avoid blocking/calling back into the same map inside <code>compute</code> (deadlock/illegal state).</li><li><strong>No <code>null</code>s</strong>: prevents ambiguity between &#x27;key absent&#x27; vs &#x27;value is null&#x27; under concurrent <code>get()</code> without extra <code>containsKey()</code> race.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-13" data-id="T5-13" data-imp="1" data-diff="L" data-search="T5-13 ArrayList, LinkedList, ArrayDeque, TreeMap, PriorityQueue, LinkedHashMap. When do you pick each? When is LinkedList ever the right choice?">
 <div class="q-meta">
@@ -217,6 +230,7 @@
 </div>
 <p class="q-prompt">ArrayList, LinkedList, ArrayDeque, TreeMap, PriorityQueue, LinkedHashMap. When do you pick each?</p>
 <ul class="q-probes"><li>When is LinkedList ever the right choice?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pick</strong>: <code>ArrayList</code> (default list, cache-friendly), <code>ArrayDeque</code> (stacks &amp; queues—almost always beats <code>LinkedList</code>!), <code>TreeMap</code> (sorted range queries), <code>PriorityQueue</code> (top-K/heaps), <code>LinkedHashMap</code> (insertion/access order / simple LRU).</li><li><strong><code>LinkedList</code></strong>: almost never right in Java due to pointer-chasing cache misses and per-node allocation.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-14" data-id="T5-14" data-imp="2" data-diff="M" data-search="T5-14 You must hold 50 million positions in memory. How do you estimate the footprint and reduce it? What does an empty object cost? A boxed Double?">
 <div class="q-meta">
@@ -229,6 +243,7 @@
 </div>
 <p class="q-prompt">You must hold 50 million positions in memory. How do you estimate the footprint and reduce it?</p>
 <ul class="q-probes"><li>What does an empty object cost? A boxed Double?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>50M positions footprint</strong>: boxed Java object = ~16B header + fields + refs (<code>~48–80 B/obj × 50M ≈ 2.5–4 GB</code> + GC pressure!).</li><li><strong>Reduce</strong>: flatten into <strong>primitive arrays / struct-of-arrays</strong> (<code>double[] qty</code>, <code>int[] isinId</code>, <code>int[] acctId</code>), intern IDs to <code>int</code>, or use <strong>off-heap <code>MemorySegment</code> / Chronicle / Agrona</strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-15" data-id="T5-15" data-imp="2" data-diff="M" data-search="T5-15 Streams: laziness, stateful operations, collectors such as groupingBy and teeing. When is a loop better? When do parallel streams help and when do they hurt?">
 <div class="q-meta">
@@ -241,6 +256,7 @@
 </div>
 <p class="q-prompt">Streams: laziness, stateful operations, collectors such as groupingBy and teeing. When is a loop better?</p>
 <ul class="q-probes"><li>When do parallel streams help and when do they hurt?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Streams</strong>: lazy intermediate ops (<code>filter/map</code>), terminal op triggers execution; stateful ops (<code>sorted/distinct</code>) buffer elements.</li><li><strong>Loop better</strong>: complex control flow, checked exceptions, early breaks, or tight GC-free numeric hot loops.</li><li><strong>Parallel streams</strong>: share global <code>ForkJoinPool.commonPool()</code>—help only on large pure CPU splits (<code>ArrayList</code>/arrays), <strong>hurt</strong> on blocking I/O, small collections, or <code>LinkedList</code>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="concurrency">
 <div class="section-header">
@@ -259,6 +275,7 @@
 </div>
 <p class="q-prompt">synchronized versus ReentrantLock, volatile, atomics. When do you use each?</p>
 <ul class="q-probes"><li>When is volatile enough on its own?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>synchronized</code></strong>: simple, JVM-optimised (no manual <code>unlock</code> leak). <strong><code>ReentrantLock</code></strong>: timed <code>tryLock</code>, interruptible lock, fairness, multiple <code>Condition</code>s. <strong><code>volatile</code></strong>: visibility + happens-before only (not compound atomic like <code>x++</code>). <strong>Atomics</strong>: lock-free CAS for single-variable updates.</li><li><strong><code>volatile</code> alone</strong>: single writer / multiple readers for a status flag or immutable config reference swap.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-17" data-id="T5-17" data-imp="2" data-diff="M" data-search="T5-17 The Java Memory Model: happens-before, visibility, safe publication, final field semantics. Show an example of unsafe publication.">
 <div class="q-meta">
@@ -271,6 +288,7 @@
 </div>
 <p class="q-prompt">The Java Memory Model: happens-before, visibility, safe publication, final field semantics.</p>
 <ul class="q-probes"><li>Show an example of unsafe publication.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>JMM</strong>: defines <strong>happens-before</strong> edges (program order, monitor unlock→lock, volatile write→read, thread start/join, <code>final</code> field freeze after constructor).</li><li><strong>Unsafe publication</strong>: assigning <code>shared = new Holder(42)</code> to a non-volatile field without lock—another thread may see <code>shared != null</code> with uninitialised fields (<code>0</code> instead of <code>42</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-18" data-id="T5-18" data-imp="3" data-diff="M" data-search="T5-18 Thread-pool sizing for CPU-bound versus IO-bound work. Queue types and rejection policies. Why is the common pool dangerous? The queue is unbounded and the downstream slows. What happens?">
 <div class="q-meta">
@@ -283,6 +301,7 @@
 </div>
 <p class="q-prompt">Thread-pool sizing for CPU-bound versus IO-bound work. Queue types and rejection policies. Why is the common pool dangerous?</p>
 <ul class="q-probes"><li>The queue is unbounded and the downstream slows. What happens?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Sizing</strong>: CPU-bound = <code>cores (+1)</code>; I/O-bound = <code>cores * (1 + wait/compute)</code> (or virtual threads + semaphore). Prefer <strong>bounded <code>ArrayBlockingQueue</code></strong> + <code>CallerRunsPolicy</code> or reject (<code>AbortPolicy</code>) for backpressure.</li><li><strong>Common pool danger</strong>: shared JVM-wide; one blocking JDBC/HTTP call starves every unrelated <code>parallelStream()</code> / <code>CompletableFuture.supplyAsync()</code>.</li><li><strong>Unbounded queue + slow downstream</strong>: silent <strong>OOM</strong> as queued tasks pile up while latency climbs to minutes.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-19" data-id="T5-19" data-imp="2" data-diff="M" data-search="T5-19 CompletableFuture: composition, error handling, timeouts. On which thread does each stage run? How do you cancel work that is already running?">
 <div class="q-meta">
@@ -295,6 +314,7 @@
 </div>
 <p class="q-prompt">CompletableFuture: composition, error handling, timeouts. On which thread does each stage run?</p>
 <ul class="q-probes"><li>How do you cancel work that is already running?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>CompletableFuture</code></strong>: <code>thenApply</code> runs on completing thread (or caller if already done); <code>*Async</code> runs on <code>ForkJoinPool.commonPool()</code> unless you pass a dedicated <code>Executor</code> (always do for I/O!).</li><li><strong>Timeouts &amp; Errors</strong>: <code>.orTimeout(...)</code> / <code>.completeOnTimeout(...)</code> + <code>.handle()</code>; <code>.cancel(true)</code> only marks the future cancelled—it does <strong>not</strong> interrupt already-running work unless checked.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-20" data-id="T5-20" data-imp="1" data-diff="M" data-search="T5-20 ReadWriteLock, StampedLock, lock striping, LongAdder versus AtomicLong, false sharing. How would you detect false sharing?">
 <div class="q-meta">
@@ -307,6 +327,7 @@
 </div>
 <p class="q-prompt">ReadWriteLock, StampedLock, lock striping, LongAdder versus AtomicLong, false sharing.</p>
 <ul class="q-probes"><li>How would you detect false sharing?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Tools</strong>: <code>ReadWriteLock</code> (read-heavy), <code>StampedLock</code> (optimistic non-blocking reads), <strong>lock striping</strong> (shard locks by key hash), <strong><code>LongAdder</code></strong> (striped cells beat <code>AtomicLong</code> under heavy contention).</li><li><strong>False sharing</strong>: two threads mutate adjacent variables sitting on the same <strong>64-byte CPU cache line</strong> causing cache ping-pong—detect via <code>perf c2c</code> / JMH hardware counters; fix with <code>@Contended</code> / padding.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-21" data-id="T5-21" data-imp="3" data-diff="M" data-search="T5-21 Deadlock, livelock, starvation. How do you detect each in production and prevent them by design? Talk me through reading a thread dump. What do you look for first?">
 <div class="q-meta">
@@ -319,6 +340,7 @@
 </div>
 <p class="q-prompt">Deadlock, livelock, starvation. How do you detect each in production and prevent them by design?</p>
 <ul class="q-probes"><li>Talk me through reading a thread dump. What do you look for first?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Deadlock</strong> (circular lock wait → prevent via <strong>canonical lock ordering</strong>), <strong>Livelock</strong> (threads keep retrying/yielding without progress → add jittered backoff), <strong>Starvation</strong> (low-priority tasks never run → fair locks/bounded work).</li><li><strong>Thread dump (<code>jstack</code>)</strong>: look for <code>Found one Java-level deadlock</code>, threads stuck in <code>BLOCKED</code> holding monitors, or pools all <code>WAITING</code> on the same downstream socket/HikariPool.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-22" data-id="T5-22" data-imp="1" data-diff="L" data-search="T5-22 CountDownLatch, CyclicBarrier, Semaphore, Phaser, the BlockingQueue implementations. Which would you use to cap concurrent database calls at ten?">
 <div class="q-meta">
@@ -331,6 +353,7 @@
 </div>
 <p class="q-prompt">CountDownLatch, CyclicBarrier, Semaphore, Phaser, the BlockingQueue implementations.</p>
 <ul class="q-probes"><li>Which would you use to cap concurrent database calls at ten?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Synchronisers</strong>: <code>CountDownLatch</code> (one-shot wait for N events), <code>CyclicBarrier</code> (reusable N-thread rendezvous), <code>Phaser</code> (dynamic barrier phases), <code>BlockingQueue</code> (<code>ArrayBlockingQueue</code> bounded).</li><li><strong>Cap DB calls at 10</strong>: <strong><code>Semaphore(10)</code></strong> (with <code>acquire</code>/<code>release</code> in <code>try/finally</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-23" data-id="T5-23" data-imp="3" data-diff="H" data-search="T5-23 Virtual threads: how do they work, what is pinning, why should you not pool them, and when should you not use them? What becomes the bottleneck once threads are cheap? What changed for synchronized in recent JDKs (JEP 491 / Java 24)?">
 <div class="q-meta">
@@ -343,6 +366,7 @@
 </div>
 <p class="q-prompt">Virtual threads: how do they work, what is pinning, why should you not pool them, and when should you not use them?</p>
 <ul class="q-probes"><li>What becomes the bottleneck once threads are cheap?</li><li>What changed for synchronized in recent JDKs (JEP 491 / Java 24)?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Virtual threads (Project Loom)</strong>: lightweight JVM-managed threads multiplexed onto OS carrier threads; park/unpark cheaply on blocking I/O—<strong>never pool them</strong> (1 task = 1 virtual thread) and <strong>don&#x27;t use</strong> for heavy CPU-bound loops.</li><li><strong>Pinning &amp; Bottleneck</strong>: Java 21 pinned carrier threads on <code>synchronized</code> + I/O (<strong>fixed in Java 24 via JEP 491</strong>); once threads are cheap, <strong>downstream DB connection pools &amp; semaphores</strong> become the real bottleneck.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-24" data-id="T5-24" data-imp="1" data-diff="H" data-search="T5-24 Structured concurrency and scoped values. What problems do they solve? Rewrite a fan-out to three services with one of them. One of the three calls fails. What happens to the other two?">
 <div class="q-meta">
@@ -355,6 +379,7 @@
 </div>
 <p class="q-prompt">Structured concurrency and scoped values. What problems do they solve? Rewrite a fan-out to three services with one of them.</p>
 <ul class="q-probes"><li>One of the three calls fails. What happens to the other two?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Structured Concurrency (<code>StructuredTaskScope</code>)</strong>: treats spawned subtasks as a single lexical unit—cleans up orphans, propagates cancellation &amp; errors cleanly; <strong>Scoped Values</strong> replace <code>ThreadLocal</code> with immutable inherited context.</li><li><strong><code>ShutdownOnFailure</code></strong>: if 1 of 3 fan-out calls fails, the scope <strong>cancels/interrupts the other 2 immediately</strong> and fails fast.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-25" data-id="T5-25" data-imp="1" data-diff="M" data-search="T5-25 Compare-and-swap, the ABA problem. When is lock-free slower than a lock? How does a stamped reference deal with ABA?">
 <div class="q-meta">
@@ -367,6 +392,7 @@
 </div>
 <p class="q-prompt">Compare-and-swap, the ABA problem. When is lock-free slower than a lock?</p>
 <ul class="q-probes"><li>How does a stamped reference deal with ABA?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>CAS &amp; ABA</strong>: thread reads <code>A</code>, pauses; another changes <code>A → B → A</code>; CAS succeeds despite intermediate mutation—fix with <strong><code>AtomicStampedReference</code></strong> (value + monotonic version stamp).</li><li><strong>Lock-free slower</strong>: under extreme write contention where CAS spin-retries waste CPU compared to a sleep-based mutex.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-26" data-id="T5-26" data-imp="2" data-diff="M" data-search="T5-26 Design a thread-safe loading cache with expiry where concurrent requests for the same key trigger one load. The load fails. What do the waiting callers get?">
 <div class="q-meta">
@@ -379,6 +405,7 @@
 </div>
 <p class="q-prompt">Design a thread-safe loading cache with expiry where concurrent requests for the same key trigger one load.</p>
 <ul class="q-probes"><li>The load fails. What do the waiting callers get?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Single-flight loading cache</strong>: <code>ConcurrentHashMap&lt;K, CompletableFuture&lt;V&gt;&gt;</code> with <code>computeIfAbsent(key, k -&gt; loadAsync(k))</code> (or <strong>Caffeine</strong> <code>AsyncLoadingCache</code> with <code>expireAfterWrite</code>).</li><li><strong>Load fails</strong>: remove the failed future from map (<code>whenComplete</code>) so waiting callers receive the exception *once* and subsequent callers retry cleanly instead of caching failure forever.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-27" data-id="T5-27" data-imp="3" data-diff="M" data-search="T5-27 How do you process messages in parallel while preserving order per key? What happens to ordering when you resize the worker pool?">
 <div class="q-meta">
@@ -391,6 +418,7 @@
 </div>
 <p class="q-prompt">How do you process messages in parallel while preserving order per key?</p>
 <ul class="q-probes"><li>What happens to ordering when you resize the worker pool?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Parallel per-key ordering</strong>: route tasks/messages via <code>shard = Math.floorMod(key.hashCode(), N)</code> to <code>N</code> single-threaded sequential queues/executors.</li><li><strong>Resizing pool</strong>: naively changing <code>N</code> breaks <code>hash % N</code> mapping mid-flight—drain in-flight queues first or use virtual-thread <strong>keyed serialisers</strong> (per-key FIFO queue drained by virtual threads, decoupling concurrency from fixed <code>N</code>!).</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="jvm-gc-perf">
 <div class="section-header">
@@ -409,6 +437,7 @@
 </div>
 <p class="q-prompt">JVM memory areas: heap, metaspace, thread stacks, direct buffers, code cache.</p>
 <ul class="q-probes"><li>Which of those is not limited by -Xmx?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>JVM regions</strong>: Heap (<code>-Xmx</code>, young + old gen), <strong>Metaspace</strong> (class metadata, native memory), <strong>Thread stacks</strong> (<code>-Xss</code> × threads), <strong>Direct ByteBuffers</strong> (<code>-XX:MaxDirectMemorySize</code>), <strong>CodeCache</strong> (JIT compiled native code), GC structures.</li><li><strong>Not limited by <code>-Xmx</code></strong>: everything except Heap (Metaspace, stacks, direct buffers, CodeCache, JNI).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-29" data-id="T5-29" data-imp="2" data-diff="M" data-search="T5-29 G1, ZGC, Shenandoah, Parallel. Which for a 64 GB batch worker, and which for a low-latency API? What do you trade for very low pause times?">
 <div class="q-meta">
@@ -421,6 +450,7 @@
 </div>
 <p class="q-prompt">G1, ZGC, Shenandoah, Parallel. Which for a 64 GB batch worker, and which for a low-latency API?</p>
 <ul class="q-probes"><li>What do you trade for very low pause times?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Collectors</strong>: <strong>Parallel GC</strong> (max throughput for 64 GB batch workers where pause length doesn&#x27;t matter); <strong>G1GC</strong> (balanced general default); <strong>Generational ZGC / Shenandoah</strong> (sub-millisecond pauses for low-latency APIs).</li><li><strong>Trade-off</strong>: ultra-low pause collectors trade slightly lower peak throughput and higher CPU/memory overhead for concurrent barriers.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-30" data-id="T5-30" data-imp="3" data-diff="M" data-search="T5-30 A service pauses for five seconds every few minutes. What are your steps? The GC log shows nothing unusual. Now what?">
 <div class="q-meta">
@@ -433,6 +463,7 @@
 </div>
 <p class="q-prompt">A service pauses for five seconds every few minutes. What are your steps?</p>
 <ul class="q-probes"><li>The GC log shows nothing unusual. Now what?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>5s periodic pauses</strong>: check GC logs first (<code>-Xlog:gc*</code>), then safepoint logs (<code>-Xlog:safepoint</code>)—could be <strong>Time-To-Safepoint</strong> (counted loop without safepoint poll), <strong>OS swapping/cgroup memory pressure</strong>, <strong>stop-the-world biased/monitor inflation</strong>, <strong>transparent huge pages (THP)</strong> compaction, or blocking DNS/entropy.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-31" data-id="T5-31" data-imp="3" data-diff="M" data-search="T5-31 Diagnose a memory leak from a heap dump. What are the usual culprits? The heap dump is 60 GB. How do you analyse it?">
 <div class="q-meta">
@@ -445,6 +476,7 @@
 </div>
 <p class="q-prompt">Diagnose a memory leak from a heap dump. What are the usual culprits?</p>
 <ul class="q-probes"><li>The heap dump is 60 GB. How do you analyse it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Heap leak culprits</strong>: unbounded <code>HashMap</code>/caches, <code>ThreadLocal</code> not cleared in thread pools, unclosed listeners/streams, excessive <code>String</code>/metric tags.</li><li><strong>60 GB heap dump</strong>: Eclipse MAT fails on laptops—run <strong>Eclipse MAT headless / <code>jhat</code> / <code>zprofiler</code></strong> on a large cloud VM (<code>128+ GB RAM</code>) or use lightweight <strong>JFR <code>ObjectAllocationSample</code> + live-set tracking</strong> in prod without triggering a 60 GB STW dump.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-32" data-id="T5-32" data-imp="2" data-diff="M" data-search="T5-32 The different OutOfMemoryError types. How does a Java OOM differ from a container being OOM-killed? How do you get a heap dump from a pod that has already been killed?">
 <div class="q-meta">
@@ -457,6 +489,7 @@
 </div>
 <p class="q-prompt">The different OutOfMemoryError types. How does a Java OOM differ from a container being OOM-killed?</p>
 <ul class="q-probes"><li>How do you get a heap dump from a pod that has already been killed?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Java OOMs</strong>: <code>Java heap space</code>, <code>Metaspace</code>, <code>GC overhead limit exceeded</code>, <code>Direct buffer memory</code>, <code>unable to create native thread</code>.</li><li><strong>vs Container OOMKilled (<code>Exit 137</code>)</strong>: Linux kernel kills the whole process because <strong>total RSS (heap + native)</strong> exceeded pod <code>memory.limit</code>—<strong>no Java heap dump is written</strong>! Fix: keep <code>-Xmx</code> ≤ 70–75% of container limit, attach emptyDir/PVC + <code>-XX:+HeapDumpOnOutOfMemoryError</code> for Java OOMs, and monitor RSS/NMT for native leaks.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-33" data-id="T5-33" data-imp="1" data-diff="M" data-search="T5-33 JIT compilation: tiering, inlining, escape analysis, deoptimisation. What does warm-up mean for benchmarks and rolling deployments? Why is the first request after a deployment slow, and what do you do about it?">
 <div class="q-meta">
@@ -469,6 +502,7 @@
 </div>
 <p class="q-prompt">JIT compilation: tiering, inlining, escape analysis, deoptimisation. What does warm-up mean for benchmarks and rolling deployments?</p>
 <ul class="q-probes"><li>Why is the first request after a deployment slow, and what do you do about it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>JIT</strong>: tiered compilation (Interpreter → C1 → C2 profiling-guided inlining/escape analysis/scalar replacement); <strong>deoptimisation</strong> reverts assumptions if an uncommon branch loads.</li><li><strong>Slow first request</strong>: cold classloading, Spring lazy beans, JIT cold paths, empty connection pools—mitigate with <strong>readiness warmup endpoints / CDS (AppCDS) / Spring AOT</strong> before shifting K8s traffic.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-34" data-id="T5-34" data-imp="4" data-diff="M" data-search="T5-34 JDK upgrades break things. How do you move an estate owned by 300 engineers from one LTS to the next? Which upgrade hurt most, and why?">
 <div class="q-meta">
@@ -481,6 +515,7 @@
 </div>
 <p class="q-prompt">JDK upgrades break things. How do you move an estate owned by 300 engineers from one LTS to the next?</p>
 <ul class="q-probes"><li>Which upgrade hurt most, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Estate JDK LTS upgrade (300 engineers)</strong>: inventory active JDK versions &amp; dependencies; bake new LTS into platform base images/starters; run <strong>OpenRewrite</strong> automated migration PRs (removed modules, <code>javax→jakarta</code>, reflection flags); canary services first; enforce deprecation deadline via CI gates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-35" data-id="T5-35" data-imp="3" data-diff="M" data-search="T5-35 Profiling in production: Flight Recorder, sampling profilers, flame graphs. What do you look for? What is the overhead, and would you leave it on permanently?">
 <div class="q-meta">
@@ -493,6 +528,7 @@
 </div>
 <p class="q-prompt">Profiling in production: Flight Recorder, sampling profilers, flame graphs. What do you look for?</p>
 <ul class="q-probes"><li>What is the overhead, and would you leave it on permanently?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Production profiling</strong>: <strong>Java Flight Recorder (JFR)</strong> + <strong>async-profiler</strong> CPU/allocation flame graphs (&lt;1–2% overhead—safe to keep JFR continuous recording enabled in production!).</li><li><strong>Look for</strong>: hot lock contention, excessive short-lived allocations (<code>byte[]</code>, boxing), regex/JSON/reflection overhead, and blocked I/O.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-36" data-id="T5-36" data-imp="2" data-diff="H" data-search="T5-36 P&amp;L vectors: several hundred doubles per position, millions of positions. Design the memory layout and processing for speed. Cover boxing, object headers, off-heap memory, and the Vector API.">
 <div class="q-meta">
@@ -505,6 +541,7 @@
 </div>
 <p class="q-prompt">P&amp;L vectors: several hundred doubles per position, millions of positions. Design the memory layout and processing for speed.</p>
 <ul class="q-probes"><li>Cover boxing, object headers, off-heap memory, and the Vector API.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>High-speed P&amp;L vectors</strong>: store scenarios as <strong>flat primitive <code>double[]</code></strong> (or <strong>off-heap <code>MemorySegment</code> / struct-of-arrays</strong>), eliminating millions of <code>Double</code> objects and GC pauses.</li><li><strong>Hot loop</strong>: accumulate into pre-allocated scratch arrays using <strong>Java Vector API (SIMD)</strong> across contiguous slices—zero heap allocation inside the loop.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-37" data-id="T5-37" data-imp="1" data-diff="M" data-search="T5-37 How do you write a trustworthy microbenchmark? What does the JIT do to a naïve benchmark loop?">
 <div class="q-meta">
@@ -517,6 +554,7 @@
 </div>
 <p class="q-prompt">How do you write a trustworthy microbenchmark?</p>
 <ul class="q-probes"><li>What does the JIT do to a naïve benchmark loop?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Microbenchmarking</strong>: always use <strong>JMH</strong> (handles JVM warmup iterations, forks, <code>Blackhole</code> consumption to stop dead-code elimination, and constant-folding prevention)—never trust <code>System.nanoTime()</code> inside a naive <code>for</code> loop.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="modern-java">
 <div class="section-header">
@@ -535,6 +573,7 @@
 </div>
 <p class="q-prompt">Model trade lifecycle events (new, amend, cancel) with records, sealed interfaces and pattern matching.</p>
 <ul class="q-probes"><li>What does the compiler tell you when someone adds a fourth event type?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Model</strong>: <code>sealed interface TradeEvent permits TradeNew, TradeAmend, TradeCancel {}</code> with immutable <code>record</code> subtypes.</li><li><strong>4th type added</strong>: every exhaustive <code>switch (event)</code> without a <code>default</code> fails to compile immediately—impossible to forget handling the new event!</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-39" data-id="T5-39" data-imp="3" data-diff="M" data-search="T5-39 Which features from Java 17, 21 and 25 do you use in production? Which LTS are your platforms on, and why not newer? What is stopping you upgrading?">
 <div class="q-meta">
@@ -547,6 +586,7 @@
 </div>
 <p class="q-prompt">Which features from Java 17, 21 and 25 do you use in production? Which LTS are your platforms on, and why not newer?</p>
 <ul class="q-probes"><li>What is stopping you upgrading?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Java 17/21/25 in prod</strong>: records, sealed types, switch pattern matching, text blocks, ZGC improvements, and Java 21+ <strong>virtual threads</strong> (plus JEP 491 unpinned <code>synchronized</code> in 24/25).</li><li><strong>What blocks upgrades</strong>: lagging third-party agents/libraries (ASM/bytecode tools, old Spark/Hadoop connectors) and platform certification timelines.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-40" data-id="T5-40" data-imp="1" data-diff="L" data-search="T5-40 Optional: correct use and anti-patterns. Optional as a field or a parameter — why not?">
 <div class="q-meta">
@@ -559,6 +599,7 @@
 </div>
 <p class="q-prompt">Optional: correct use and anti-patterns.</p>
 <ul class="q-probes"><li>Optional as a field or a parameter — why not?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>Optional</code></strong>: designed strictly as a <strong>method return type</strong> representing &#x27;might be absent&#x27;.</li><li><strong>Why not fields/params</strong>: not <code>Serializable</code>, extra object allocation overhead, and forces ugly caller wrapping instead of clean overloading or <code>@Nullable</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-41" data-id="T5-41" data-imp="1" data-diff="M" data-search="T5-41 Stream gatherers, sequenced collections, switch expressions, var. Where do they improve code and where do they hurt readability? Show a line where var makes the code worse.">
 <div class="q-meta">
@@ -571,6 +612,7 @@
 </div>
 <p class="q-prompt">Stream gatherers, sequenced collections, switch expressions, var. Where do they improve code and where do they hurt readability?</p>
 <ul class="q-probes"><li>Show a line where var makes the code worse.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Good</strong>: switch expressions, sequenced collections (<code>getFirst()/getLast()</code>), stream gatherers (windowing/sliding), and <code>var</code> when RHS clearly states the type (<code>var map = new HashMap&lt;String, Position&gt;();</code>).</li><li><strong>Bad <code>var</code></strong>: <code>var result = service.process(input);</code> hides critical domain/return types from code reviewers.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="spring-boot">
 <div class="section-header">
@@ -589,6 +631,7 @@
 </div>
 <p class="q-prompt">Dependency injection, bean scopes, lifecycle. Constructor versus field injection.</p>
 <ul class="q-probes"><li>What happens with a circular dependency?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>DI</strong>: prefer <strong>constructor injection</strong> (enables <code>final</code> immutable fields, easy plain-JUnit testing without Spring, fails fast on missing deps).</li><li><strong>Circular dependency</strong>: fails fast on startup (<code>BeanCurrentlyInCreationException</code>) with constructor injection—a <strong>good thing</strong> forcing cleaner domain separation.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-43" data-id="T5-43" data-imp="2" data-diff="M" data-search="T5-43 How does auto-configuration work? How would you write a starter that enforces platform defaults — as CFS presumably does? How does a team override your default, and should they be able to?">
 <div class="q-meta">
@@ -601,6 +644,7 @@
 </div>
 <p class="q-prompt">How does auto-configuration work? How would you write a starter that enforces platform defaults — as CFS presumably does?</p>
 <ul class="q-probes"><li>How does a team override your default, and should they be able to?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Auto-configuration</strong>: <code>AutoConfiguration.imports</code> + <code>@ConditionalOnClass</code> / <code>@ConditionalOnMissingBean</code> / <code>@ConditionalOnProperty</code>.</li><li><strong>Platform starter (CFS)</strong>: pre-configures Micrometer, structured logging, timeouts, mTLS, and actuator probes; allow safe <code>@ConditionalOnMissingBean</code> overrides for approved tuning, while locking security/compliance defaults via <code>EnvironmentPostProcessor</code> / policy gates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-44" data-id="T5-44" data-imp="2" data-diff="M" data-search="T5-44 Proxies: JDK versus CGLIB. What are the pitfalls of @Transactional, @Async and @Cacheable? How do you call a transactional method on the same bean correctly?">
 <div class="q-meta">
@@ -613,6 +657,7 @@
 </div>
 <p class="q-prompt">Proxies: JDK versus CGLIB. What are the pitfalls of @Transactional, @Async and @Cacheable?</p>
 <ul class="q-probes"><li>How do you call a transactional method on the same bean correctly?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Proxies</strong>: Spring wraps beans in CGLIB/JDK dynamic proxies to intercept <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code>.</li><li><strong>Self-invocation pitfall</strong>: calling <code>this.settleOne()</code> inside the same class <strong>bypasses the proxy</strong>, silently ignoring <code>@Transactional</code>/<code>@Async</code>! Fix by injecting a separate collaborator bean (cleanest) or self-injecting.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-45" data-id="T5-45" data-imp="3" data-diff="M" data-search="T5-45 @Transactional: propagation, isolation, rollback rules. You must update the database and publish to Kafka. There is no XA. What do you do? The message is published and then the commit fails. What now?">
 <div class="q-meta">
@@ -625,6 +670,7 @@
 </div>
 <p class="q-prompt">@Transactional: propagation, isolation, rollback rules. You must update the database and publish to Kafka. There is no XA. What do you do?</p>
 <ul class="q-probes"><li>The message is published and then the commit fails. What now?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong><code>@Transactional</code></strong>: default isolation (<code>READ_COMMITTED</code>), rolls back on unchecked/Error (NOT checked exceptions unless <code>rollbackFor</code> set!).</li><li><strong>DB + Kafka without XA</strong>: use <strong>Transactional Outbox</strong> (<code>outbox</code> table in same DB txn + CDC/poller); if you publish to Kafka *before* DB commit and commit fails, you broadcast a <strong>phantom event</strong> that never existed in the DB!</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-46" data-id="T5-46" data-imp="2" data-diff="M" data-search="T5-46 Spring MVC, WebFlux or virtual threads for an IO-heavy API today? What do you lose by leaving the reactive stack?">
 <div class="q-meta">
@@ -637,6 +683,7 @@
 </div>
 <p class="q-prompt">Spring MVC, WebFlux or virtual threads for an IO-heavy API today?</p>
 <ul class="q-probes"><li>What do you lose by leaving the reactive stack?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>MVC + Virtual Threads vs WebFlux</strong>: for IO-heavy APIs on Java 21+, <strong>Spring MVC + Virtual Threads (<code>spring.threads.virtual.enabled=true</code>)</strong> gives WebFlux-like concurrency with readable imperative debugging and normal JDBC.</li><li><strong>WebFlux still wins</strong>: true backpressure streaming (SSE/WebSockets) or ultra-high fan-out reactive pipelines.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-47" data-id="T5-47" data-imp="2" data-diff="M" data-search="T5-47 Spring Security for a React front end and a resource server: OAuth2, JWT validation, method security, CSRF, CORS. Where do you keep the token in the browser?">
 <div class="q-meta">
@@ -649,6 +696,7 @@
 </div>
 <p class="q-prompt">Spring Security for a React front end and a resource server: OAuth2, JWT validation, method security, CSRF, CORS.</p>
 <ul class="q-probes"><li>Where do you keep the token in the browser?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>React + Spring Security</strong>: Resource Server validates JWT signatures/claims (<code>aud, iss, exp</code>) via JWKS; enable strict <strong>CORS</strong> allowlist; use <strong>BFF pattern with <code>HttpOnly; Secure; SameSite=Lax</code> cookies</strong> (plus CSRF protection) instead of <code>localStorage</code> JWTs vulnerable to XSS.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-48" data-id="T5-48" data-imp="2" data-diff="M" data-search="T5-48 Actuator, Micrometer, health groups mapped to Kubernetes probes, graceful shutdown. What happens to in-flight requests when the pod receives SIGTERM?">
 <div class="q-meta">
@@ -661,6 +709,7 @@
 </div>
 <p class="q-prompt">Actuator, Micrometer, health groups mapped to Kubernetes probes, graceful shutdown.</p>
 <ul class="q-probes"><li>What happens to in-flight requests when the pod receives SIGTERM?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>K8s integration</strong>: Actuator <code>livenessState</code> / <code>readinessState</code> mapped to K8s probes + <code>server.shutdown=graceful</code>.</li><li><strong>On <code>SIGTERM</code></strong>: pod stops receiving new Service traffic (<code>readiness=OUT_OF_SERVICE</code>), waits <code>preStop</code> / <code>grace-period</code> for in-flight HTTP/Kafka work to finish cleanly before JVM exits.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-49" data-id="T5-49" data-imp="1" data-diff="M" data-search="T5-49 Start-up time and footprint: lazy initialisation, ahead-of-time processing, native images, class-data sharing. Why does it matter on Kubernetes? What breaks under a native image?">
 <div class="q-meta">
@@ -673,6 +722,7 @@
 </div>
 <p class="q-prompt">Start-up time and footprint: lazy initialisation, ahead-of-time processing, native images, class-data sharing. Why does it matter on Kubernetes?</p>
 <ul class="q-probes"><li>What breaks under a native image?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Startup/Footprint</strong>: AppCDS (class data sharing) &amp; Spring AOT speed startup with low risk; <strong>GraalVM Native Image</strong> gives sub-second startup &amp; tiny RAM for serverless/CLI, <strong>but breaks</strong> dynamic reflection, runtime proxies, and some observability agents unless metadata-hinted.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-50" data-id="T5-50" data-imp="3" data-diff="M" data-search="T5-50 How do you manage a major Spring Boot upgrade across a hosting platform? How long did the last one take across the estate?">
 <div class="q-meta">
@@ -685,6 +735,7 @@
 </div>
 <p class="q-prompt">How do you manage a major Spring Boot upgrade across a hosting platform?</p>
 <ul class="q-probes"><li>How long did the last one take across the estate?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Major Spring Boot upgrade (e.g., 2→3)</strong>: bundle into platform starter, run OpenRewrite (<code>javax→jakarta</code>, security DSL), publish migration guide + office hours, automate PRs across repos, and enforce deprecation timeline via CI.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-51" data-id="T5-51" data-imp="2" data-diff="M" data-search="T5-51 Configure a circuit breaker, retry, bulkhead and time limiter together. In which order do they wrap the call? Retry inside or outside the circuit breaker — and why?">
 <div class="q-meta">
@@ -697,6 +748,7 @@
 </div>
 <p class="q-prompt">Configure a circuit breaker, retry, bulkhead and time limiter together. In which order do they wrap the call?</p>
 <ul class="q-probes"><li>Retry inside or outside the circuit breaker — and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Resilience4j order</strong> (outer → inner): <strong><code>Retry</code> → <code>CircuitBreaker</code> → <code>RateLimiter</code> → <code>TimeLimiter</code> → <code>Bulkhead</code> → Call</strong> (or <code>CB</code> outside <code>Retry</code> depending on whether you want each failed attempt vs whole retried operation to trip CB—usually <strong><code>Retry(CircuitBreaker(...))</code></strong> stops retrying immediately once CB opens!).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-52" data-id="T5-52" data-imp="2" data-diff="M" data-search="T5-52 Spring Kafka: listener concurrency, acknowledgement modes, error handlers, dead-letter and retry topics. A poison message blocks a partition. What does your configuration do?">
 <div class="q-meta">
@@ -709,6 +761,7 @@
 </div>
 <p class="q-prompt">Spring Kafka: listener concurrency, acknowledgement modes, error handlers, dead-letter and retry topics.</p>
 <ul class="q-probes"><li>A poison message blocks a partition. What does your configuration do?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Spring Kafka</strong>: set <code>AckMode.RECORD</code> / <code>MANUAL_IMMEDIATE</code>, <code>DefaultErrorHandler</code> with <code>FixedBackOff</code> + <strong><code>DeadLetterPublishingRecoverer</code></strong>.</li><li><strong>Poison message blocking partition</strong>: retries N times (non-blocking retry topic or bounded backoff below <code>max.poll.interval.ms</code>), then routes to <code>.DLT</code> dead-letter topic and commits offset so the partition unblocks immediately.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="persistence">
 <div class="section-header">
@@ -727,6 +780,7 @@
 </div>
 <p class="q-prompt">Hibernate: N+1, lazy loading, the persistence context, dirty checking, batch inserts. When do you drop to plain JDBC?</p>
 <ul class="q-probes"><li>How do you spot N+1 before production?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Hibernate</strong>: watch <strong>N+1</strong> lazy-collection selects (spot in tests via <code>datasource-proxy</code> query count assertions or SQL logs!), session dirty-checking overhead, and <code>hibernate.jdbc.batch_size</code> (broken by <code>IDENTITY</code> ID generation—use <code>SEQUENCE</code>).</li><li><strong>Drop to plain JDBC / jOOQ</strong>: bulk ETL loads, complex analytical queries, and latency-critical batch updates.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-54" data-id="T5-54" data-imp="2" data-diff="M" data-search="T5-54 Optimistic versus pessimistic locking. Show a lost update on a position and how @Version prevents it. When is pessimistic locking the better choice?">
 <div class="q-meta">
@@ -739,6 +793,7 @@
 </div>
 <p class="q-prompt">Optimistic versus pessimistic locking. Show a lost update on a position and how @Version prevents it.</p>
 <ul class="q-probes"><li>When is pessimistic locking the better choice?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Optimistic (<code>@Version</code>)</strong>: reads freely, checks <code>WHERE id=? AND version=?</code> on update (<code>OptimisticLockException</code> on conflict—retry cleanly). <strong>Pessimistic (<code>SELECT ... FOR UPDATE</code>)</strong>: better under <strong>high contention</strong> on hot cash/inventory rows where optimistic retries would thrash.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-55" data-id="T5-55" data-imp="2" data-diff="M" data-search="T5-55 Isolation levels and their anomalies. What is the default in Oracle and in Postgres? Give an example of a phantom read distorting a report.">
 <div class="q-meta">
@@ -751,6 +806,7 @@
 </div>
 <p class="q-prompt">Isolation levels and their anomalies. What is the default in Oracle and in Postgres?</p>
 <ul class="q-probes"><li>Give an example of a phantom read distorting a report.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Defaults</strong>: Oracle = <code>READ COMMITTED</code>; Postgres = <code>READ COMMITTED</code>.</li><li><strong>Phantom read</strong>: Report runs <code>SELECT SUM(qty)</code> twice inside one txn while another txn commits a new trade row—totals differ between section 1 and section 2 of the same report unless run under <code>REPEATABLE READ</code> / <code>SERIALIZABLE</code> / single snapshot.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-56" data-id="T5-56" data-imp="2" data-diff="M" data-search="T5-56 Load 100 million rows from Java. Cover batching, fetch size, streaming and memory. How do you make it restartable half-way through?">
 <div class="q-meta">
@@ -763,6 +819,7 @@
 </div>
 <p class="q-prompt">Load 100 million rows from Java. Cover batching, fetch size, streaming and memory.</p>
 <ul class="q-probes"><li>How do you make it restartable half-way through?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>100M rows in Java</strong>: stream via JDBC cursor (<code>setFetchSize(5000)</code>, <code>autoCommit=false</code> in Postgres) or keyset pagination—never load into <code>List</code>; write via JDBC <code>PreparedStatement</code> batch (<code>10k</code> rows/commit).</li><li><strong>Restartable</strong>: process sorted/partitioned key ranges and checkpoint last committed range atomically.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-57" data-id="T5-57" data-imp="2" data-diff="M" data-search="T5-57 Schema migrations in CI/CD with Flyway or Liquibase. How do you keep changes backward compatible? A migration fails half-way in production. What state are you in?">
 <div class="q-meta">
@@ -775,6 +832,7 @@
 </div>
 <p class="q-prompt">Schema migrations in CI/CD with Flyway or Liquibase. How do you keep changes backward compatible?</p>
 <ul class="q-probes"><li>A migration fails half-way in production. What state are you in?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Flyway/Liquibase</strong>: keep every migration <strong>backward compatible</strong> (expand-and-contract: additive nullable columns first, deploy app, backfill, contract in later release).</li><li><strong>Mid-migration failure</strong>: Postgres rolls back transactional DDL cleanly; Oracle DDL auto-commits per statement leaving partial state—must keep migrations tiny/idempotent and verify before retry.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="testing-quality">
 <div class="section-header">
@@ -793,6 +851,7 @@
 </div>
 <p class="q-prompt">Unit, integration, contract and end-to-end tests. Mocks, stubs and fakes. What is over-mocking?</p>
 <ul class="q-probes"><li>Which test do you most often find missing?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Strategy</strong>: fast unit tests (domain rules), integration tests with real DB/Kafka (Testcontainers), <strong>consumer-driven contract tests</strong>, and few curated E2E smoke tests.</li><li><strong>Over-mocking</strong>: mocking repositories/DTOs/data structures instead of testing real SQL/serialisation—produces 100% passing unit tests that crash in production. <strong>Often missing</strong>: failure-mode/timeout and contract tests.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-59" data-id="T5-59" data-imp="4" data-diff="M" data-search="T5-59 You established TDD across a department. Do you still practise it? Where does it not pay? How do you test-drive a data pipeline?">
 <div class="q-meta">
@@ -805,6 +864,7 @@
 </div>
 <p class="q-prompt">You established TDD across a department. Do you still practise it? Where does it not pay?</p>
 <ul class="q-probes"><li>How do you test-drive a data pipeline?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>TDD</strong>: shines on <strong>complex business rules</strong> (fee tiers, reconciliation, state machines, parsers); skip strict red-green TDD on exploratory UI spikes or thin CRUD glue.</li><li><strong>Data pipeline TDD</strong>: drive pure transform <code>DoFn</code>/mapper functions with unit fixtures, plus <code>TestPipeline</code>/<code>TestStream</code> for watermarks and late arrivals.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-60" data-id="T5-60" data-imp="2" data-diff="M" data-search="T5-60 How do you test concurrent code? How do you reproduce a race that occurs once a week?">
 <div class="q-meta">
@@ -817,6 +877,7 @@
 </div>
 <p class="q-prompt">How do you test concurrent code?</p>
 <ul class="q-probes"><li>How do you reproduce a race that occurs once a week?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Testing concurrency</strong>: inject virtual clocks/barriers (<code>CountDownLatch</code> / <code>CyclicBarrier</code>) to force deterministic interleavings, stress-test with many threads in loops (<code>jcstress</code> / <code>Awaitility</code>), and use deterministic thread schedulers.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-61" data-id="T5-61" data-imp="2" data-diff="M" data-search="T5-61 Testcontainers, embedded brokers, in-memory databases. What are the trade-offs? What bug has an in-memory database hidden from you?">
 <div class="q-meta">
@@ -829,6 +890,7 @@
 </div>
 <p class="q-prompt">Testcontainers, embedded brokers, in-memory databases. What are the trade-offs?</p>
 <ul class="q-probes"><li>What bug has an in-memory database hidden from you?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>In-memory DBs (H2)</strong>: fast, <strong>but hide real bugs</strong> (Oracle/Postgres SQL dialects, MVCC locking, <code>NULL</code> sorting, isolation levels, constraint timing). Prefer <strong>Testcontainers</strong> running the exact prod DB/Kafka image in CI.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-62" data-id="T5-62" data-imp="3" data-diff="M" data-search="T5-62 Your release gate sets minimum coverage. How do you stop it being gamed? What about mutation testing? What coverage figure do you hold, and why that one?">
 <div class="q-meta">
@@ -841,6 +903,7 @@
 </div>
 <p class="q-prompt">Your release gate sets minimum coverage. How do you stop it being gamed? What about mutation testing?</p>
 <ul class="q-probes"><li>What coverage figure do you hold, and why that one?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Stop coverage gaming</strong>: reject meaningless getters/setters tests in PRs, enforce <strong>branch coverage on changed lines</strong>, pair with <strong>Pitest mutation testing</strong> on critical financial modules, and hold ~80% meaningful target rather than chasing 100% vanity.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-63" data-id="T5-63" data-imp="3" data-diff="M" data-search="T5-63 What do you look for in a pull request? What do you reject outright? How large a pull request will you accept?">
 <div class="q-meta">
@@ -853,6 +916,7 @@
 </div>
 <p class="q-prompt">What do you look for in a pull request? What do you reject outright?</p>
 <ul class="q-probes"><li>How large a pull request will you accept?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>PR review</strong>: small focused diffs (&lt;300–400 lines), clear tests, error/timeout handling, logging/observability, concurrency safety, and backward compatibility.</li><li><strong>Reject outright</strong>: missing timeouts/error handling, un-parameterised SQL, secrets/PII in logs, untested schema breaking changes, or giant 3,000-line unreviewed dumps.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-64" data-id="T5-64" data-imp="2" data-diff="M" data-search="T5-64 SOLID and clean architecture. Which principle is most often over-applied? Show an abstraction you removed.">
 <div class="q-meta">
@@ -865,6 +929,7 @@
 </div>
 <p class="q-prompt">SOLID and clean architecture. Which principle is most often over-applied?</p>
 <ul class="q-probes"><li>Show an abstraction you removed.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Most over-applied</strong>: Interface-for-every-single-class (<code>FooService</code> + <code>FooServiceImpl</code> with 1 implementation) and premature Factory/Strategy hierarchies—add indirection without flexibility. Remove single-use abstractions directly to clarify domain flow.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="code-puzzles">
 <div class="section-header">
@@ -898,6 +963,7 @@ System.out.println(status.get(k));
 System.out.println(status.containsKey(new TradeKey(&quot;T1&quot;, 1)));
 System.out.println(status.size());</code></pre>
 <ul class="q-probes"><li>How would an immutable key have prevented this?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Output</strong>: <code>null</code>, <code>false</code>, <code>1</code>! Mutating <code>k.version</code> changes its <code>hashCode()</code>, stranding the entry in the old hash bucket where neither mutated <code>k</code> nor a fresh <code>TradeKey(&quot;T1&quot;, 1)</code> can match.</li><li><strong>Fix</strong>: make <code>TradeKey</code> an immutable <code>record TradeKey(String id, int version) {}</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-66" data-id="T5-66" data-imp="1" data-diff="L" data-search="T5-66 Boxing and wrapper equality: what does each println output? How do you catch this class of bug automatically? Integer a = 127, b = 127, c = 128, d = 128;
 System.out.println(a == b);
@@ -919,6 +985,7 @@ System.out.println(c == d);
 Long qty = 100L;
 System.out.println(qty.equals(100));</code></pre>
 <ul class="q-probes"><li>How do you catch this class of bug automatically?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Output</strong>: <code>true</code> (<code>IntegerCache</code> caches <code>-128..127</code>), <code>false</code> (<code>128</code> allocates distinct objects), <code>false</code> (<code>Long.equals(Integer)</code> returns <code>false</code> across different wrapper types!).</li><li><strong>Catch automatically</strong>: ErrorProne / SpotBugs / IntelliJ inspections (<code>ReferenceEquality</code>, <code>EqualsIncompatibleType</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-67" data-id="T5-67" data-imp="2" data-diff="M" data-search="T5-67 BigDecimal scale, equality, and double constructor traps: what does each println output? Which comparison should a position-equality check use? BigDecimal a = new BigDecimal(&quot;1.10&quot;);
 BigDecimal b = new BigDecimal(&quot;1.1&quot;);
@@ -944,6 +1011,7 @@ System.out.println(new HashSet&lt;&gt;(List.of(a, b)).size());
 System.out.println(new TreeSet&lt;&gt;(List.of(a, b)).size());
 System.out.println(new BigDecimal(0.1).equals(new BigDecimal(&quot;0.1&quot;)));</code></pre>
 <ul class="q-probes"><li>Which comparison should a position-equality check use?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Output</strong>: <code>false</code> (<code>equals</code> checks scale: <code>1.10 != 1.1</code>), <code>true</code> (<code>compareTo</code> ignores scale), <code>2</code> (<code>HashSet</code> uses <code>equals</code> → keeps both!), <code>1</code> (<code>TreeSet</code> uses <code>compareTo</code> → deduplicates!), <code>false</code> (<code>new BigDecimal(0.1)</code> is <code>0.10000000000000000555...</code>!).</li><li><strong>Position check</strong>: always construct from <code>String</code> and compare with <strong><code>compareTo(...) == 0</code></strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-68" data-id="T5-68" data-imp="1" data-diff="M" data-search="T5-68 Double-checked locking lazy singleton: what is broken here? Give two better ways to write it. class RefDataCache {
     private static RefDataCache instance;
@@ -977,6 +1045,7 @@ System.out.println(new BigDecimal(0.1).equals(new BigDecimal(&quot;0.1&quot;)));
     }
 }</code></pre>
 <ul class="q-probes"><li>Give two better ways to write it.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Broken</strong>: <code>instance</code> is not <code>volatile</code>—CPU/JIT reordering allows another thread to observe a non-null <strong>partially constructed</strong> <code>RefDataCache</code>!</li><li><strong>Two better ways</strong>: (1) <strong>Initialization-on-demand holder</strong> (<code>private static class Holder { static final RefDataCache I = new RefDataCache(); }</code>), (2) <strong><code>enum RefDataCache { INSTANCE; }</code></strong> (or <code>volatile</code> on <code>instance</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-69" data-id="T5-69" data-imp="2" data-diff="M" data-search="T5-69 Concurrent balance update: what race condition exists? Fix it in one line. private final Map&lt;String, BigDecimal&gt; balance = new ConcurrentHashMap&lt;&gt;();
 void credit(String account, BigDecimal amount) {
@@ -998,6 +1067,7 @@ void credit(String account, BigDecimal amount) {
     balance.put(account, current.add(amount));
 }</code></pre>
 <ul class="q-probes"><li>Fix it in one line.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Race condition</strong>: non-atomic read-modify-write (<code>getOrDefault</code> + <code>put</code>) loses concurrent credits.</li><li><strong>One-line fix</strong>: <code>balance.merge(account, amount, BigDecimal::add);</code></li></ul></div></details>
 </article>
 <article class="q-card" id="T5-70" data-id="T5-70" data-imp="1" data-diff="L" data-search="T5-70 Volatile counter: why does it lose updates? Fix it two ways and compare them under contention. private volatile long processed;
 void onMessage(Message m) {
@@ -1019,6 +1089,7 @@ void onMessage(Message m) {
     processed++;
 }</code></pre>
 <ul class="q-probes"><li>Fix it two ways and compare them under contention.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why broken</strong>: <code>volatile</code> guarantees visibility, <strong>not</strong> atomicity—<code>processed++</code> is read-increment-write and drops increments under concurrency.</li><li><strong>Two fixes</strong>: <code>AtomicLong</code> (simple CAS, fine at moderate contention) vs <strong><code>LongAdder</code></strong> (striped cells—much faster under heavy multi-thread contention).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-71" data-id="T5-71" data-imp="2" data-diff="M" data-search="T5-71 Account transfer lock ordering: what deadlock can happen here? Fix it without a global lock. void transfer(Account from, Account to, BigDecimal amount) {
     synchronized (from) {
@@ -1046,6 +1117,7 @@ void onMessage(Message m) {
     }
 }</code></pre>
 <ul class="q-probes"><li>Fix it without a global lock.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Deadlock</strong>: Thread 1 <code>transfer(A, B)</code> locks <code>A</code> then <code>B</code>; Thread 2 <code>transfer(B, A)</code> locks <code>B</code> then <code>A</code> → ABBA deadlock.</li><li><strong>Fix without global lock</strong>: acquire locks in <strong>canonical account ID order</strong> (tie-break on <code>System.identityHashCode</code> only if IDs collide, or use <code>ReentrantLock.tryLock</code> with backoff).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-72" data-id="T5-72" data-imp="1" data-diff="M" data-search="T5-72 Parallel stream mutating an unsynchronised ArrayList: what fails? Write it correctly, and say whether parallel is worth it here. List&lt;Double&gt; pnl = new ArrayList&lt;&gt;();
 trades.parallelStream()
@@ -1065,6 +1137,7 @@ trades.parallelStream()
     .map(Trade::pnl)
     .forEach(pnl::add);</code></pre>
 <ul class="q-probes"><li>Write it correctly, and say whether parallel is worth it here.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Failure</strong>: <code>ArrayList</code> is not thread-safe—concurrent <code>pnl::add</code> from parallel stream threads corrupts array size, throws <code>ArrayIndexOutOfBoundsException</code>, or silently drops values.</li><li><strong>Fix</strong>: <code>.collect(Collectors.toList())</code> / <code>.toList()</code> (or <code>mapToDouble(...).boxed().toList()</code>). Parallel isn&#x27;t worth it unless <code>trades</code> is massive and <code>Trade::pnl</code> is heavy CPU.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-73" data-id="T5-73" data-imp="1" data-diff="M" data-search="T5-73 Collectors.toMap traps: what throws? What if the same trade ID appears twice? What if a value is null? Map&lt;String, Trade&gt; byId = trades.stream()
     .collect(Collectors.toMap(Trade::id, t -&gt; t));">
@@ -1080,6 +1153,7 @@ trades.parallelStream()
 <pre class="q-code"><code>Map&lt;String, Trade&gt; byId = trades.stream()
     .collect(Collectors.toMap(Trade::id, t -&gt; t));</code></pre>
 <ul class="q-probes"><li>What if the same trade ID appears twice? What if a value is null?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Throws</strong>: <code>IllegalStateException: Duplicate key</code> on duplicate <code>Trade::id</code>; <code>NullPointerException</code> if <code>t</code> were <code>null</code> (<code>HashMap.merge</code> rejects null values).</li><li><strong>Fix</strong>: pass merge function <code>(a, b) -&gt; b.version() &gt; a.version() ? b : a</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-74" data-id="T5-74" data-imp="1" data-diff="M" data-search="T5-74 CompletableFuture thread execution and exception flow: which threads run each stage, and what happens if loadPosition blocks on JDBC? Where does an exception thrown by enrich surface? CompletableFuture&lt;Position&gt; f = CompletableFuture
     .supplyAsync(() -&gt; loadPosition(id))
@@ -1099,6 +1173,7 @@ trades.parallelStream()
     .thenApply(p -&gt; enrich(p))
     .thenApplyAsync(p -&gt; price(p));</code></pre>
 <ul class="q-probes"><li>Where does an exception thrown by enrich surface?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Threads</strong>: <code>supplyAsync</code> runs on <code>commonPool</code>; <code>thenApply</code> runs on that completing <code>commonPool</code> thread (or caller if already done); <code>thenApplyAsync</code> submits back to <code>commonPool</code>.</li><li><strong>Blocking JDBC on <code>commonPool</code></strong>: starves all parallel streams/async tasks JVM-wide—always pass a dedicated IO executor!</li><li><strong>Exception in <code>enrich</code></strong>: propagates downstream, skipping <code>price</code>, and wraps in <code>CompletionException</code> on <code>.join()</code> / <code>ExecutionException</code> on <code>.get()</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-75" data-id="T5-75" data-imp="1" data-diff="M" data-search="T5-75 Unbounded submission of two million file-load tasks: what goes wrong in memory and error visibility? Rewrite it with backpressure and error handling. ExecutorService pool = Executors.newFixedThreadPool(8);
 for (Path file : files) { // two million files
@@ -1118,6 +1193,7 @@ for (Path file : files) { // two million files
     pool.submit(() -&gt; load(file));
 }</code></pre>
 <ul class="q-probes"><li>Rewrite it with backpressure and error handling.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bugs</strong>: submitting 2M tasks queues 2M <code>FutureTask</code> objects into <code>LinkedBlockingQueue</code> (OOM!), silently swallows exceptions in unused <code>Future</code>s, and never shuts down the pool.</li><li><strong>Fix</strong>: bounded queue / <code>Semaphore</code> backpressure (or <code>ExecutorCompletionService</code> / batched streaming) + explicit exception handling + <code>try-with-resources</code> (<code>ExecutorService.close()</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-76" data-id="T5-76" data-imp="2" data-diff="M" data-search="T5-76 Virtual threads hitting a bounded JDBC connection pool: what happens when 100,000 virtual threads submit queries concurrently, and how do you bound concurrency cleanly? Why does HikariCP / DB server push back, and where do you put a Semaphore or structured bound? try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
     for (String id : accountIds) { // 100,000 ids
@@ -1139,6 +1215,7 @@ for (Path file : files) { // two million files
     }
 }</code></pre>
 <ul class="q-probes"><li>Why does HikariCP / DB server push back, and where do you put a Semaphore or structured bound?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Problem</strong>: 100,000 virtual threads spawn instantly and hammer a bounded JDBC pool (e.g., 10–20 connections), causing massive <code>HikariPool</code> connection-timeout failures, thread contention, and DB overload.</li><li><strong>Fix</strong>: bound active DB queries with a <strong><code>Semaphore(poolSize)</code></strong> (or batch queries using <code>WHERE account_id IN (...)</code>) rather than firing 100k concurrent point queries.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-77" data-id="T5-77" data-imp="2" data-diff="M" data-search="T5-77 Spring @Transactional self-invocation and checked exceptions: what happens when settleBatch calls settleOne? ledger.post throws a checked exception. Does the transaction roll back? @Service
 public class SettlementService {
@@ -1178,6 +1255,7 @@ public class SettlementService {
     }
 }</code></pre>
 <ul class="q-probes"><li>ledger.post throws a checked exception. Does the transaction roll back?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bugs</strong>: (1) <strong>Self-invocation</strong> (<code>settleOne</code> called via <code>this</code>) completely bypasses Spring&#x27;s <code>@Transactional</code> proxy—no <code>REQUIRES_NEW</code> txn starts at all! (2) Even via proxy, Spring only rolls back on unchecked exceptions by default—a <strong>checked exception</strong> from <code>ledger.post</code> commits <code>markSettled</code> unless <code>rollbackFor = Exception.class</code> is specified!</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-78" data-id="T5-78" data-imp="1" data-diff="M" data-search="T5-78 Spring singleton shared mutable state and thread-unsafe SimpleDateFormat: list every bug and rewrite it. What fails under concurrent requests? @Service
 public class StatementService {
@@ -1217,6 +1295,7 @@ public class StatementService {
     }
 }</code></pre>
 <ul class="q-probes"><li>What fails under concurrent requests?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bugs</strong>: (1) <code>@Service</code> is a <strong>singleton</strong>, so <code>currentClient</code> field is a massive cross-request race condition (Client A sees Client B&#x27;s statement!); (2) <code>SimpleDateFormat</code> is <strong>not thread-safe</strong> (corrupts dates/throws under concurrency).</li><li><strong>Fix</strong>: remove <code>currentClient</code> field (pass <code>client</code> as parameter to <code>header(client)</code>), and replace <code>SimpleDateFormat</code> with immutable thread-safe <strong><code>DateTimeFormatter.ISO_LOCAL_DATE</code></strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-79" data-id="T5-79" data-imp="2" data-diff="M" data-search="T5-79 Kafka consumer loop: list every problem with committing before async processing. Rewrite it for at-least-once delivery with per-key ordering. while (running) {
     ConsumerRecords&lt;String, Trade&gt; records = consumer.poll(Duration.ofMillis(500));
@@ -1242,6 +1321,7 @@ public class StatementService {
     }
 }</code></pre>
 <ul class="q-probes"><li>Rewrite it for at-least-once delivery with per-key ordering.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Problems</strong>: (1) <strong>At-most-once loss</strong>—commits offsets *before* async tasks finish/succeed; (2) <strong>Out-of-order per key</strong>—submitting to shared <code>executor</code> runs <code>Trade1</code> &amp; <code>Trade2</code> concurrently; (3) <strong>Unbounded queue / rebalance conflict</strong>—if <code>poll()</code> keeps running while executor lags, offsets get lost or <code>max.poll.interval.ms</code> expires.</li><li><strong>Fix</strong>: shard by key onto N ordered workers (with <code>pause/resume</code> backpressure), await/track completed contiguous offsets per partition, and commit offsets *after* durable processing.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-80" data-id="T5-80" data-imp="1" data-diff="M" data-search="T5-80 Reconciliation floating-point tolerance: what is wrong with a fixed epsilon? What happens for values around 1e12? For NaN? For different currencies? boolean matches(double a, double b) {
     return Math.abs(a - b) &lt; 0.0001;
@@ -1259,6 +1339,7 @@ public class StatementService {
     return Math.abs(a - b) &lt; 0.0001;
 }</code></pre>
 <ul class="q-probes"><li>What happens for values around 1e12? For NaN? For different currencies?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Problems</strong>: (1) around <code>1e12</code>, double ULP precision is <code>~0.00012 &gt; 0.0001</code>, so identical-scale values fail or wildly unequal small currencies (<code>0.00009</code> JPY vs <code>0</code> JPY or FX rates) falsely match; (2) <code>NaN</code> returns <code>false</code> silently; (3) ignores <strong>currency</strong> mismatch.</li><li><strong>Fix</strong>: compare currency first, reject <code>NaN/Inf</code>, and use <code>BigDecimal</code> or relative bps + absolute tolerance (<code>abs(a-b) &lt;= max(absTol, relTol * max(|a|,|b|))</code>).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-81" data-id="T5-81" data-imp="1" data-diff="M" data-search="T5-81 Raw JDBC query: list every security, correctness, and resource-leak problem and rewrite it. What happens under SQL injection or statement/result-set leaks? String sql = &quot;SELECT * FROM positions WHERE account_id = &#x27;&quot; + accountId + &quot;&#x27;&quot;;
 Statement st = conn.createStatement();
@@ -1282,6 +1363,7 @@ while (rs.next()) {
     out.add(map(rs));
 }</code></pre>
 <ul class="q-probes"><li>What happens under SQL injection or statement/result-set leaks?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Problems</strong>: (1) <strong>SQL injection</strong> via string concatenation, (2) <strong>Resource leak</strong> (<code>Statement</code> and <code>ResultSet</code> never closed in <code>try-with-resources</code>), (3) <code>SELECT *</code> wastes network/memory and breaks on column adds.</li><li><strong>Fix</strong>: <code>PreparedStatement</code> with <code>?</code> parameter binding, explicit column list, and <code>try (PreparedStatement ps = ...; ResultSet rs = ...)</code>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="live-coding">
 <div class="section-header">
@@ -1300,6 +1382,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement an LRU cache with O(1) get and put.</p>
 <ul class="q-probes"><li>Make it thread-safe. Add time-to-live.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>HashMap&lt;K, Node&gt;</code> + custom doubly-linked list (<code>head/tail</code> sentinels) for <code>O(1)</code> <code>get</code>/<code>put</code>/evict (or <code>LinkedHashMap(cap, 0.75f, true)</code> with <code>removeEldestEntry</code>).</li><li><strong>Thread-safe + TTL</strong>: wrap with <code>ReentrantReadWriteLock</code> (or lock-striped shards / <code>ConcurrentHashMap</code> + concurrent queue) and store <code>expiryNanos</code> per node (lazy evict on read + periodic/size-bounded sweep).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-83" data-id="T5-83" data-imp="2" data-diff="M" data-search="T5-83 Implement a token-bucket rate limiter. Make it per tenant. Make it work across several nodes.">
 <div class="q-meta">
@@ -1312,6 +1395,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement a token-bucket rate limiter.</p>
 <ul class="q-probes"><li>Make it per tenant. Make it work across several nodes.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: per-tenant <code>TokenBucket(capacity, refillRatePerNano)</code> tracking <code>(double tokens, long lastRefillNanos)</code>—lazy refill on <code>tryAcquire()</code> in <code>O(1)</code> without background timer threads.</li><li><strong>Multi-node</strong>: local token lease batches from Redis atomic Lua script (<code>EVAL</code>) to keep &lt;1 ms hot-path latency.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-84" data-id="T5-84" data-imp="1" data-diff="M" data-search="T5-84 Implement a bounded blocking queue with wait/notify, then with ReentrantLock and Condition. Why while and not if around wait?">
 <div class="q-meta">
@@ -1324,6 +1408,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement a bounded blocking queue with wait/notify, then with ReentrantLock and Condition.</p>
 <ul class="q-probes"><li>Why while and not if around wait?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: circular array <code>items[cap]</code>, <code>head</code>, <code>tail</code>, <code>count</code>; <code>put</code> awaits <code>notFull</code>, <code>take</code> awaits <code>notEmpty</code> (separate <code>Condition</code>s with <code>ReentrantLock</code> avoid waking producers when a producer finishes!).</li><li><strong>Why <code>while</code> not <code>if</code></strong>: guards against <strong>spurious wakeups</strong> and another thread stealing the slot/item between <code>signal</code> and re-acquiring the lock.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-85" data-id="T5-85" data-imp="2" data-diff="M" data-search="T5-85 Reconcile two collections of records keyed by account and ISIN, with a tolerance, and output the breaks. Neither side fits in memory. Now what?">
 <div class="q-meta">
@@ -1336,6 +1421,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Reconcile two collections of records keyed by account and ISIN, with a tolerance, and output the breaks.</p>
 <ul class="q-probes"><li>Neither side fits in memory. Now what?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: index Source A in <code>Map&lt;Key, List&lt;Record&gt;&gt;</code>, stream Source B checking exact match then tolerance (<code>abs + bps</code>), track unmatched A &amp; B and amount breaks (<code>O(N)</code>).</li><li><strong>Neither fits in memory</strong>: <strong>external merge-sort</strong> both files by <code>(account, isin)</code> on disk (or hash-partition into <code>K</code> disk buckets) and stream-reconcile bucket by bucket in bounded RAM.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-86" data-id="T5-86" data-imp="2" data-diff="M" data-search="T5-86 Merge K sorted trade files by timestamp. What is the complexity, and what changes if the files are on object storage?">
 <div class="q-meta">
@@ -1348,6 +1434,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Merge K sorted trade files by timestamp.</p>
 <ul class="q-probes"><li>What is the complexity, and what changes if the files are on object storage?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <strong><code>PriorityQueue</code> (min-heap)</strong> holding current head record of each of the <code>K</code> streams (<code>O(N log K)</code> time, <code>O(K)</code> memory).</li><li><strong>Object storage (GCS/S3)</strong>: open buffered streaming range readers per object (large read-ahead buffer, e.g., 1–4 MB) to hide object-store TTFB latency, or multi-stage tree merge if <code>K</code> is huge.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-87" data-id="T5-87" data-imp="2" data-diff="M" data-search="T5-87 Return the top K accounts by exposure from a stream. Memory is constrained. Approximate it.">
 <div class="q-meta">
@@ -1360,6 +1447,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Return the top K accounts by exposure from a stream.</p>
 <ul class="q-probes"><li>Memory is constrained. Approximate it.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Exact</strong>: aggregate exposure per account in a <code>Map</code>, then maintain a <strong>min-heap of size <code>K</code></strong> (<code>O(N log K)</code> time, <code>O(U + K)</code> space).</li><li><strong>Constrained memory (approximate)</strong>: <strong>Count-Min Sketch</strong> + min-heap (Heavy Hitters / Space-Saving algorithm) for bounded sub-linear memory.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-88" data-id="T5-88" data-imp="1" data-diff="H" data-search="T5-88 Given P&amp;L strips (desk, book, double[] vector), sum vectors element-wise by desk, then compute Expected Shortfall at 97.5%. Parallelise it. Avoid allocation in the hot loop.">
 <div class="q-meta">
@@ -1372,6 +1460,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Given P&amp;L strips (desk, book, double[] vector), sum vectors element-wise by desk, then compute Expected Shortfall at 97.5%.</p>
 <ul class="q-probes"><li>Parallelise it. Avoid allocation in the hot loop.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: map <code>desk → double[S]</code> accumulator; sum vectors element-wise directly into the desk&#x27;s pre-allocated array (zero heap alloc in inner loop), sort a copy of the desk totals ascending, and average the worst <code>2.5%</code> tail (<strong>Expected Shortfall at 97.5%</strong>).</li><li><strong>Parallelise</strong>: thread-local/partitioned <code>Map&lt;Desk, double[]&gt;</code> per worker merged at the end + Vector API/loop unrolling.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-89" data-id="T5-89" data-imp="2" data-diff="M" data-search="T5-89 Write an idempotent consumer that de-duplicates by message ID with bounded memory. A duplicate arrives after its entry has expired. What now?">
 <div class="q-meta">
@@ -1384,6 +1473,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Write an idempotent consumer that de-duplicates by message ID with bounded memory.</p>
 <ul class="q-probes"><li>A duplicate arrives after its entry has expired. What now?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: bounded deduplicator combining a <strong><code>Set</code> + <code>Deque</code> (FIFO eviction)</strong> or <strong>Caffeine cache</strong> with <code>maximumSize</code> + TTL (<code>O(1)</code> check).</li><li><strong>Duplicate after expiry</strong>: in-memory cache is only a fast first line—back it with durable DB unique constraint (<code>INSERT ON CONFLICT DO NOTHING</code>) or explicit idempotency business-date window.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-90" data-id="T5-90" data-imp="2" data-diff="M" data-search="T5-90 Position keeping: apply a stream of buy, sell, amend and cancel events to maintain positions per account and ISIN. Events arrive out of order. A cancel arrives before its trade.">
 <div class="q-meta">
@@ -1396,6 +1486,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Position keeping: apply a stream of buy, sell, amend and cancel events to maintain positions per account and ISIN.</p>
 <ul class="q-probes"><li>Events arrive out of order. A cancel arrives before its trade.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: maintain <code>Map&lt;TradeId, TradeState&gt;</code> + <code>Map&lt;AccountIsin, BigDecimal&gt;</code> position qty; <strong>Amend</strong> = reverse prior trade delta + apply new delta; <strong>Cancel</strong> = reverse prior delta.</li><li><strong>Out-of-order Cancel before Trade</strong>: store a <strong><code>Tombstone / PendingCancel(tradeId)</code></strong> so when the delayed Trade arrives, it sees the tombstone, stays cancelled, and leaves position net zero!</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-91" data-id="T5-91" data-imp="2" data-diff="M" data-search="T5-91 Order pipeline runs from a dependency graph and detect cycles. Execute them in parallel while respecting dependencies.">
 <div class="q-meta">
@@ -1408,6 +1499,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Order pipeline runs from a dependency graph and detect cycles.</p>
 <ul class="q-probes"><li>Execute them in parallel while respecting dependencies.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <strong>Kahn&#x27;s topological sort</strong> (BFS with <code>inDegree</code> array) or 3-colour DFS (<code>UNVISITED / VISITING / DONE</code>); a cycle exists if processed nodes &lt; total nodes (or hitting a <code>VISITING</code> node).</li><li><strong>Parallel execution</strong>: submit all <code>inDegree == 0</code> nodes to <code>ExecutorService</code>; as each completes, decrement dependents&#x27; <code>inDegree</code> atomically and submit newly zeroed tasks.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-92" data-id="T5-92" data-imp="1" data-diff="M" data-search="T5-92 Implement a consistent-hash ring with virtual nodes. How many virtual nodes, and what does that buy you?">
 <div class="q-meta">
@@ -1420,6 +1512,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement a consistent-hash ring with virtual nodes.</p>
 <ul class="q-probes"><li>How many virtual nodes, and what does that buy you?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>TreeMap&lt;Long, Node&gt;</code> hashing `nodeId + <strong>Virtual nodes</strong>: dramatically smooth key distribution skew and spread load evenly when a physical node fails.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-93" data-id="T5-93" data-imp="2" data-diff="M" data-search="T5-93 Implement a circuit breaker as a state machine. Make it thread-safe. How do you test the half-open state?">
 <div class="q-meta">
@@ -1432,6 +1525,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement a circuit breaker as a state machine.</p>
 <ul class="q-probes"><li>Make it thread-safe. How do you test the half-open state?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>CLOSED</code> (count sliding-window failures → trip <code>OPEN</code> at threshold) → <code>OPEN</code> (reject fast for <code>waitDuration</code> → transition to <code>HALF_OPEN</code>) → <code>HALF_OPEN</code> (allow <code>N</code> probe calls: success → <code>CLOSED</code>, failure → <code>OPEN</code>).</li><li><strong>Thread-safe &amp; testing</strong>: <code>AtomicReference&lt;State&gt;</code> CAS transitions; inject a <strong><code>Clock</code> / <code>Ticker</code></strong> so unit tests advance time deterministically without <code>Thread.sleep()</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-94" data-id="T5-94" data-imp="1" data-diff="M" data-search="T5-94 Add N business days to a date given holiday calendars. Compute a T+1 settlement date across two markets. Where do the calendars come from, and what happens when one is wrong?">
 <div class="q-meta">
@@ -1444,6 +1538,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Add N business days to a date given holiday calendars. Compute a T+1 settlement date across two markets.</p>
 <ul class="q-probes"><li>Where do the calendars come from, and what happens when one is wrong?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: loop advancing <code>LocalDate</code> while skipping <code>DayOfWeek.SATURDAY/SUNDAY</code> and <code>holidaySet.contains(date)</code> until <code>N</code> business days counted; for <strong>T+1 across two markets</strong>, advance until valid business day in <strong>both</strong> calendars (or max of each market&#x27;s settlement rules).</li><li><strong>Wrong calendar</strong>: version external holiday feeds (Copp Clark / FpML), alert Ops on unexpected mid-year holiday updates, and support manual calendar overrides with audit trail.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-95" data-id="T5-95" data-imp="1" data-diff="M" data-search="T5-95 Merge overlapping holding periods; detect overlaps in SCD2 validity ranges. What is the complexity, and can you do it in SQL?">
 <div class="q-meta">
@@ -1456,6 +1551,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Merge overlapping holding periods; detect overlaps in SCD2 validity ranges.</p>
 <ul class="q-probes"><li>What is the complexity, and can you do it in SQL?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: sort intervals by <code>startDate</code> (<code>O(n log n)</code>); scan once (<code>O(n)</code>)—if <code>next.start &lt;= current.end (+1 day)</code>, merge (<code>end = max(end, next.end)</code>). <strong>Overlap detection</strong>: <code>next.start &lt;= current.end</code> flags SCD2 overlap immediately.</li><li><strong>In SQL</strong>: <code>LAG(valid_to) OVER (PARTITION BY id ORDER BY valid_from)</code> or islands-and-gaps cumulative max <code>MAX(end_date) OVER (...)</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-96" data-id="T5-96" data-imp="2" data-diff="M" data-search="T5-96 Stream-parse a large custody file without loading it into memory; validate each record and report errors by line. A record spans a buffer boundary. Does your parser cope?">
 <div class="q-meta">
@@ -1468,6 +1564,8 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Stream-parse a large custody file without loading it into memory; validate each record and report errors by line.</p>
 <ul class="q-probes"><li>A record spans a buffer boundary. Does your parser cope?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>BufferedReader</code> / <code>InputStream</code> line-by-line or fixed-byte chunk loop (<code>O(1)</code> memory) validating fields and emitting <code>(lineNumber, errorReason)</code>.</li><li><strong>Buffer boundary</strong>: read bytes into a rolling buffer carrying incomplete trailing bytes across chunk reads until <code>
+</code> delimiter—never split blind fixed-size chunks across lines.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-97" data-id="T5-97" data-imp="2" data-diff="M" data-search="T5-97 Build a Spring Boot endpoint for positions as of a date with validation, pagination and error handling. Write the tests. How do you make sure a client sees only their own accounts?">
 <div class="q-meta">
@@ -1480,6 +1578,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Build a Spring Boot endpoint for positions as of a date with validation, pagination and error handling. Write the tests.</p>
 <ul class="q-probes"><li>How do you make sure a client sees only their own accounts?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>@RestController</code> with <code>@DateTimeFormat</code> + <code>@Positive</code> validation, <code>@RestControllerAdvice</code> returning RFC 9457 <code>ProblemDetail</code>, keyset cursor pagination <code>(account_id, isin)</code>, and <code>MockMvc</code> + Testcontainers tests.</li><li><strong>Client isolation</strong>: extract <code>clientId</code> strictly from <strong>verified JWT/auth principal</strong> (never trust a query param alone!), filtering repository queries by <code>permittedAccounts</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-98" data-id="T5-98" data-imp="2" data-diff="M" data-search="T5-98 Test-first: implement a tiered custody fee calculation from a short written specification. Which test did you write first, and why?">
 <div class="q-meta">
@@ -1492,6 +1591,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Test-first: implement a tiered custody fee calculation from a short written specification.</p>
 <ul class="q-probes"><li>Which test did you write first, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: progressive marginal brackets (like tax bands: slice notional across <code>[0..10M]@5bps</code>, <code>[10M..50M]@3bps</code>, etc.) using <code>BigDecimal</code> + explicit rounding mode.</li><li><strong>First test written</strong>: <strong>zero / negative notional</strong> or <strong>exact tier boundary</strong> (<code>$10,000,000</code>)—pins down boundary inclusivity (<code>&lt;=</code> vs <code>&lt;</code>) and rounding right at the start.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-99" data-id="T5-99" data-imp="1" data-diff="M" data-search="T5-99 Implement an executor that runs tasks in parallel but in submission order per key. A task for one key throws. What happens to that key&#x27;s queue?">
 <div class="q-meta">
@@ -1504,6 +1604,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Implement an executor that runs tasks in parallel but in submission order per key.</p>
 <ul class="q-probes"><li>A task for one key throws. What happens to that key&#x27;s queue?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: per-key <code>ConcurrentHashMap&lt;K, KeyQueue&gt;</code> holding a FIFO <code>Deque&lt;Runnable&gt;</code> + <code>AtomicBoolean running</code> (or lock) that drains tasks sequentially on a shared <code>Executor</code>—zero fixed-modulo <code>hash % N</code> blocking!</li><li><strong>One key throws</strong>: wrap <code>task.run()</code> in <code>try/catch/finally</code> so the <code>finally</code> block <strong>always schedules the next queued task</strong> (or cleans up empty <code>KeyQueue</code>) and reports the exception to the task&#x27;s <code>CompletableFuture</code>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="react-ts">
 <div class="section-header">
@@ -1522,6 +1623,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Describe the REAP front-end architecture: state management, data fetching, routing, component structure.</p>
 <ul class="q-probes"><li>What would you change before it goes bank-wide?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>REAP Frontend</strong>: React + TypeScript SPA; <strong>server state</strong> via TanStack Query (caching, retries, stale-while-revalidate), minimal local/URL state for filters/selected views, feature-based folder structure, and strict API boundary types.</li><li><strong>Before bank-wide</strong>: enforce shared design system &amp; accessibility (WCAG AA), OpenAPI-generated TS client types, and performance budgets on large grids.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-101" data-id="T5-101" data-imp="1" data-diff="M" data-search="T5-101 The rules of hooks. useEffect lifecycle and clean-up. When do useMemo and useCallback actually help? Why does the effect run twice in development?">
 <div class="q-meta">
@@ -1534,6 +1636,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">The rules of hooks. useEffect lifecycle and clean-up. When do useMemo and useCallback actually help?</p>
 <ul class="q-probes"><li>Why does the effect run twice in development?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Rules of Hooks</strong>: call only at top level (never inside loops/conditions) and only in React components/custom hooks.</li><li><strong><code>useEffect</code></strong>: runs after commit; cleanup cancels timers/subscriptions/fetches. Runs <strong>twice in Dev (<code>StrictMode</code>)</strong> intentionally to expose missing cleanups!</li><li><strong><code>useMemo</code>/<code>useCallback</code></strong>: use only when passing stable refs to memoised children (<code>React.memo</code>) or skipping genuinely expensive transforms.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-102" data-id="T5-102" data-imp="1" data-diff="M" data-search="T5-102 Local state, context, a store, a server-state library. How do you choose? What did you choose for REAP, and would you choose it again?">
 <div class="q-meta">
@@ -1546,6 +1649,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Local state, context, a store, a server-state library. How do you choose?</p>
 <ul class="q-probes"><li>What did you choose for REAP, and would you choose it again?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>State placement</strong>: <strong>URL params</strong> (shareable filters/account), <strong>Local <code>useState</code></strong> (UI toggles/forms), <strong>TanStack Query</strong> (API server state—replaces 90% of Redux boilerplate!), <strong>Zustand/Context</strong> (lightweight client-global state like theme/active workspace).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-103" data-id="T5-103" data-imp="1" data-diff="M" data-search="T5-103 Render a grid of 100,000 rows smoothly. Sorting and filtering — client or server?">
 <div class="q-meta">
@@ -1558,6 +1662,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Render a grid of 100,000 rows smoothly.</p>
 <ul class="q-probes"><li>Sorting and filtering — client or server?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>100k row grid</strong>: <strong>virtualise rows &amp; columns</strong> (<code>@tanstack/react-virtual</code> or AG Grid) so only the ~30 visible DOM rows render at any time.</li><li><strong>Sort &amp; Filter</strong>: <strong>server-side</strong> for large/paginated datasets (or Web Worker + virtualised grid if full dataset must sit client-side for instant multi-column pivoting).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-104" data-id="T5-104" data-imp="1" data-diff="M" data-search="T5-104 Authentication in a single-page application: authorisation code with PKCE, token storage, refresh, cross-site scripting risk. The token expires while the user is mid-edit. What happens?">
 <div class="q-meta">
@@ -1570,6 +1675,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Authentication in a single-page application: authorisation code with PKCE, token storage, refresh, cross-site scripting risk.</p>
 <ul class="q-probes"><li>The token expires while the user is mid-edit. What happens?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>SPA Auth</strong>: OAuth2 <strong>Authorisation Code + PKCE</strong> (never Implicit flow); keep tokens in <strong>BFF <code>HttpOnly</code> cookie</strong> (best) or memory only (never <code>localStorage</code> due to XSS).</li><li><strong>Token expires mid-edit</strong>: silent refresh via refresh token / silent iframe interceptor queues failed 401 requests cleanly—never discard unsaved form edits on a sudden login redirect!</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-105" data-id="T5-105" data-imp="1" data-diff="M" data-search="T5-105 TypeScript: discriminated unions, generics, unknown versus any, strict mode. How do you share types with a Java back end? Show a type that makes an invalid state unrepresentable.">
 <div class="q-meta">
@@ -1582,6 +1688,10 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">TypeScript: discriminated unions, generics, unknown versus any, strict mode. How do you share types with a Java back end?</p>
 <ul class="q-probes"><li>Show a type that makes an invalid state unrepresentable.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>TypeScript</strong>: <code>strict: true</code>, prefer <strong><code>unknown</code></strong> over <code>any</code> (forces runtime narrowing), generate TS types from Java OpenAPI/Protobuf specs in CI.</li><li><strong>Make invalid states unrepresentable</strong> with <strong>discriminated unions</strong>:</li></ul><pre><code>type SettlementStatus =
+  | { state: &#x27;PENDING&#x27;; submittedAt: string }
+  | { state: &#x27;SETTLED&#x27;; settledAt: string; swiftRef: string }
+  | { state: &#x27;FAILED&#x27;; reason: string };</code></pre></div></details>
 </article>
 <article class="q-card" id="T5-106" data-id="T5-106" data-imp="1" data-diff="M" data-search="T5-106 Front-end testing: component tests, browser automation, accessibility. What is your front-end coverage, honestly?">
 <div class="q-meta">
@@ -1594,6 +1704,7 @@ while (rs.next()) {
 </div>
 <p class="q-prompt">Front-end testing: component tests, browser automation, accessibility.</p>
 <ul class="q-probes"><li>What is your front-end coverage, honestly?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>FE Testing</strong>: <strong>Vitest + React Testing Library</strong> (test user behaviour &amp; state, not internal implementation), <strong>Playwright</strong> for critical end-to-end flows + axe-core <strong>accessibility</strong> assertions, and honest focus on high-risk flows over artificial 100% DOM snapshots.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-107" data-id="T5-107" data-imp="1" data-diff="M" data-search="T5-107 Stale closure in React interval effect: what is wrong with this component? Fix it two ways. function Ticker({ id }: { id: string }) {
   const [count, setCount] = useState(0);
@@ -1621,6 +1732,7 @@ while (rs.next()) {
   return &lt;span&gt;{id}: {count}&lt;/span&gt;;
 }</code></pre>
 <ul class="q-probes"><li>Fix it two ways.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Bug</strong>: <code>useEffect</code> has <code>[]</code> deps, so <code>count</code> is <strong>stale-captured at <code>0</code></strong> forever (<code>setCount(0 + 1)</code> always sets <code>1</code>!), plus interval isn&#x27;t reset if <code>id</code> changes.</li><li><strong>Two fixes</strong>: (1) functional updater <strong><code>setCount(c =&gt; c + 1)</code></strong> (plus include <code>id</code> in deps if resetting per <code>id</code>), or (2) <code>useRef</code> holding latest callback/count.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-108" data-id="T5-108" data-imp="1" data-diff="M" data-search="T5-108 Race condition on rapid account switch: what can go wrong? Fix it (AbortController / cancellation flag / query library). useEffect(() =&gt; {
   fetch(`/api/positions/${accountId}`)
@@ -1642,6 +1754,7 @@ while (rs.next()) {
     .then(setRows);
 }, [accountId]);</code></pre>
 <ul class="q-probes"><li>Fix it (AbortController / cancellation flag / query library).</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Race</strong>: switching <code>Account A → Account B</code> quickly can let slower <code>A</code> response resolve *after* <code>B</code>, overwriting the grid with stale Account A positions!</li><li><strong>Fix</strong>: use <strong><code>AbortController</code></strong> (<code>signal</code> passed to <code>fetch</code>, <code>controller.abort()</code> in cleanup) or a boolean <code>cancelled</code> flag (or TanStack Query which handles cancellation automatically).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-109" data-id="T5-109" data-imp="1" data-diff="L" data-search="T5-109 TypeScript strict-null check: does this compile under strict mode? What does it return at runtime if it does not? How should the type express &#x27;not yet priced&#x27;? type Position = { isin: string; qty: number; price?: number };
 const marketValue = (p: Position) =&gt; p.qty * p.price;">
@@ -1657,6 +1770,7 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;">
 <pre class="q-code"><code>type Position = { isin: string; qty: number; price?: number };
 const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 <ul class="q-probes"><li>How should the type express &#x27;not yet priced&#x27;?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Strict mode</strong>: <strong>fails to compile</strong> (<code>&#x27;p.price&#x27; is possibly &#x27;undefined&#x27;</code>). Without strict checks, <code>100 * undefined</code> returns <strong><code>NaN</code></strong> at runtime!</li><li><strong>Better type</strong>: <code>type Position = { isin: string; qty: number } &amp; ({ priced: true; price: number } | { priced: false })</code> or return <code>number | null</code> explicitly after checking <code>p.price !== undefined</code>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="python">
 <div class="section-header">
@@ -1675,6 +1789,7 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Where do you use Python and where would you not?</p>
 <ul class="q-probes"><li>What Python have you written in the last six months?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Use Python for</strong>: data engineering/ML/LLM &amp; agentic workflows, automation/FinOps/ops scripts, fast prototyping. <strong>Avoid for</strong>: ultra-low-latency high-throughput core financial services (Java/Go/Rust win on static typing, JIT speed, and multi-core concurrency).</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-111" data-id="T5-111" data-imp="1" data-diff="M" data-search="T5-111 The global interpreter lock, free-threaded builds, asyncio, multiprocessing. When does asyncio make things slower?">
 <div class="q-meta">
@@ -1687,6 +1802,7 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">The global interpreter lock, free-threaded builds, asyncio, multiprocessing.</p>
 <ul class="q-probes"><li>When does asyncio make things slower?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>GIL</strong>: only one thread executes Python bytecode at a time (free-threaded <code>3.13t/3.14t</code> removes GIL experimentally, though C-extension ecosystem still catching up). Use <strong><code>asyncio</code></strong> for high-concurrency I/O; <strong><code>multiprocessing</code></strong> for CPU-bound parallelism.</li><li><strong><code>asyncio</code> slower</strong>: when any blocking call (sync DB/CPU math) stalls the single event loop.</li></ul></div></details>
 </article>
 <article class="q-card" id="T5-112" data-id="T5-112" data-imp="1" data-diff="M" data-search="T5-112 Dataframes at scale: pandas, Polars, Arrow. Typing and packaging hygiene. A dataframe does not fit in memory. What are your options?">
 <div class="q-meta">
@@ -1699,6 +1815,7 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Dataframes at scale: pandas, Polars, Arrow. Typing and packaging hygiene.</p>
 <ul class="q-probes"><li>A dataframe does not fit in memory. What are your options?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Dataframes</strong>: <strong>Polars / Arrow</strong> (Rust/C++, multi-threaded, lazy query optimiser, zero-copy columnar) massively outperforms single-threaded memory-hungry <code>pandas</code>.</li><li><strong>Out-of-memory</strong>: use <strong>Polars lazy streaming (<code>scan_parquet(...).collect(streaming=True)</code>)</strong>, <strong>DuckDB</strong> out-of-core SQL over Parquet, or distributed <strong>Spark / Dataflow</strong>.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="sql-coding">
 <div class="section-header">
@@ -1717,6 +1834,17 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Write SQL returning the latest version of each position per account and ISIN as of a given date.</p>
 <ul class="q-probes"><li>Make it perform on five billion rows.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Query</strong>: use <code>ROW_NUMBER()</code> partitioned by <code>(account_id, isin)</code> ordered by <code>updated_ts DESC</code>.</li><li><strong>5 billion rows</strong>: range-partition <code>positions</code> by <code>business_date</code>, index <code>(business_date, account_id, isin, updated_ts DESC)</code>, or maintain a separate <code>latest_positions</code> table/MV.</li></ul><pre><code>SELECT account_id, isin, business_date, quantity, updated_ts
+FROM (
+  SELECT p.*,
+         ROW_NUMBER() OVER (
+           PARTITION BY account_id, isin
+           ORDER BY updated_ts DESC
+         ) AS rn
+  FROM positions p
+  WHERE business_date = DATE &#x27;2026-11-27&#x27;
+) t
+WHERE rn = 1;</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-81" data-id="T3-81" data-imp="2" data-diff="M" data-search="T3-81 Compute a running cash balance per account and currency, and list the days on which it went negative. How does it behave with back-valued entries?">
 <div class="q-meta">
@@ -1729,6 +1857,19 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Compute a running cash balance per account and currency, and list the days on which it went negative.</p>
 <ul class="q-probes"><li>How does it behave with back-valued entries?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Query</strong>: sum daily net movements first, then compute cumulative <code>SUM(...) OVER (PARTITION BY account_id, ccy ORDER BY value_date)</code> and filter <code>running_bal &lt; 0</code>.</li><li><strong>Back-valued entries</strong>: window re-evaluates from the back-valued <code>value_date</code> forward automatically when querying ledger; if caching EOD balances, must re-roll forward from the earliest back-valued date.</li></ul><pre><code>WITH daily AS (
+  SELECT account_id, ccy, value_date, SUM(amount) AS net_amt
+  FROM cash_movements
+  GROUP BY account_id, ccy, value_date
+),
+bal AS (
+  SELECT account_id, ccy, value_date,
+         SUM(net_amt) OVER (
+           PARTITION BY account_id, ccy ORDER BY value_date
+         ) AS running_balance
+  FROM daily
+)
+SELECT * FROM bal WHERE running_balance &lt; 0;</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-82" data-id="T3-82" data-imp="1" data-diff="M" data-search="T3-82 Find accounts that are missing a daily position snapshot on any business day between two dates. How do you handle accounts opened or closed mid-period?">
 <div class="q-meta">
@@ -1741,6 +1882,18 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Find accounts that are missing a daily position snapshot on any business day between two dates.</p>
 <ul class="q-probes"><li>How do you handle accounts opened or closed mid-period?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>CROSS JOIN</code> active accounts with business days from <code>calendar</code> (<code>is_business_day = TRUE</code>), then <code>LEFT JOIN</code> / <code>NOT EXISTS</code> against <code>positions</code>.</li><li><strong>Opened/closed mid-period</strong>: filter calendar days strictly inside <code>[account.opened_date, COALESCE(account.closed_date, DATE &#x27;9999-12-31&#x27;)]</code>.</li></ul><pre><code>SELECT a.account_id, c.business_date
+FROM accounts a
+JOIN calendar c
+  ON c.is_business_day = TRUE
+ AND c.business_date BETWEEN :start_dt AND :end_dt
+ AND c.business_date &gt;= a.opened_date
+ AND (a.closed_date IS NULL OR c.business_date &lt;= a.closed_date)
+WHERE NOT EXISTS (
+  SELECT 1 FROM positions p
+  WHERE p.account_id = a.account_id
+    AND p.business_date = c.business_date
+);</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-83" data-id="T3-83" data-imp="2" data-diff="M" data-search="T3-83 Reconcile tables A and B on (account_id, isin, business_date) in one query: only in A, only in B, quantity differs by more than a tolerance. How do you treat NULL quantities?">
 <div class="q-meta">
@@ -1753,6 +1906,24 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Reconcile tables A and B on (account_id, isin, business_date) in one query: only in A, only in B, quantity differs by more than a tolerance.</p>
 <ul class="q-probes"><li>How do you treat NULL quantities?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Approach</strong>: <code>FULL OUTER JOIN</code> on <code>(account_id, isin, business_date)</code> and classify <code>ONLY_IN_A</code>, <code>ONLY_IN_B</code>, or <code>QTY_BREAK</code>.</li><li><strong>NULL quantities</strong>: treat <code>NULL</code> explicitly (<code>IS DISTINCT FROM</code> or flag <code>NULL</code> vs <code>0</code> separately—never coerce <code>NULL</code> to <code>0</code> silently with <code>COALESCE</code> without flagging!).</li></ul><pre><code>SELECT COALESCE(a.account_id, b.account_id) AS account_id,
+       COALESCE(a.isin, b.isin) AS isin,
+       COALESCE(a.business_date, b.business_date) AS business_date,
+       CASE
+         WHEN a.account_id IS NULL THEN &#x27;ONLY_IN_B&#x27;
+         WHEN b.account_id IS NULL THEN &#x27;ONLY_IN_A&#x27;
+         WHEN a.quantity IS NULL OR b.quantity IS NULL THEN &#x27;NULL_QTY&#x27;
+         WHEN ABS(a.quantity - b.quantity) &gt; :tol THEN &#x27;QTY_DIFF&#x27;
+       END AS break_type
+FROM table_a a
+FULL OUTER JOIN table_b b
+  ON a.account_id = b.account_id
+ AND a.isin = b.isin
+ AND a.business_date = b.business_date
+WHERE a.account_id IS NULL
+   OR b.account_id IS NULL
+   OR a.quantity IS NULL OR b.quantity IS NULL
+   OR ABS(a.quantity - b.quantity) &gt; :tol;</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-84" data-id="T3-84" data-imp="1" data-diff="M" data-search="T3-84 Return the top three holdings by market value per client, including ties. RANK, DENSE_RANK or ROW_NUMBER — which, and why?">
 <div class="q-meta">
@@ -1765,6 +1936,13 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Return the top three holdings by market value per client, including ties.</p>
 <ul class="q-probes"><li>RANK, DENSE_RANK or ROW_NUMBER — which, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Use <code>DENSE_RANK()</code> (or <code>RANK()</code>)</strong>: never <code>ROW_NUMBER()</code> (arbitrarily drops tied 3rd-place holdings!). <code>DENSE_RANK() &lt;= 3</code> returns top 3 distinct values including ties; <code>RANK() &lt;= 3</code> stops once 3 positions are filled (e.g., 1, 1, 1 skips rank 2 &amp; 3).</li></ul><pre><code>SELECT client_id, isin, market_value
+FROM (
+  SELECT client_id, isin, market_value,
+         DENSE_RANK() OVER (PARTITION BY client_id ORDER BY market_value DESC) AS rnk
+  FROM holdings
+) h
+WHERE rnk &lt;= 3;</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-85" data-id="T3-85" data-imp="1" data-diff="M" data-search="T3-85 Join trades to an SCD2 instrument dimension so each trade picks up the attributes valid on trade date. Why is this slow, and how do you fix it? How do you detect overlapping validity ranges in the dimension?">
 <div class="q-meta">
@@ -1777,6 +1955,7 @@ const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
 </div>
 <p class="q-prompt">Join trades to an SCD2 instrument dimension so each trade picks up the attributes valid on trade date. Why is this slow, and how do you fix it?</p>
 <ul class="q-probes"><li>How do you detect overlapping validity ranges in the dimension?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>SCD2 point-in-time join</strong>: <code>t.trade_date &gt;= d.valid_from AND t.trade_date &lt; d.valid_to</code> (inequality range join forces nested-loop or wide range scans!).</li><li><strong>Speed up</strong>: partition/cluster both on effective dates, pre-join during daily batch, or use a <strong>bitemporal/range index (Postgres GiST <code>daterange</code>)</strong>; <strong>detect overlaps</strong> via <code>LEAD(valid_from) OVER (PARTITION BY instrument_id ORDER BY valid_from) &lt; valid_to</code>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T3-86" data-id="T3-86" data-imp="1" data-diff="M" data-search="T3-86 What is wrong or suspicious with this SQL query? Rewrite it cleanly (LEFT JOIN turned inner by WHERE; TRUNC defeating index/partition pruning). SELECT p.account_id, SUM(p.quantity)
 FROM positions p
@@ -1800,6 +1979,12 @@ WHERE a.status = &#x27;ACTIVE&#x27;
   AND TRUNC(p.business_date) = DATE &#x27;2026-11-27&#x27;
 GROUP BY p.account_id;</code></pre>
 <ul class="q-probes"><li>Rewrite it cleanly (LEFT JOIN turned inner by WHERE; TRUNC defeating index/partition pruning).</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Two major bugs</strong>: (1) <code>WHERE a.status = &#x27;ACTIVE&#x27;</code> silently turns the <strong><code>LEFT JOIN</code> into an <code>INNER JOIN</code></strong> (drops unmatched positions unless moved into <code>ON</code>!); (2) <code>TRUNC(p.business_date)</code> defeats B-tree indexes and <strong>prevents partition pruning</strong>!</li></ul><pre><code>SELECT p.account_id, SUM(p.quantity)
+FROM positions p
+JOIN accounts a ON a.id = p.account_id AND a.status = &#x27;ACTIVE&#x27;
+WHERE p.business_date &gt;= DATE &#x27;2026-11-27&#x27;
+  AND p.business_date &lt;  DATE &#x27;2026-11-28&#x27;
+GROUP BY p.account_id;</code></pre></div></details>
 </article>
 <article class="q-card" id="T3-87" data-id="T3-87" data-imp="1" data-diff="M" data-search="T3-87 Delete duplicate rows from a table with no primary key, keeping the most recent row per business key. How do you do it on a billion rows without locking the table for hours?">
 <div class="q-meta">
@@ -1812,6 +1997,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Delete duplicate rows from a table with no primary key, keeping the most recent row per business key.</p>
 <ul class="q-probes"><li>How do you do it on a billion rows without locking the table for hours?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>No-PK dedup</strong>: use internal row locator (<code>ctid</code> in Postgres, <code>ROWID</code> in Oracle) with <code>ROW_NUMBER() OVER (PARTITION BY business_key ORDER BY updated_ts DESC)</code>. </li><li><strong>Billion rows without long locks</strong>: do <strong>NOT</strong> <code>DELETE</code> 500M rows in one transaction (undo/WAL explosion + table lock!)—instead <code>CREATE TABLE clean_tbl AS SELECT ... WHERE rn = 1</code> (parallel <code>NOLOGGING</code>), build indexes, and atomically swap/rename tables (<code>EXCHANGE/RENAME</code>) during a brief cutover, or chunk deletes by <code>10k</code> rows per commit.</li></ul></div></details>
 </article>
 <article class="q-card" id="T3-88" data-id="T3-88" data-imp="1" data-diff="M" data-search="T3-88 Given daily positions, return each continuous period during which an account held a given ISIN (start date, end date) — gaps and islands. Extend it to ignore weekends and holidays.">
 <div class="q-meta">
@@ -1824,6 +2010,23 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Given daily positions, return each continuous period during which an account held a given ISIN (start date, end date) — gaps and islands.</p>
 <ul class="q-probes"><li>Extend it to ignore weekends and holidays.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Gaps &amp; Islands</strong>: assign sequential business-day numbers <code>ROW_NUMBER()</code> over <code>calendar</code> (<code>is_business_day = TRUE</code>) so weekends/holidays have <strong>no gap</strong> in <code>day_seq</code>; subtract <code>ROW_NUMBER()</code> of held days (<code>day_seq - held_seq = grp_id</code>) and <code>GROUP BY grp_id</code> for <code>(MIN(date), MAX(date))</code>!</li></ul><pre><code>WITH biz_days AS (
+  SELECT business_date,
+         ROW_NUMBER() OVER (ORDER BY business_date) AS day_seq
+  FROM calendar WHERE is_business_day = TRUE
+),
+held AS (
+  SELECT p.account_id, p.isin, b.business_date,
+         b.day_seq - ROW_NUMBER() OVER (
+           PARTITION BY p.account_id, p.isin ORDER BY b.business_date
+         ) AS grp
+  FROM positions p
+  JOIN biz_days b ON b.business_date = p.business_date
+  WHERE p.quantity &lt;&gt; 0
+)
+SELECT account_id, isin, MIN(business_date) AS start_dt, MAX(business_date) AS end_dt
+FROM held
+GROUP BY account_id, isin, grp;</code></pre></div></details>
 </article>
 </section><section class="topic-section" id="cicd-release">
 <div class="section-header">
@@ -1842,6 +2045,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Describe your pipeline from commit to production. What runs at each stage and what can stop a release?</p>
 <ul class="q-probes"><li>How long does it take end to end, and where is the queue?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Pipeline</strong>: PR checks (compile, unit, lint, SAST, secret scan, contract tests) → Merge → Build immutable signed artifact + SBOM + Testcontainers integration → Staging + synthetic perf gate → Automated Change Record → Canary → Prod rollout + PVT.</li><li><strong>Queue bottlenecks</strong>: flaky E2E suites and manual change-board approvals—eliminate both via standard changes &amp; deterministic tests.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-02" data-id="T6-02" data-imp="4" data-diff="M" data-search="T6-02 On Vault you cut release time from days to 30 minutes. What were the three or four changes that mattered? How is deployment linked to the change record, and who approves? How do you keep segregation of duties when a pipeline deploys automatically?">
 <div class="q-meta">
@@ -1854,6 +2058,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">On Vault you cut release time from days to 30 minutes. What were the three or four changes that mattered?</p>
 <ul class="q-probes"><li>How is deployment linked to the change record, and who approves?</li><li>How do you keep segregation of duties when a pipeline deploys automatically?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Vault 3–4 days → 30 mins</strong>: (1) Replaced manual multi-day QA/regression sign-offs with fast automated integration/E2E &amp; reconciliation suites, (2) Automated <strong>standard change</strong> tickets linked to Git/CI build evidence, (3) Built once &amp; promoted immutable containers via GitOps, (4) Enforced <strong>segregation of duties</strong> via protected branches + required peer approval (author cannot self-approve prod deploys).</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-03" data-id="T6-03" data-imp="3" data-diff="M" data-search="T6-03 Trunk-based development versus long-lived branches. Feature flags and their clean-up. How many stale flags are in your codebase?">
 <div class="q-meta">
@@ -1866,6 +2071,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Trunk-based development versus long-lived branches. Feature flags and their clean-up.</p>
 <ul class="q-probes"><li>How many stale flags are in your codebase?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Trunk-based dev</strong>: short-lived feature branches (&lt;1–2 days) merged daily behind <strong>feature flags</strong>—eliminates merge hell and enables fast continuous releases.</li><li><strong>Flag hygiene</strong>: attach expiry date + owner metadata to every flag; CI alerts/fails after 30 days stale.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-04" data-id="T6-04" data-imp="4" data-diff="M" data-search="T6-04 The four DORA metrics. What are yours per platform, and which is worst? Which of the four do you not trust?">
 <div class="q-meta">
@@ -1878,6 +2084,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">The four DORA metrics. What are yours per platform, and which is worst?</p>
 <ul class="q-probes"><li>Which of the four do you not trust?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>4 DORA</strong>: Deployment Frequency, Lead Time for Changes, Change Failure Rate (CFR), MTTR.</li><li><strong>Least trusted without calibration</strong>: CFR (easy to under-report by calling a rollback a &#x27;minor tweak&#x27;) or Deploy Frequency (if inflated by empty config commits)—pair with incident impact &amp; end-to-end story cycle time.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-05" data-id="T6-05" data-imp="3" data-diff="M" data-search="T6-05 Artifact promotion: build once, deploy many. How do you guarantee that what was tested is what runs in production? How do you handle environment-specific configuration without rebuilding?">
 <div class="q-meta">
@@ -1890,6 +2097,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Artifact promotion: build once, deploy many. How do you guarantee that what was tested is what runs in production?</p>
 <ul class="q-probes"><li>How do you handle environment-specific configuration without rebuilding?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Build once, deploy many</strong>: deploy exact <strong>immutable image SHA-256 digest</strong> tested in staging into prod; inject environment-specific URLs/limits/secrets externally via ConfigMaps/ExternalSecrets at startup—never rebuild per environment.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-06" data-id="T6-06" data-imp="3" data-diff="M" data-search="T6-06 Rollback strategy when the release includes a database change. When did you last actually roll back?">
 <div class="q-meta">
@@ -1902,6 +2110,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Rollback strategy when the release includes a database change.</p>
 <ul class="q-probes"><li>When did you last actually roll back?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>DB rollback</strong>: because data migrations shouldn&#x27;t drop columns immediately (<strong>expand-and-contract</strong>), code rolls back safely to <code>N-1</code> against the backward-compatible expanded schema without restoring backups.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-07" data-id="T6-07" data-imp="3" data-diff="M" data-search="T6-07 Software supply chain: dependency scanning, a bill of materials, artifact signing, provenance. What would have protected you in a Log4Shell-style event? How quickly could you list every service using a given library version?">
 <div class="q-meta">
@@ -1914,6 +2123,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Software supply chain: dependency scanning, a bill of materials, artifact signing, provenance. What would have protected you in a Log4Shell-style event?</p>
 <ul class="q-probes"><li>How quickly could you list every service using a given library version?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Supply chain (Log4Shell defence)</strong>: automated <strong>SBOM (CycloneDX/SPDX)</strong> stored per release in central catalogue, SCA blocking critical CVEs (Trivy/Snyk), <strong>Sigstore/Cosign artifact signing</strong>, and SLSA provenance.</li><li><strong>Impact query</strong>: query central SBOM index to list every affected service across 300 engineers in <strong>seconds</strong>, not days of grep.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-08" data-id="T6-08" data-imp="2" data-diff="M" data-search="T6-08 GitOps: what it is, the benefits, the drawbacks in a regulated environment. Who may approve a change to the production repository?">
 <div class="q-meta">
@@ -1926,6 +2136,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">GitOps: what it is, the benefits, the drawbacks in a regulated environment.</p>
 <ul class="q-probes"><li>Who may approve a change to the production repository?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>GitOps</strong>: desired cluster/app state in Git reconciled continuously by ArgoCD/Flux.</li><li><strong>Regulated env</strong>: provides built-in audit trail + instant <code>git revert</code>; requires <strong>branch protection, signed commits, separation of duties</strong> (different approver vs committer), and change-ticket webhook gate before merge to prod branch.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-09" data-id="T6-09" data-imp="3" data-diff="M" data-search="T6-09 Environments and test data: how many environments, how production-like, how do you mask data? Which defects only appear in production because of the difference?">
 <div class="q-meta">
@@ -1938,6 +2149,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Environments and test data: how many environments, how production-like, how do you mask data?</p>
 <ul class="q-probes"><li>Which defects only appear in production because of the difference?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Environments</strong>: ephemeral PR/dev → integrated staging (prod-like scale/topology) → prod. <strong>Test data</strong>: deterministic synthetic generators + masked/tokenised prod snapshots (never raw client PII in lower envs).</li><li><strong>Prod-only defects</strong>: usually extreme data <strong>skew</strong>, subtle <strong>network/firewall/IAM differences</strong>, or real <strong>cache/GC pressure</strong>.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-10" data-id="T6-10" data-imp="4" data-diff="M" data-search="T6-10 Regulators and auditors expect change control. How do you reconcile that with deploying many times a day? What is a standard change and how did you get there?">
 <div class="q-meta">
@@ -1950,6 +2162,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Regulators and auditors expect change control. How do you reconcile that with deploying many times a day?</p>
 <ul class="q-probes"><li>What is a standard change and how did you get there?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Compliant CD</strong>: negotiate <strong>Pre-Approved Standard Changes</strong> with Change Management/Audit by proving deterministic CI gates (peer review, SAST, automated tests, perf gate, canary + auto-rollback, immutable artifact SHA)—every deploy auto-creates an auditable change record with zero human CAB delay.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-11" data-id="T6-11" data-imp="4" data-diff="M" data-search="T6-11 How do you move a team that releases monthly to releasing weekly? What resists most — the technology, the testing or the change process?">
 <div class="q-meta">
@@ -1962,6 +2175,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">How do you move a team that releases monthly to releasing weekly?</p>
 <ul class="q-probes"><li>What resists most — the technology, the testing or the change process?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Monthly → Weekly</strong>: decouple big-bang releases into independent deployable services, automate smoke/contract tests, adopt feature flags, and establish standard-change criteria.</li><li><strong>Biggest resistance</strong>: usually <strong>fear of failing without manual sign-off</strong> and brittle shared test environments—fix with safe canaries &amp; fast rollbacks.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-12" data-id="T6-12" data-imp="2" data-diff="M" data-search="T6-12 What does the pipeline look like for something that is not a service — a data pipeline, a database, infrastructure? How do you test an infrastructure change before it reaches production?">
 <div class="q-meta">
@@ -1974,6 +2188,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">What does the pipeline look like for something that is not a service — a data pipeline, a database, infrastructure?</p>
 <ul class="q-probes"><li>How do you test an infrastructure change before it reaches production?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Non-service pipelines (SQL/IaC/Data)</strong>: Terraform <code>plan</code> + OPA/Checkov policy checks on PR; ephemeral sandbox apply + <code>terratest</code>; SQL/dbt unit &amp; schema-contract tests on staging slice before prod rollout.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="testing-standards">
 <div class="section-header">
@@ -1992,6 +2207,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Your forum sets release gates on test coverage and performance evidence. What are the thresholds, and how are they enforced?</p>
 <ul class="q-probes"><li>What happens when a team misses a gate the day before a regulatory deadline?</li><li>How many gate exceptions did you grant last quarter?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Release gates</strong>: minimum unit/integration coverage (~75–80% on changed code), zero open Critical/High CVEs, contract-test pass, and p99 perf baseline.</li><li><strong>Day-before-deadline miss</strong>: formal time-boxed <strong>Risk/Forum Exception</strong> signed by Delivery Lead + Risk/Head with explicit 14-day remediation commitment (kept rare—single-digit exceptions per quarter).</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-14" data-id="T6-14" data-imp="2" data-diff="M" data-search="T6-14 Automated end-to-end tests on a data platform: what do they assert, how long do they take and how do you keep them from flaking? What proportion of failures are real defects?">
 <div class="q-meta">
@@ -2004,6 +2220,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Automated end-to-end tests on a data platform: what do they assert, how long do they take and how do you keep them from flaking?</p>
 <ul class="q-probes"><li>What proportion of failures are real defects?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Data platform E2E</strong>: assert <strong>schema conformance, row-count/financial control-total parity, idempotent rerun safety, and latency SLA</strong> on representative synthetic batches.</li><li><strong>Stop flaking</strong>: isolated ephemeral test tenants/topics, deterministic clocks/seeds, <code>Awaitility</code> polling instead of <code>sleep()</code>, and quarantine any test that flakes &gt;1%.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-15" data-id="T6-15" data-imp="2" data-diff="M" data-search="T6-15 Production verification tests after a release: what do they cover, and how do they avoid touching client data? A verification test fails after release. Do you roll back automatically?">
 <div class="q-meta">
@@ -2016,6 +2233,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Production verification tests after a release: what do they cover, and how do they avoid touching client data?</p>
 <ul class="q-probes"><li>A verification test fails after release. Do you roll back automatically?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Production Verification Tests (PVT)</strong>: read-only health/synthetic canary checks (<code>GET /health</code>, synthetic test account flagged <code>IS_TEST=true</code> ignored by client billing/reports).</li><li><strong>PVT fails</strong>: automatically halt progressive rollout and trigger <strong>immediate rollback</strong> to previous healthy digest.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-16" data-id="T6-16" data-imp="5" data-diff="H" data-search="T6-16 How do you roll out a standard to 300 engineers who do not report to you? Which standard has the lowest adoption, and why?">
 <div class="q-meta">
@@ -2028,6 +2246,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">How do you roll out a standard to 300 engineers who do not report to you?</p>
 <ul class="q-probes"><li>Which standard has the lowest adoption, and why?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Standards across 300 indirect engineers</strong>: co-author with respected squad leads in the architecture forum, deliver <strong>golden-path starters/linters</strong> so compliant is the easiest path, track adoption visibly on scorecards, and focus mandates strictly on security/resilience/interoperability.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-17" data-id="T6-17" data-imp="4" data-diff="M" data-search="T6-17 Which standard did you introduce that turned out to be wrong? How did you retire it? How did you admit it?">
 <div class="q-meta">
@@ -2040,6 +2259,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Which standard did you introduce that turned out to be wrong? How did you retire it?</p>
 <ul class="q-probes"><li>How did you admit it?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Retiring a bad standard</strong>: admit early with evidence when a rule slows delivery without reducing risk (e.g., overly rigid test-coverage rules on trivial DTOs or an awkward shared wrapper), sunset it formally in the forum, and explain what replaced it.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-18" data-id="T6-18" data-imp="2" data-diff="M" data-search="T6-18 Code quality tooling: static analysis, linting, formatting. What is blocking and what is advisory? How many suppressions are in the codebase?">
 <div class="q-meta">
@@ -2052,6 +2272,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Code quality tooling: static analysis, linting, formatting. What is blocking and what is advisory?</p>
 <ul class="q-probes"><li>How many suppressions are in the codebase?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Blocking in CI</strong>: formatting (Spotless/Prettier), critical bug/security patterns (ErrorProne/Sonar blocker/secret scan), breaking API/schema diffs.</li><li><strong>Advisory</strong>: style suggestions and complexity hints. Track &amp; audit <code>@SuppressWarnings</code> / <code>// nolint</code> counts monthly.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-19" data-id="T6-19" data-imp="4" data-diff="M" data-search="T6-19 How do you measure engineering productivity without creating perverse incentives? What do you refuse to measure?">
 <div class="q-meta">
@@ -2064,6 +2285,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">How do you measure engineering productivity without creating perverse incentives?</p>
 <ul class="q-probes"><li>What do you refuse to measure?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Measure without gaming</strong>: look at balanced system health—<strong>DORA (flow) + Incident/SLO stability + Escaped defects + DevEx survey</strong>.</li><li><strong>Refuse to measure</strong>: individual LOC, PR count, story points per engineer, or raw commit counts (all instantly gamed and destroy collaboration).</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-20" data-id="T6-20" data-imp="4" data-diff="M" data-search="T6-20 Inner source and reuse across teams. How do you reduce duplicated work in practice? Name one duplicated capability you actually removed.">
 <div class="q-meta">
@@ -2076,6 +2298,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Inner source and reuse across teams. How do you reduce duplicated work in practice?</p>
 <ul class="q-probes"><li>Name one duplicated capability you actually removed.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Inner source</strong>: publish discoverable shared starters/connectors in an internal portal with clear ownership, PR contribution guidelines, and platform forum showcase—never force reuse of premature half-baked libraries.</li></ul></div></details>
 </article>
 </section><section class="topic-section" id="legacy-retirement">
 <div class="section-header">
@@ -2094,6 +2317,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Walk me through retiring the two legacy platforms: inventory, migration approach, parallel run, cutover, decommission.</p>
 <ul class="q-probes"><li>How did you find every consumer?</li><li>What did parallel-run reconciliation look like?</li><li>What was the total effort and cost, and how long did it take?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Retiring 2 legacy platforms</strong>: (1) Full inventory + <strong>consumer discovery</strong> (API/DB/network logs), (2) Prioritised wave migration onto Unity/modern stores, (3) <strong>Parallel shadow run + automated reconciliation</strong> proving parity, (4) Canary cutover + hypercare, (5) Formal decommission (revoke access, archive data, kill servers, end licences).</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-22" data-id="T6-22" data-imp="4" data-diff="M" data-search="T6-22 How did you build the business case, and when did the saving actually land in the budget? Was the budget actually reduced?">
 <div class="q-meta">
@@ -2106,6 +2330,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">How did you build the business case, and when did the saving actually land in the budget?</p>
 <ul class="q-probes"><li>Was the budget actually reduced?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Budget realisation</strong>: map exact hardware/cloud/licence/vendor-support termination dates in the business case and track with Finance until the invoice stops and cost centre budget actually drops.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-23" data-id="T6-23" data-imp="4" data-diff="H" data-search="T6-23 Why do decommissions stall at 90%, and how do you finish them? What on your estate is &#x27;nearly decommissioned&#x27; today?">
 <div class="q-meta">
@@ -2118,6 +2343,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Why do decommissions stall at 90%, and how do you finish them?</p>
 <ul class="q-probes"><li>What on your estate is &#x27;nearly decommissioned&#x27; today?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Why 90% stalls</strong>: the last 10% holds obscure regulatory archives, once-a-year reports, or uncooperative low-priority consumers.</li><li><strong>Finish it</strong>: ring-fence a dedicated &#x27;tail-killer&#x27; sprint, freeze legacy enhancements, offer white-glove migration help, extract static read-only archives, and set a hard executive switch-off date.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-24" data-id="T6-24" data-imp="3" data-diff="M" data-search="T6-24 Migrate like for like, or improve as you migrate? Give a case where improving during migration nearly sank it.">
 <div class="q-meta">
@@ -2130,6 +2356,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">Migrate like for like, or improve as you migrate?</p>
 <ul class="q-probes"><li>Give a case where improving during migration nearly sank it.</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Like-for-like vs Improve</strong>: migrate <strong>cleanly with minimal scope creep</strong> to retire risk/cost fast, improving only structural blockers (e.g., removing hardcoded secrets/manual steps)—never combine a full domain rewrite with an urgent infra retirement unless budgeted separately.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-25" data-id="T6-25" data-imp="2" data-diff="M" data-search="T6-25 What evidence proves a system is fully decommissioned — data archived, access removed, licences ended, servers gone? Who signs it off?">
 <div class="q-meta">
@@ -2142,6 +2369,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">What evidence proves a system is fully decommissioned — data archived, access removed, licences ended, servers gone?</p>
 <ul class="q-probes"><li>Who signs it off?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Decommission evidence</strong>: (1) Read-only regulatory archive verified &amp; checksummed, (2) Zero traffic/logins for 30d, (3) IAM/service accounts &amp; firewall rules revoked, (4) Compute/DB/storage destroyed, (5) Licences terminated—signed off by App Owner, Risk, and Finance.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-26" data-id="T6-26" data-imp="4" data-diff="M" data-search="T6-26 What is the next platform you would retire, and what is stopping you? What would it save?">
 <div class="q-meta">
@@ -2154,6 +2382,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">What is the next platform you would retire, and what is stopping you?</p>
 <ul class="q-probes"><li>What would it save?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Next retirement target</strong>: identify remaining bespoke legacy ETL/batch middleware or duplicated reporting marts; blocker is typically upstream consumer migration bandwidth—quantify run-rate + ops-toil savings to unlock funding.</li></ul></div></details>
 </article>
 <article class="q-card" id="T6-27" data-id="T6-27" data-imp="4" data-diff="M" data-search="T6-27 How do you handle a consuming team that will not prioritise your migration? When do you escalate, and to whom?">
 <div class="q-meta">
@@ -2166,6 +2395,7 @@ GROUP BY p.account_id;</code></pre>
 </div>
 <p class="q-prompt">How do you handle a consuming team that will not prioritise your migration?</p>
 <ul class="q-probes"><li>When do you escalate, and to whom?</li></ul>
+<details class="q-answer"><summary>Answer points &amp; probe takeaways</summary><div class="q-answer-body"><ul><li><strong>Uncooperative consumer</strong>: reduce their friction first (provide compatibility adapter/migration script + pair engineers); if still deprioritised, align with their Product/Business head using <strong>shared legacy run-cost/risk exposure</strong> and escalate to joint sponsor for hard cut-off.</li></ul></div></details>
 </article>
 </section>
   <div class="page-pager">
