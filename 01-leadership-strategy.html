@@ -1,1 +1,698 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Leadership and Strategy</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>01 · Leadership and Strategy</h1><p>Move from technical authority to organisation-wide leverage.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="02-architecture-messaging.html">Next: Architecture →</a></nav><section><h2>Core outcomes</h2><ul><li>Set a three-year strategy in business terms.</li><li>Design teams, ownership, budgets, and governance.</li><li>Make build-versus-buy and vendor decisions with evidence.</li><li>Lead through conflict, change, and uncertainty.</li></ul></section><div class="card"><h3>CV anchor</h3><p>You lead 49 engineers across the UK, Pune, Guangzhou, and Hong Kong, manage a $9m combined budget, chair standards across roughly 300 engineers, and sponsored two BP-level promotions.</p></div><div class="card"><div class="question">Practice: What should your technology strategy be for the next three years?</div><div class="answer">Start with business outcomes, regulatory obligations, customer pain, and estate facts. Organise the strategy into protect, simplify, grow, and leverage. Give every investment an owner, metric, capacity ask, and stop condition. Use your Unity roadmap, recurring savings, and resilience review as evidence.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Write a one-page strategy for a 150-person platform organisation.</li><li>Design a 3–5 team operating model with decision rights.</li><li>Prepare a vendor RFP scorecard and walk-away conditions.</li><li>Write your first 30/60/90-day plan.</li></ul></div><section><h2>Questions to rehearse</h2><ul><li>How do you allocate a $9m budget?</li><li>What would you stop funding?</li><li>How do you handle a high performer who damages the team?</li><li>Tell me about a time you changed your mind.</li><li>How do you influence a business MD or CIO?</li></ul></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01 · Leadership, Strategy &amp; People — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>01 · Leadership, Strategy &amp; People</h1>
+  <p>Organisation design, budgets, business partnership, vendor governance, executive influence, and culture.</p>
+  <div class="header-stats">
+    <span class="stat-pill">8 sections</span>
+    <span class="stat-pill">49 questions</span>
+    <span class="stat-pill">12 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html" class="active">01 Leadership</a><a href="02-architecture-messaging.html">02 Architecture</a><a href="03-data-platforms.html">03 Data</a><a href="04-cloud-resilience.html">04 Cloud &amp; SRE</a><a href="05-java-delivery.html">05 Engineering</a><a href="06-ai-security.html">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Lead 49 engineers across the UK, Pune, Guangzhou, and Hong Kong; manage a $9m combined workforce and infrastructure budget; chair architecture/engineering standards across ~300 engineers; delivered $1.26m/year recurring savings; sponsored two Business Partner promotions.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#org-operating-model"><div><div class="map-item-title">1. Organisation Design, Hiring &amp; Operating Model</div><div class="map-item-desc">Essential Director / Head of Engineering foundations: team topology, managing managers, hiring bar, and $9m budget allocation.</div></div><div class="map-item-meta"><span>6 questions</span><span>4 must-know</span></div></a><a class="map-item" href="#cost-value"><div><div class="map-item-title">2. Cost, Value &amp; Commercial Discipline</div><div class="map-item-desc">Turn technology spend into transparent business value, real budget reductions, and credible build-vs-buy choices.</div></div><div class="map-item-meta"><span>7 questions</span><span>2 must-know</span></div></a><a class="map-item" href="#ops-efficiency"><div><div class="map-item-title">3. Operations &amp; Automation Efficiency</div><div class="map-item-desc">Eliminate manual custody toil, realise automation benefits, and manage end-user computing risk.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#risk-data-reg"><div><div class="map-item-title">4. Risk, Data &amp; Regulation (Executive Lens)</div><div class="map-item-desc">Translate NAV accuracy, resilience tolerances, and regulatory obligations into clear business risk decisions.</div></div><div class="map-item-meta"><span>9 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#strategy-partnership"><div><div class="map-item-title">5. Strategy &amp; Business Partnership</div><div class="map-item-desc">Three-year strategy in business terms, revenue leverage, and resetting the business–technology relationship.</div></div><div class="map-item-meta"><span>7 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#vendors-partners"><div><div class="map-item-title">6. Vendors &amp; Strategic Partners</div><div class="map-item-desc">Fair RFPs, contract protections, underperforming vendors, and what must always remain in-house.</div></div><div class="map-item-meta"><span>4 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#influence-seniors"><div><div class="map-item-title">7. Influence &amp; Working with Senior Stakeholders</div><div class="map-item-desc">Managing up, lateral peer competition, cross-org mandates without direct authority, and intellectual humility.</div></div><div class="map-item-meta"><span>5 questions</span><span>3 must-know</span></div></a><a class="map-item" href="#change-culture"><div><div class="map-item-title">8. Change Leadership &amp; Global Culture</div><div class="map-item-desc">Turnarounds, driving unrequested change, sustaining morale through stabilisation, and distributed leadership.</div></div><div class="map-item-meta"><span>6 questions</span><span>2 must-know</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (49)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (12)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (33)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 49 of 49 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 49</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="org-operating-model">
+<div class="section-header">
+<div><h2>1. Organisation Design, Hiring &amp; Operating Model</h2><p class="section-focus">Essential Director / Head of Engineering foundations: team topology, managing managers, hiring bar, and $9m budget allocation. (6 questions · 4 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="L1-01" data-id="L1-01" data-imp="5" data-diff="H" data-search="L1-01 How do you design an engineering organisation of 50–300 people across multiple time zones without creating coordination bottlenecks? How do you apply Team Topologies (stream-aligned, platform, enabling, complicated-subsystem) to your estate? Where are decision rights held locally versus centrally?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-01</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you design an engineering organisation of 50–300 people across multiple time zones without creating coordination bottlenecks?</p>
+<ul class="q-probes"><li>How do you apply Team Topologies (stream-aligned, platform, enabling, complicated-subsystem) to your estate?</li><li>Where are decision rights held locally versus centrally?</li></ul>
+</article>
+<article class="q-card" id="L1-02" data-id="L1-02" data-imp="5" data-diff="H" data-search="L1-02 Managing managers versus managing individual contributors: what changes when you lead through nine direct reports? How do you spot an underperforming Engineering Manager early? How do you stay close enough to technical reality without becoming a bottleneck or undermining your leads?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-02</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Managing managers versus managing individual contributors: what changes when you lead through nine direct reports?</p>
+<ul class="q-probes"><li>How do you spot an underperforming Engineering Manager early?</li><li>How do you stay close enough to technical reality without becoming a bottleneck or undermining your leads?</li></ul>
+</article>
+<article class="q-card" id="L1-03" data-id="L1-03" data-imp="5" data-diff="M" data-search="L1-03 How do you allocate and govern a $9m combined workforce and infrastructure budget across run-the-bank, risk, tech debt, and new features? What proportion goes to reliability and debt, and how do you defend it? When business demand exceeds capacity 2:1, how do you force explicit trade-offs?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-03</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you allocate and govern a $9m combined workforce and infrastructure budget across run-the-bank, risk, tech debt, and new features?</p>
+<ul class="q-probes"><li>What proportion goes to reliability and debt, and how do you defend it?</li><li>When business demand exceeds capacity 2:1, how do you force explicit trade-offs?</li></ul>
+</article>
+<article class="q-card" id="L1-04" data-id="L1-04" data-imp="5" data-diff="M" data-search="L1-04 How do you set and calibrate the hiring bar across London, Pune, Guangzhou, and Hong Kong? What do you test for senior and Staff+ engineers beyond coding? Tell me about a time you turned down a strong technical candidate on values or ownership.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-04</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you set and calibrate the hiring bar across London, Pune, Guangzhou, and Hong Kong?</p>
+<ul class="q-probes"><li>What do you test for senior and Staff+ engineers beyond coding?</li><li>Tell me about a time you turned down a strong technical candidate on values or ownership.</li></ul>
+</article>
+<article class="q-card" id="L1-05" data-id="L1-05" data-imp="4" data-diff="M" data-search="L1-05 How do you build succession and eliminate single points of failure in key people? What got your two Business Partner promotions over the line? What happens if your strongest principal engineer leaves next month?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-05</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you build succession and eliminate single points of failure in key people?</p>
+<ul class="q-probes"><li>What got your two Business Partner promotions over the line?</li><li>What happens if your strongest principal engineer leaves next month?</li></ul>
+</article>
+<article class="q-card" id="L1-06" data-id="L1-06" data-imp="4" data-diff="H" data-search="L1-06 How do you deploy Staff and Principal engineers so they multiply delivery teams rather than becoming ivory-tower reviewers? How do you measure a Staff engineer&#x27;s impact? What do you do when a Principal engineer and an Engineering Manager disagree on priority?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">L1-06</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you deploy Staff and Principal engineers so they multiply delivery teams rather than becoming ivory-tower reviewers?</p>
+<ul class="q-probes"><li>How do you measure a Staff engineer&#x27;s impact?</li><li>What do you do when a Principal engineer and an Engineering Manager disagree on priority?</li></ul>
+</article>
+</section><section class="topic-section" id="cost-value">
+<div class="section-header">
+<div><h2>2. Cost, Value &amp; Commercial Discipline</h2><p class="section-focus">Turn technology spend into transparent business value, real budget reductions, and credible build-vs-buy choices. (7 questions · 2 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M2-19" data-id="M2-19" data-imp="4" data-diff="M" data-search="M2-19 Technology is my largest cost after people. Where is the waste? What would you stop funding tomorrow?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-19</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Technology is my largest cost after people. Where is the waste?</p>
+<ul class="q-probes"><li>What would you stop funding tomorrow?</li></ul>
+</article>
+<article class="q-card" id="M2-20" data-id="M2-20" data-imp="4" data-diff="H" data-search="M2-20 You saved USD 1.26m a year. Did my cost base go down, or did technology spend it elsewhere? How do you make sure a claimed saving is real and removed from the budget? Who decided where the saving went? Have you ever claimed a saving that did not materialise?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-20</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You saved USD 1.26m a year. Did my cost base go down, or did technology spend it elsewhere? How do you make sure a claimed saving is real and removed from the budget?</p>
+<ul class="q-probes"><li>Who decided where the saving went?</li><li>Have you ever claimed a saving that did not materialise?</li></ul>
+</article>
+<article class="q-card" id="M2-21" data-id="M2-21" data-imp="5" data-diff="H" data-search="M2-21 Why should I fund stability and technical debt instead of the features my clients are asking for? How much investment in stability and debt is enough?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-21</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why should I fund stability and technical debt instead of the features my clients are asking for?</p>
+<ul class="q-probes"><li>How much investment in stability and debt is enough?</li></ul>
+</article>
+<article class="q-card" id="M2-22" data-id="M2-22" data-imp="4" data-diff="M" data-search="M2-22 How do you show me what I get for the money — in terms I can use in my own business review? Describe the one page you would bring.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-22</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you show me what I get for the money — in terms I can use in my own business review?</p>
+<ul class="q-probes"><li>Describe the one page you would bring.</li></ul>
+</article>
+<article class="q-card" id="M2-23" data-id="M2-23" data-imp="5" data-diff="H" data-search="M2-23 We could buy a vendor platform and stop building. Why should we not? What would have to be true for buying to be right?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-23</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">We could buy a vendor platform and stop building. Why should we not?</p>
+<ul class="q-probes"><li>What would have to be true for buying to be right?</li></ul>
+</article>
+<article class="q-card" id="M2-24" data-id="M2-24" data-imp="4" data-diff="M" data-search="M2-24 What would you do with 20% more budget? And with 20% less? What would I notice as a business head in each case?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-24</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What would you do with 20% more budget? And with 20% less?</p>
+<ul class="q-probes"><li>What would I notice as a business head in each case?</li></ul>
+</article>
+<article class="q-card" id="M2-25" data-id="M2-25" data-imp="3" data-diff="M" data-search="M2-25 How do you price or cross-charge a shared platform fairly across businesses? What do you do when a business refuses to pay?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-25</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you price or cross-charge a shared platform fairly across businesses?</p>
+<ul class="q-probes"><li>What do you do when a business refuses to pay?</li></ul>
+</article>
+</section><section class="topic-section" id="ops-efficiency">
+<div class="section-header">
+<div><h2>3. Operations &amp; Automation Efficiency</h2><p class="section-focus">Eliminate manual custody toil, realise automation benefits, and manage end-user computing risk. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M2-26" data-id="M2-26" data-imp="3" data-diff="M" data-search="M2-26 Where is the manual work in custody operations that technology should have removed years ago? Why has it not? Which would you automate first, and what would it save?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-26</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where is the manual work in custody operations that technology should have removed years ago? Why has it not?</p>
+<ul class="q-probes"><li>Which would you automate first, and what would it save?</li></ul>
+</article>
+<article class="q-card" id="M2-27" data-id="M2-27" data-imp="3" data-diff="M" data-search="M2-27 How do you size the benefit of automation when Operations will not commit to reducing headcount? Who owns the benefit after go-live?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-27</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you size the benefit of automation when Operations will not commit to reducing headcount?</p>
+<ul class="q-probes"><li>Who owns the benefit after go-live?</li></ul>
+</article>
+<article class="q-card" id="M2-28" data-id="M2-28" data-imp="3" data-diff="M" data-search="M2-28 What problem does REAP solve for an Operations head, in one sentence? How will you know it worked? What would make an Operations manager refuse to use it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-28</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What problem does REAP solve for an Operations head, in one sentence? How will you know it worked?</p>
+<ul class="q-probes"><li>What would make an Operations manager refuse to use it?</li></ul>
+</article>
+<article class="q-card" id="M2-29" data-id="M2-29" data-imp="3" data-diff="M" data-search="M2-29 Operations runs on spreadsheets and end-user tools. What is your approach — ban them, absorb them or support them? Which spreadsheet worries you most?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-29</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Operations runs on spreadsheets and end-user tools. What is your approach — ban them, absorb them or support them?</p>
+<ul class="q-probes"><li>Which spreadsheet worries you most?</li></ul>
+</article>
+<article class="q-card" id="M2-30" data-id="M2-30" data-imp="4" data-diff="M" data-search="M2-30 What will AI do to my operations headcount over three years, and what should I do now? What should I not do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-30</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What will AI do to my operations headcount over three years, and what should I do now?</p>
+<ul class="q-probes"><li>What should I not do?</li></ul>
+</article>
+</section><section class="topic-section" id="risk-data-reg">
+<div class="section-header">
+<div><h2>4. Risk, Data &amp; Regulation (Executive Lens)</h2><p class="section-focus">Translate NAV accuracy, resilience tolerances, and regulatory obligations into clear business risk decisions. (9 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M2-31" data-id="M2-31" data-imp="3" data-diff="M" data-search="M2-31 NAV accuracy: where do errors come from, who pays when we get it wrong and what will your data quality strategy change for me this year? How will I measure whether it worked?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-31</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">NAV accuracy: where do errors come from, who pays when we get it wrong and what will your data quality strategy change for me this year?</p>
+<ul class="q-probes"><li>How will I measure whether it worked?</li></ul>
+</article>
+<article class="q-card" id="M2-32" data-id="M2-32" data-imp="4" data-diff="M" data-search="M2-32 After the cloud outage, can you tell me my important business services will stay within tolerance next time? What will it cost, and what are we choosing not to protect?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-32</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">After the cloud outage, can you tell me my important business services will stay within tolerance next time?</p>
+<ul class="q-probes"><li>What will it cost, and what are we choosing not to protect?</li></ul>
+</article>
+<article class="q-card" id="M2-33" data-id="M2-33" data-imp="3" data-diff="M" data-search="M2-33 The regulator asks me whether I understand the technology risks in my business. What should I be able to say? What should I be asking you every quarter?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-33</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The regulator asks me whether I understand the technology risks in my business. What should I be able to say?</p>
+<ul class="q-probes"><li>What should I be asking you every quarter?</li></ul>
+</article>
+<article class="q-card" id="M2-34" data-id="M2-34" data-imp="4" data-diff="M" data-search="M2-34 What is the one technology risk in Securities Services that you think the business underestimates? What have you done about it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-34</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is the one technology risk in Securities Services that you think the business underestimates?</p>
+<ul class="q-probes"><li>What have you done about it?</li></ul>
+</article>
+<article class="q-card" id="M2-35" data-id="M2-35" data-imp="3" data-diff="M" data-search="M2-35 How do you explain a technical risk to a business risk committee so that they make a real decision? Give a case where the committee chose differently from your recommendation.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-35</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you explain a technical risk to a business risk committee so that they make a real decision?</p>
+<ul class="q-probes"><li>Give a case where the committee chose differently from your recommendation.</li></ul>
+</article>
+<article class="q-card" id="M1-42" data-id="M1-42" data-imp="4" data-diff="M" data-search="M1-42 How do you build a culture where people raise risks early rather than hide them? Give an example where someone on your team raised something uncomfortable.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-42</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you build a culture where people raise risks early rather than hide them?</p>
+<ul class="q-probes"><li>Give an example where someone on your team raised something uncomfortable.</li></ul>
+</article>
+<article class="q-card" id="M1-43" data-id="M1-43" data-imp="4" data-diff="M" data-search="M1-43 Tell me about a time you took a risk decision that was yours to take and it went wrong. Who did you tell, and how quickly?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-43</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Tell me about a time you took a risk decision that was yours to take and it went wrong.</p>
+<ul class="q-probes"><li>Who did you tell, and how quickly?</li></ul>
+</article>
+<article class="q-card" id="M1-44" data-id="M1-44" data-imp="3" data-diff="M" data-search="M1-44 How do you prepare for and handle a regulator or internal audit review? What was the hardest question you were asked?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-44</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you prepare for and handle a regulator or internal audit review?</p>
+<ul class="q-probes"><li>What was the hardest question you were asked?</li></ul>
+</article>
+<article class="q-card" id="M1-45" data-id="M1-45" data-imp="4" data-diff="M" data-search="M1-45 What does personal accountability under a senior-manager regime mean for how you run technology? What evidence do you keep of your own decisions?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-45</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does personal accountability under a senior-manager regime mean for how you run technology?</p>
+<ul class="q-probes"><li>What evidence do you keep of your own decisions?</li></ul>
+</article>
+</section><section class="topic-section" id="strategy-partnership">
+<div class="section-header">
+<div><h2>5. Strategy &amp; Business Partnership</h2><p class="section-focus">Three-year strategy in business terms, revenue leverage, and resetting the business–technology relationship. (7 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M2-36" data-id="M2-36" data-imp="4" data-diff="M" data-search="M2-36 What should our technology strategy be for the next three years, in business terms? What does it cost, and what do I give up?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-36</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What should our technology strategy be for the next three years, in business terms?</p>
+<ul class="q-probes"><li>What does it cost, and what do I give up?</li></ul>
+</article>
+<article class="q-card" id="M2-37" data-id="M2-37" data-imp="3" data-diff="M" data-search="M2-37 What are competitors doing with technology that we are not? How do you know?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-37</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are competitors doing with technology that we are not?</p>
+<ul class="q-probes"><li>How do you know?</li></ul>
+</article>
+<article class="q-card" id="M2-38" data-id="M2-38" data-imp="3" data-diff="M" data-search="M2-38 Where can technology grow revenue rather than cut cost? Give one idea with a rough size.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-38</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where can technology grow revenue rather than cut cost?</p>
+<ul class="q-probes"><li>Give one idea with a rough size.</li></ul>
+</article>
+<article class="q-card" id="M2-39" data-id="M2-39" data-imp="3" data-diff="M" data-search="M2-39 What would you want to change about how the business and technology work together here? What have you changed along those lines where you are now?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-39</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What would you want to change about how the business and technology work together here?</p>
+<ul class="q-probes"><li>What have you changed along those lines where you are now?</li></ul>
+</article>
+<article class="q-card" id="M2-40" data-id="M2-40" data-imp="3" data-diff="M" data-search="M2-40 If you were in my seat, what would you ask technology to stop doing? And what would you ask the business to stop doing?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-40</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">If you were in my seat, what would you ask technology to stop doing?</p>
+<ul class="q-probes"><li>And what would you ask the business to stop doing?</li></ul>
+</article>
+<article class="q-card" id="M2-41" data-id="M2-41" data-imp="4" data-diff="M" data-search="M2-41 How would you spend your first month with my team, and who would you meet first on the business side? What would you want to walk away with? What would you ask in those first business meetings, and what would you not promise?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-41</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How would you spend your first month with my team, and who would you meet first on the business side?</p>
+<ul class="q-probes"><li>What would you want to walk away with?</li><li>What would you ask in those first business meetings, and what would you not promise?</li></ul>
+</article>
+<article class="q-card" id="M2-42" data-id="M2-42" data-imp="5" data-diff="H" data-search="M2-42 Why should I trust you? Who would I call to check?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M2-42</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why should I trust you?</p>
+<ul class="q-probes"><li>Who would I call to check?</li></ul>
+</article>
+</section><section class="topic-section" id="vendors-partners">
+<div class="section-header">
+<div><h2>6. Vendors &amp; Strategic Partners</h2><p class="section-focus">Fair RFPs, contract protections, underperforming vendors, and what must always remain in-house. (4 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M1-46" data-id="M1-46" data-imp="4" data-diff="M" data-search="M1-46 You are running an RFP for a cash management platform. What is the process, who is on the panel, and what are the weighted criteria? How do you stop the decision being made purely on a polished vendor demo? What are your walk-away conditions? If there is already a preferred vendor, how do you keep the process fair and defensible?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-46</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You are running an RFP for a cash management platform. What is the process, who is on the panel, and what are the weighted criteria?</p>
+<ul class="q-probes"><li>How do you stop the decision being made purely on a polished vendor demo?</li><li>What are your walk-away conditions?</li><li>If there is already a preferred vendor, how do you keep the process fair and defensible?</li></ul>
+</article>
+<article class="q-card" id="M1-48" data-id="M1-48" data-imp="4" data-diff="M" data-search="M1-48 How do you manage a strategic vendor that is underperforming but hard to replace? At what point do you decide to replace them?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-48</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you manage a strategic vendor that is underperforming but hard to replace?</p>
+<ul class="q-probes"><li>At what point do you decide to replace them?</li></ul>
+</article>
+<article class="q-card" id="M1-49" data-id="M1-49" data-imp="4" data-diff="M" data-search="M1-49 What should always stay in-house? Give an example of something that was outsourced and should not have been.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-49</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What should always stay in-house?</p>
+<ul class="q-probes"><li>Give an example of something that was outsourced and should not have been.</li></ul>
+</article>
+<article class="q-card" id="M1-50" data-id="M1-50" data-imp="3" data-diff="M" data-search="M1-50 How do you negotiate and then govern a multi-year vendor contract — service levels, exit, price protection? Which clause have you regretted not having?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-50</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you negotiate and then govern a multi-year vendor contract — service levels, exit, price protection?</p>
+<ul class="q-probes"><li>Which clause have you regretted not having?</li></ul>
+</article>
+</section><section class="topic-section" id="influence-seniors">
+<div class="section-header">
+<div><h2>7. Influence &amp; Working with Senior Stakeholders</h2><p class="section-focus">Managing up, lateral peer competition, cross-org mandates without direct authority, and intellectual humility. (5 questions · 3 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M1-51" data-id="M1-51" data-imp="5" data-diff="H" data-search="M1-51 Tell me about a time you disagreed with your MD or had to deliver a message they did not want to hear. How did you prepare for that conversation? What happened to the relationship afterwards?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-51</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Tell me about a time you disagreed with your MD or had to deliver a message they did not want to hear.</p>
+<ul class="q-probes"><li>How did you prepare for that conversation?</li><li>What happened to the relationship afterwards?</li></ul>
+</article>
+<article class="q-card" id="M1-53" data-id="M1-53" data-imp="4" data-diff="M" data-search="M1-53 How do you manage a peer who competes with you for scope and budget? Give a real example.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-53</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you manage a peer who competes with you for scope and budget?</p>
+<ul class="q-probes"><li>Give a real example.</li></ul>
+</article>
+<article class="q-card" id="M1-54" data-id="M1-54" data-imp="5" data-diff="H" data-search="M1-54 The CIO gives you a mandate across teams that do not report to you. How do you get them to cooperate? What did you do about the team that would not?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-54</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The CIO gives you a mandate across teams that do not report to you. How do you get them to cooperate?</p>
+<ul class="q-probes"><li>What did you do about the team that would not?</li></ul>
+</article>
+<article class="q-card" id="M1-55" data-id="M1-55" data-imp="5" data-diff="H" data-search="M1-55 How do you represent technology in a room of business MDs who think technology is slow and expensive? What do you concede, and what do you defend?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-55</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you represent technology in a room of business MDs who think technology is slow and expensive?</p>
+<ul class="q-probes"><li>What do you concede, and what do you defend?</li></ul>
+</article>
+<article class="q-card" id="M1-56" data-id="M1-56" data-imp="3" data-diff="M" data-search="M1-56 When did you last change your mind because someone junior challenged you? What was the issue, and what did you do differently?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-56</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When did you last change your mind because someone junior challenged you?</p>
+<ul class="q-probes"><li>What was the issue, and what did you do differently?</li></ul>
+</article>
+</section><section class="topic-section" id="change-culture">
+<div class="section-header">
+<div><h2>8. Change Leadership &amp; Global Culture</h2><p class="section-focus">Turnarounds, driving unrequested change, sustaining morale through stabilisation, and distributed leadership. (6 questions · 2 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="M1-57" data-id="M1-57" data-imp="5" data-diff="H" data-search="M1-57 You took over a platform with a poor reputation. How did you change the team&#x27;s belief that it could be fixed? What was the first visible win?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-57</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You took over a platform with a poor reputation. How did you change the team&#x27;s belief that it could be fixed?</p>
+<ul class="q-probes"><li>What was the first visible win?</li></ul>
+</article>
+<article class="q-card" id="M1-58" data-id="M1-58" data-imp="5" data-diff="H" data-search="M1-58 How do you lead a change people did not ask for — a new operating model, new tooling, AI? Who resisted most, and where are they now?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-58</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you lead a change people did not ask for — a new operating model, new tooling, AI?</p>
+<ul class="q-probes"><li>Who resisted most, and where are they now?</li></ul>
+</article>
+<article class="q-card" id="M1-59" data-id="M1-59" data-imp="4" data-diff="M" data-search="M1-59 What engineering culture do you build, and what behaviour do you not tolerate? When did you last enforce that?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-59</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What engineering culture do you build, and what behaviour do you not tolerate?</p>
+<ul class="q-probes"><li>When did you last enforce that?</li></ul>
+</article>
+<article class="q-card" id="M1-60" data-id="M1-60" data-imp="4" data-diff="M" data-search="M1-60 How do you keep people motivated through a long stabilisation programme with no new features? Did you lose anyone during it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-60</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you keep people motivated through a long stabilisation programme with no new features?</p>
+<ul class="q-probes"><li>Did you lose anyone during it?</li></ul>
+</article>
+<article class="q-card" id="M1-61" data-id="M1-61" data-imp="4" data-diff="M" data-search="M1-61 How do you run a team across time zones and cultures so that Guangzhou and Pune have the same voice as London? When are your team meetings, and who is always the one awake at midnight?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-61</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you run a team across time zones and cultures so that Guangzhou and Pune have the same voice as London?</p>
+<ul class="q-probes"><li>When are your team meetings, and who is always the one awake at midnight?</li></ul>
+</article>
+<article class="q-card" id="M1-62" data-id="M1-62" data-imp="3" data-diff="M" data-search="M1-62 What is your approach to hybrid working and its effect on junior development? What is your own pattern, and what do you expect of your leads?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">M1-62</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is your approach to hybrid working and its effect on junior development?</p>
+<ul class="q-probes"><li>What is your own pattern, and what do you expect of your leads?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="index.html">← Home</a>
+    <a class="pager-link" href="02-architecture-messaging.html">Next: 02 Architecture →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

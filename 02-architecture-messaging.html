@@ -1,1 +1,1814 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Architecture and Messaging</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>02 · Architecture and Messaging</h1><p>Distributed systems, platform boundaries, Kafka, Solace, and integration design.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="03-data-platforms.html">Next: Data →</a></nav><section><h2>Study map</h2><p class="tag">Kafka</p><p class="tag">Solace</p><p class="tag">APIs</p><p class="tag">Multi-tenancy</p><p class="tag">Delivery guarantees</p><ul><li>Partitions, replicas, quorum, leader election, rebalancing, lag, retention, compaction.</li><li>Ordering, idempotence, retries, transactions, poison messages, and slow consumers.</li><li>Bridge ownership, regional replication, replay, and failure recovery.</li></ul></section><div class="card"><h3>CV anchor</h3><p>Unity runs about 8,000 ETL/API pipelines across GCP, Alibaba Cloud, and on-premises Kubernetes for 12 tenant teams. You also simplified the data mesh from S3-file streaming to Kafka-to-ClickHouse.</p></div><div class="card"><div class="question">How do you preserve per-key ordering while scaling?</div><div class="answer">Partition by the business key, keep one active consumer per key partition, and scale only within the partition and ordering constraints. Make processing idempotent, monitor lag and retries, and define what happens when a key becomes hot. Explain the maximum useful parallelism rather than promising unlimited scale.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Build a producer and consumer with idempotency and retry handling.</li><li>Design a Kafka-to-Solace bridge and document duplicate/loss ownership.</li><li>Write an incident runbook for consumer lag before market open.</li></ul></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02 · Architecture, System Design &amp; Messaging — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>02 · Architecture, System Design &amp; Messaging</h1>
+  <p>Architectural judgement, distributed systems, microservices, APIs, resilience, platform engineering, Kafka, Solace, and whiteboard system design.</p>
+  <div class="header-stats">
+    <span class="stat-pill">12 sections</span>
+    <span class="stat-pill">140 questions</span>
+    <span class="stat-pill">22 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html">01 Leadership</a><a href="02-architecture-messaging.html" class="active">02 Architecture</a><a href="03-data-platforms.html">03 Data</a><a href="04-cloud-resilience.html">04 Cloud &amp; SRE</a><a href="05-java-delivery.html">05 Engineering</a><a href="06-ai-security.html">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Unity operates ~8,000 ETL/API pipelines for 12 CIB tenant teams across GCP, Alibaba Cloud, and on-prem Kubernetes; simplified data mesh from S3-file streaming to Kafka-to-ClickHouse; halved Unity incidents in 2026; chaired architecture standards across ~300 engineers.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#arch-judgement"><div><div class="map-item-title">1. Architectural Judgement</div><div class="map-item-desc">Decision records, NFR verification, build/buy/reuse, technology evaluation, and platform evolution.</div></div><div class="map-item-meta"><span>11 questions</span><span>6 must-know</span></div></a><a class="map-item" href="#distributed-systems"><div><div class="map-item-title">2. Distributed Systems Fundamentals</div><div class="map-item-desc">Consistency, consensus, idempotency, partitioning, ordering, clocks, backpressure, and failure cascades.</div></div><div class="map-item-meta"><span>15 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#microservices"><div><div class="map-item-title">3. Microservices Architecture</div><div class="map-item-desc">Bounded contexts, avoiding distributed monoliths, sagas, outbox, service mesh, strangler-fig, and platform opinions.</div></div><div class="map-item-meta"><span>24 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#api-design"><div><div class="map-item-title">4. API Design &amp; Governance</div><div class="map-item-desc">Pagination, protocol selection, rate limiting, timeouts, async operations, and governance across 300 engineers.</div></div><div class="map-item-meta"><span>7 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#resilience-patterns"><div><div class="map-item-title">5. Resilience Patterns</div><div class="map-item-desc">Timeouts, retries, circuit breakers, bulkheads, static stability, DLQs, and restartable jobs.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#whiteboard-sd"><div><div class="map-item-title">6. Whiteboard System-Design Exercises (35–45 min)</div><div class="map-item-desc">Director / Senior VP peer round exercises. All are High difficulty — always cover capacity, data model, failure modes, consistency, security, cost, and MVP cut.</div></div><div class="map-item-meta"><span>15 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#design-authority"><div><div class="map-item-title">7. Design Authority &amp; Governance</div><div class="map-item-desc">Running architecture forums without slowing 300 engineers, challenging senior designs, and funding tech debt.</div></div><div class="map-item-meta"><span>7 questions</span><span>4 must-know</span></div></a><a class="map-item" href="#platform-product"><div><div class="map-item-title">8. Platform as a Product &amp; Multi-Tenancy</div><div class="map-item-desc">Tenancy models, self-service onboarding, non-disruptive upgrades, chargeback, and golden paths.</div></div><div class="map-item-meta"><span>15 questions</span><span>6 must-know</span></div></a><a class="map-item" href="#integration-patterns"><div><div class="map-item-title">9. Integration Patterns</div><div class="map-item-desc">ETL vs ELT vs streaming, file integration in custody, avoiding ESB sprawl, and end-to-end completeness.</div></div><div class="map-item-meta"><span>9 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#kafka"><div><div class="map-item-title">10. Kafka Internals &amp; Operations</div><div class="map-item-desc">KRaft, durability guarantees, consumer rebalancing, lag triage, multi-region replication, schemas, and sizing.</div></div><div class="map-item-meta"><span>17 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#solace-messaging"><div><div class="map-item-title">11. Solace &amp; Messaging Comparisons</div><div class="map-item-desc">Broker models, Solace-to-Kafka bridging, GCP Pub/Sub comparison, and slow-consumer protection.</div></div><div class="map-item-meta"><span>4 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#operating-8000"><div><div class="map-item-title">12. Operating 8,000 Pipelines at Scale</div><div class="map-item-desc">Idle cleanup, pod consolidation, log reduction, halving incidents, month-end peaks, and build-vs-retire roadmap.</div></div><div class="map-item-meta"><span>11 questions</span><span>4 must-know</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (140)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (22)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (63)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 140 of 140 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 140</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="arch-judgement">
+<div class="section-header">
+<div><h2>1. Architectural Judgement</h2><p class="section-focus">Decision records, NFR verification, build/buy/reuse, technology evaluation, and platform evolution. (11 questions · 6 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-01" data-id="T1-01" data-imp="5" data-diff="L" data-search="T1-01 How do you make and record an architecture decision? Show me the last decision of yours that deserved a written record. Who could veto it, and what evidence would have changed your mind?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-01</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you make and record an architecture decision? Show me the last decision of yours that deserved a written record.</p>
+<ul class="q-probes"><li>Who could veto it, and what evidence would have changed your mind?</li></ul>
+</article>
+<article class="q-card" id="T1-02" data-id="T1-02" data-imp="5" data-diff="H" data-search="T1-02 Draw Unity end to end: producer to consumer, control plane, data plane, tenancy, and how it is deployed across GCP, Alibaba Cloud and on-premises. Where is the single point of failure? Which part would you redesign if you started today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-02</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Draw Unity end to end: producer to consumer, control plane, data plane, tenancy, and how it is deployed across GCP, Alibaba Cloud and on-premises.</p>
+<ul class="q-probes"><li>Where is the single point of failure?</li><li>Which part would you redesign if you started today?</li></ul>
+</article>
+<article class="q-card" id="T1-03" data-id="T1-03" data-imp="5" data-diff="H" data-search="T1-03 The business says &quot;it must be fast and never go down&quot;. How do you turn that into non-functional requirements you can test? How do you test them before go-live rather than discover them in production?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-03</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The business says &quot;it must be fast and never go down&quot;. How do you turn that into non-functional requirements you can test?</p>
+<ul class="q-probes"><li>How do you test them before go-live rather than discover them in production?</li></ul>
+</article>
+<article class="q-card" id="T1-04" data-id="T1-04" data-imp="5" data-diff="H" data-search="T1-04 Tell me about an architecture decision you got wrong. How did you find out and what did it cost? Who told you it was wrong, and how long had they known?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-04</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Tell me about an architecture decision you got wrong. How did you find out and what did it cost?</p>
+<ul class="q-probes"><li>Who told you it was wrong, and how long had they known?</li></ul>
+</article>
+<article class="q-card" id="T1-05" data-id="T1-05" data-imp="5" data-diff="H" data-search="T1-05 What is your build, buy or reuse framework? Apply it to the cash management platform. When did you last recommend buying over building, against your engineers&#x27; instincts?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-05</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is your build, buy or reuse framework? Apply it to the cash management platform.</p>
+<ul class="q-probes"><li>When did you last recommend buying over building, against your engineers&#x27; instincts?</li></ul>
+</article>
+<article class="q-card" id="T1-06" data-id="T1-06" data-imp="4" data-diff="H" data-search="T1-06 How do you evaluate a technology you have not run in production before? Use ClickHouse as the example. What did the proof of concept deliberately try to break?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-06</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you evaluate a technology you have not run in production before? Use ClickHouse as the example.</p>
+<ul class="q-probes"><li>What did the proof of concept deliberately try to break?</li></ul>
+</article>
+<article class="q-card" id="T1-07" data-id="T1-07" data-imp="4" data-diff="H" data-search="T1-07 You argued for the simpler data mesh design. When is the simpler design the wrong one? Give me a case where you chose the more complex option. How do you tell simple from simplistic?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-07</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You argued for the simpler data mesh design. When is the simpler design the wrong one? Give me a case where you chose the more complex option.</p>
+<ul class="q-probes"><li>How do you tell simple from simplistic?</li></ul>
+</article>
+<article class="q-card" id="T1-08" data-id="T1-08" data-imp="4" data-diff="H" data-search="T1-08 How do you stop a five-year target-state architecture and the real estate from drifting apart? When did you last change the target state, and what triggered it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-08</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you stop a five-year target-state architecture and the real estate from drifting apart?</p>
+<ul class="q-probes"><li>When did you last change the target state, and what triggered it?</li></ul>
+</article>
+<article class="q-card" id="T1-09" data-id="T1-09" data-imp="3" data-diff="M" data-search="T1-09 How do you make architecture qualities measurable — coupling, latency budgets, deployability? Have you used automated fitness functions? Give one architecture metric you check automatically in the pipeline.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-09</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you make architecture qualities measurable — coupling, latency budgets, deployability? Have you used automated fitness functions?</p>
+<ul class="q-probes"><li>Give one architecture metric you check automatically in the pipeline.</li></ul>
+</article>
+<article class="q-card" id="T1-10" data-id="T1-10" data-imp="5" data-diff="H" data-search="T1-10 How do you decide between evolving a platform and replacing it? What signals tell you a platform is past saving?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-10</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you decide between evolving a platform and replacing it?</p>
+<ul class="q-probes"><li>What signals tell you a platform is past saving?</li></ul>
+</article>
+<article class="q-card" id="T1-11" data-id="T1-11" data-imp="4" data-diff="M" data-search="T1-11 What does &quot;good enough&quot; architecture documentation look like for a platform with 12 tenant teams? Which documents do tenants actually read?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-11</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does &quot;good enough&quot; architecture documentation look like for a platform with 12 tenant teams?</p>
+<ul class="q-probes"><li>Which documents do tenants actually read?</li></ul>
+</article>
+</section><section class="topic-section" id="distributed-systems">
+<div class="section-header">
+<div><h2>2. Distributed Systems Fundamentals</h2><p class="section-focus">Consistency, consensus, idempotency, partitioning, ordering, clocks, backpressure, and failure cascades. (15 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-12" data-id="T1-12" data-imp="4" data-diff="L" data-search="T1-12 Explain CAP and PACELC using one of your own platforms. Where did you choose availability over consistency? What does the user see during the partition?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-12</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain CAP and PACELC using one of your own platforms. Where did you choose availability over consistency?</p>
+<ul class="q-probes"><li>What does the user see during the partition?</li></ul>
+</article>
+<article class="q-card" id="T1-13" data-id="T1-13" data-imp="3" data-diff="M" data-search="T1-13 Linearizable, serializable, snapshot isolation, read committed, eventual. Which does a custody position store need, and where? What anomaly does snapshot isolation still allow? Give a financial example of write skew.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-13</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Linearizable, serializable, snapshot isolation, read committed, eventual. Which does a custody position store need, and where?</p>
+<ul class="q-probes"><li>What anomaly does snapshot isolation still allow? Give a financial example of write skew.</li></ul>
+</article>
+<article class="q-card" id="T1-14" data-id="T1-14" data-imp="3" data-diff="M" data-search="T1-14 Is exactly-once delivery real? How do you get effectively-once from Kafka into Oracle or ClickHouse? What breaks the guarantee in practice?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-14</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Is exactly-once delivery real? How do you get effectively-once from Kafka into Oracle or ClickHouse?</p>
+<ul class="q-probes"><li>What breaks the guarantee in practice?</li></ul>
+</article>
+<article class="q-card" id="T1-15" data-id="T1-15" data-imp="3" data-diff="M" data-search="T1-15 Design an idempotent API for submitting a settlement instruction. Where is the idempotency key stored and for how long? Two identical requests arrive 5 ms apart on different nodes. What happens? Same key, different payload. What do you return?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-15</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design an idempotent API for submitting a settlement instruction.</p>
+<ul class="q-probes"><li>Where is the idempotency key stored and for how long?</li><li>Two identical requests arrive 5 ms apart on different nodes. What happens?</li><li>Same key, different payload. What do you return?</li></ul>
+</article>
+<article class="q-card" id="T1-16" data-id="T1-16" data-imp="3" data-diff="M" data-search="T1-16 Explain Raft at whiteboard level: leader election, log replication, what happens during a network partition. Where does consensus run in your estate (KRaft, etcd, ClickHouse Keeper)? Why an odd number of nodes? What happens to a five-node cluster split 3/2 across two data centres?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-16</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain Raft at whiteboard level: leader election, log replication, what happens during a network partition.</p>
+<ul class="q-probes"><li>Where does consensus run in your estate (KRaft, etcd, ClickHouse Keeper)?</li><li>Why an odd number of nodes? What happens to a five-node cluster split 3/2 across two data centres?</li></ul>
+</article>
+<article class="q-card" id="T1-17" data-id="T1-17" data-imp="3" data-diff="M" data-search="T1-17 Why can you not trust wall clocks in a distributed system? How do you order events that originate in three regions? What is a hybrid logical clock, and would you use one?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-17</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why can you not trust wall clocks in a distributed system? How do you order events that originate in three regions?</p>
+<ul class="q-probes"><li>What is a hybrid logical clock, and would you use one?</li></ul>
+</article>
+<article class="q-card" id="T1-18" data-id="T1-18" data-imp="3" data-diff="M" data-search="T1-18 Partitioning strategies: range, hash, consistent hashing. How do you deal with hot partitions and rebalancing? You must add a shard under load. What happens to in-flight data?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-18</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Partitioning strategies: range, hash, consistent hashing. How do you deal with hot partitions and rebalancing?</p>
+<ul class="q-probes"><li>You must add a shard under load. What happens to in-flight data?</li></ul>
+</article>
+<article class="q-card" id="T1-19" data-id="T1-19" data-imp="3" data-diff="M" data-search="T1-19 Synchronous versus asynchronous replication, quorums and read-your-writes. What does each choice do to your RPO? A replica is 30 seconds behind and the primary dies. What has the client lost, and how do you find out?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-19</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Synchronous versus asynchronous replication, quorums and read-your-writes. What does each choice do to your RPO?</p>
+<ul class="q-probes"><li>A replica is 30 seconds behind and the primary dies. What has the client lost, and how do you find out?</li></ul>
+</article>
+<article class="q-card" id="T1-20" data-id="T1-20" data-imp="4" data-diff="M" data-search="T1-20 Two-phase commit, saga, transactional outbox. Why is 2PC usually avoided, and when would you still use it? What happens when the coordinator itself fails mid-commit?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-20</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Two-phase commit, saga, transactional outbox. Why is 2PC usually avoided, and when would you still use it?</p>
+<ul class="q-probes"><li>What happens when the coordinator itself fails mid-commit?</li></ul>
+</article>
+<article class="q-card" id="T1-21" data-id="T1-21" data-imp="3" data-diff="M" data-search="T1-21 How is backpressure handled end to end on your pipeline platform? What happens when a consumer is ten times slower than the producer? When is load shedding the right answer in a bank?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-21</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How is backpressure handled end to end on your pipeline platform? What happens when a consumer is ten times slower than the producer?</p>
+<ul class="q-probes"><li>When is load shedding the right answer in a bank?</li></ul>
+</article>
+<article class="q-card" id="T1-22" data-id="T1-22" data-imp="3" data-diff="H" data-search="T1-22 Gray failures, metastable failures, retry storms, thundering herds. Have you seen one in production? How did you diagnose it? What design change stops it recurring, as opposed to restarting things?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-22</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Gray failures, metastable failures, retry storms, thundering herds. Have you seen one in production? How did you diagnose it?</p>
+<ul class="q-probes"><li>What design change stops it recurring, as opposed to restarting things?</li></ul>
+</article>
+<article class="q-card" id="T1-23" data-id="T1-23" data-imp="3" data-diff="M" data-search="T1-23 Caching: strategies, invalidation, stampede protection. Where would you refuse to cache in a bank? How do you invalidate cached entitlements when access is revoked?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-23</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Caching: strategies, invalidation, stampede protection. Where would you refuse to cache in a bank?</p>
+<ul class="q-probes"><li>How do you invalidate cached entitlements when access is revoked?</li></ul>
+</article>
+<article class="q-card" id="T1-24" data-id="T1-24" data-imp="3" data-diff="M" data-search="T1-24 Ordering guarantees: per key versus global. A consumer needs trade, amend and cancel in order, but they arrive on different partitions. What do you do? What if strict global order really is required?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-24</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Ordering guarantees: per key versus global. A consumer needs trade, amend and cancel in order, but they arrive on different partitions. What do you do?</p>
+<ul class="q-probes"><li>What if strict global order really is required?</li></ul>
+</article>
+<article class="q-card" id="T1-25" data-id="T1-25" data-imp="3" data-diff="M" data-search="T1-25 The dual-write problem. Where does it exist in your estate right now? How would you remove it without a rewrite?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-25</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The dual-write problem. Where does it exist in your estate right now?</p>
+<ul class="q-probes"><li>How would you remove it without a rewrite?</li></ul>
+</article>
+<article class="q-card" id="T1-26" data-id="T1-26" data-imp="2" data-diff="M" data-search="T1-26 How do you design for clock-independent, replayable processing so a rerun produces the same output? How do you handle &#x27;now&#x27; and reference data that changes between runs?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-26</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you design for clock-independent, replayable processing so a rerun produces the same output?</p>
+<ul class="q-probes"><li>How do you handle &#x27;now&#x27; and reference data that changes between runs?</li></ul>
+</article>
+</section><section class="topic-section" id="microservices">
+<div class="section-header">
+<div><h2>3. Microservices Architecture</h2><p class="section-focus">Bounded contexts, avoiding distributed monoliths, sagas, outbox, service mesh, strangler-fig, and platform opinions. (24 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-27" data-id="T1-27" data-imp="5" data-diff="L" data-search="T1-27 When should you not use microservices? Modular monolith versus microservices for a team of eight. Give me your honest assessment of the Insight platform at RBS.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-27</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When should you not use microservices?</p>
+<ul class="q-probes"><li>Modular monolith versus microservices for a team of eight.</li><li>Give me your honest assessment of the Insight platform at RBS.</li></ul>
+</article>
+<article class="q-card" id="T1-28" data-id="T1-28" data-imp="4" data-diff="M" data-search="T1-28 How do you decide service boundaries? Propose bounded contexts for a custody domain: settlement, positions, corporate actions, cash, client reporting. Where do shared reference data (instruments, accounts, standing settlement instructions) live? Which boundary would you expect to get wrong first?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-28</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you decide service boundaries? Propose bounded contexts for a custody domain: settlement, positions, corporate actions, cash, client reporting.</p>
+<ul class="q-probes"><li>Where do shared reference data (instruments, accounts, standing settlement instructions) live?</li><li>Which boundary would you expect to get wrong first?</li></ul>
+</article>
+<article class="q-card" id="T1-29" data-id="T1-29" data-imp="3" data-diff="M" data-search="T1-29 What are the symptoms of a distributed monolith? How do you detect one and how do you fix it? Which metric would reveal it — services deployed together, shared change sets?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-29</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are the symptoms of a distributed monolith? How do you detect one and how do you fix it?</p>
+<ul class="q-probes"><li>Which metric would reveal it — services deployed together, shared change sets?</li></ul>
+</article>
+<article class="q-card" id="T1-30" data-id="T1-30" data-imp="4" data-diff="M" data-search="T1-30 Synchronous calls (REST, gRPC) versus events. How do you choose? When is request-reply over messaging justified?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-30</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Synchronous calls (REST, gRPC) versus events. How do you choose?</p>
+<ul class="q-probes"><li>When is request-reply over messaging justified?</li></ul>
+</article>
+<article class="q-card" id="T1-31" data-id="T1-31" data-imp="3" data-diff="M" data-search="T1-31 Saga: orchestration versus choreography. Design one for a corporate action election leading to an instruction and a cash posting. One step cannot be undone (a SWIFT message has gone out). How do you compensate? How do you make saga state visible to Operations?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-31</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Saga: orchestration versus choreography. Design one for a corporate action election leading to an instruction and a cash posting.</p>
+<ul class="q-probes"><li>One step cannot be undone (a SWIFT message has gone out). How do you compensate?</li><li>How do you make saga state visible to Operations?</li></ul>
+</article>
+<article class="q-card" id="T1-32" data-id="T1-32" data-imp="3" data-diff="M" data-search="T1-32 Transactional outbox with CDC. How do you implement it, and how do you handle ordering, duplicates and table clean-up? The outbox publisher falls an hour behind. Who notices and what is the impact?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-32</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Transactional outbox with CDC. How do you implement it, and how do you handle ordering, duplicates and table clean-up?</p>
+<ul class="q-probes"><li>The outbox publisher falls an hour behind. Who notices and what is the impact?</li></ul>
+</article>
+<article class="q-card" id="T1-33" data-id="T1-33" data-imp="3" data-diff="H" data-search="T1-33 CQRS and event sourcing. What do they give an audit-heavy bank, and what are the traps? Event schema evolution, replay time, snapshots, right to erasure.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-33</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CQRS and event sourcing. What do they give an audit-heavy bank, and what are the traps?</p>
+<ul class="q-probes"><li>Event schema evolution, replay time, snapshots, right to erasure.</li></ul>
+</article>
+<article class="q-card" id="T1-34" data-id="T1-34" data-imp="3" data-diff="M" data-search="T1-34 Database per service. How do you then build reports that join across services? How fresh must that reporting store be, and who owns it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-34</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Database per service. How do you then build reports that join across services?</p>
+<ul class="q-probes"><li>How fresh must that reporting store be, and who owns it?</li></ul>
+</article>
+<article class="q-card" id="T1-35" data-id="T1-35" data-imp="3" data-diff="M" data-search="T1-35 Service-to-service security: mTLS, OAuth2 client credentials, token exchange. How do you carry the end user&#x27;s identity and entitlements through five hops? How do you revoke access part-way through a session?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-35</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Service-to-service security: mTLS, OAuth2 client credentials, token exchange. How do you carry the end user&#x27;s identity and entitlements through five hops?</p>
+<ul class="q-probes"><li>How do you revoke access part-way through a session?</li></ul>
+</article>
+<article class="q-card" id="T1-36" data-id="T1-36" data-imp="3" data-diff="M" data-search="T1-36 What does a service mesh give you and what does it cost? Sidecar versus ambient or eBPF. Did CFS adopt one? What did it cost in latency and operational complexity?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-36</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does a service mesh give you and what does it cost? Sidecar versus ambient or eBPF. Did CFS adopt one?</p>
+<ul class="q-probes"><li>What did it cost in latency and operational complexity?</li></ul>
+</article>
+<article class="q-card" id="T1-37" data-id="T1-37" data-imp="3" data-diff="L" data-search="T1-37 API gateway, backend-for-frontend and service mesh. Who is responsible for what? Where does authentication go, and where does authorisation go?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-37</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">API gateway, backend-for-frontend and service mesh. Who is responsible for what?</p>
+<ul class="q-probes"><li>Where does authentication go, and where does authorisation go?</li></ul>
+</article>
+<article class="q-card" id="T1-38" data-id="T1-38" data-imp="3" data-diff="M" data-search="T1-38 Versioning and backward compatibility between services. How do you use consumer-driven contract tests, and how do you retire an old version? A consumer refuses to move off version one. What do you do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-38</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Versioning and backward compatibility between services. How do you use consumer-driven contract tests, and how do you retire an old version?</p>
+<ul class="q-probes"><li>A consumer refuses to move off version one. What do you do?</li></ul>
+</article>
+<article class="q-card" id="T1-39" data-id="T1-39" data-imp="3" data-diff="M" data-search="T1-39 How do you trace a request through REST, Kafka and a batch job? What do you propagate and where does the trace usually break? What is your sampling strategy and what does it miss?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-39</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you trace a request through REST, Kafka and a batch job? What do you propagate and where does the trace usually break?</p>
+<ul class="q-probes"><li>What is your sampling strategy and what does it miss?</li></ul>
+</article>
+<article class="q-card" id="T1-40" data-id="T1-40" data-imp="3" data-diff="M" data-search="T1-40 Testing strategy for 50 services. What sits at each level, and why do you keep end-to-end tests few? How do you stop the suite taking four hours?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-40</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Testing strategy for 50 services. What sits at each level, and why do you keep end-to-end tests few?</p>
+<ul class="q-probes"><li>How do you stop the suite taking four hours?</li></ul>
+</article>
+<article class="q-card" id="T1-41" data-id="T1-41" data-imp="3" data-diff="M" data-search="T1-41 Zero-downtime deployment with a database schema change. Walk through expand and contract. Blue-green versus canary versus rolling. Which for a stateful consumer?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-41</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Zero-downtime deployment with a database schema change. Walk through expand and contract.</p>
+<ul class="q-probes"><li>Blue-green versus canary versus rolling. Which for a stateful consumer?</li></ul>
+</article>
+<article class="q-card" id="T1-42" data-id="T1-42" data-imp="4" data-diff="H" data-search="T1-42 CFS is &quot;opinionated microservice hosting&quot;. What are the opinions? What can a team not do? What happens when a team has a legitimate need to break a rule? How do you roll a JDK or Spring Boot upgrade across every hosted service? How does CFS compare with an internal developer platform built on Backstage and golden paths?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-42</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CFS is &quot;opinionated microservice hosting&quot;. What are the opinions? What can a team not do?</p>
+<ul class="q-probes"><li>What happens when a team has a legitimate need to break a rule?</li><li>How do you roll a JDK or Spring Boot upgrade across every hosted service?</li><li>How does CFS compare with an internal developer platform built on Backstage and golden paths?</li></ul>
+</article>
+<article class="q-card" id="T1-43" data-id="T1-43" data-imp="3" data-diff="M" data-search="T1-43 Conway&#x27;s law and team topology. How many services per team is too many? Have you had a service owned by nobody? What did you do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-43</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Conway&#x27;s law and team topology. How many services per team is too many?</p>
+<ul class="q-probes"><li>Have you had a service owned by nobody? What did you do?</li></ul>
+</article>
+<article class="q-card" id="T1-44" data-id="T1-44" data-imp="3" data-diff="H" data-search="T1-44 A client sees cash updated but not the position, because two services are eventually consistent. How do you design that away or make it acceptable? Would a single transactional store have been the better design?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-44</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A client sees cash updated but not the position, because two services are eventually consistent. How do you design that away or make it acceptable?</p>
+<ul class="q-probes"><li>Would a single transactional store have been the better design?</li></ul>
+</article>
+<article class="q-card" id="T1-45" data-id="T1-45" data-imp="2" data-diff="M" data-search="T1-45 Shared libraries, sidecars or platform services for cross-cutting concerns. What is the &quot;common library&quot; trap? How do you upgrade a library used by 60 services?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-45</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Shared libraries, sidecars or platform services for cross-cutting concerns. What is the &quot;common library&quot; trap?</p>
+<ul class="q-probes"><li>How do you upgrade a library used by 60 services?</li></ul>
+</article>
+<article class="q-card" id="T1-46" data-id="T1-46" data-imp="4" data-diff="M" data-search="T1-46 Strangler-fig migration from a monolith. How do you find seams, where do you put the anti-corruption layer and what do you extract first? How do you keep old and new consistent while both are live?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-46</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Strangler-fig migration from a monolith. How do you find seams, where do you put the anti-corruption layer and what do you extract first?</p>
+<ul class="q-probes"><li>How do you keep old and new consistent while both are live?</li></ul>
+</article>
+<article class="q-card" id="T1-47" data-id="T1-47" data-imp="4" data-diff="M" data-search="T1-47 Microservices cost more to run. How do you know they are paying for themselves? What number would make you merge services back together?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-47</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Microservices cost more to run. How do you know they are paying for themselves?</p>
+<ul class="q-probes"><li>What number would make you merge services back together?</li></ul>
+</article>
+<article class="q-card" id="T1-48" data-id="T1-48" data-imp="3" data-diff="M" data-search="T1-48 Configuration, secrets and feature flags across environments. How do you prevent configuration drift? How long may a feature flag live before it counts as debt?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-48</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Configuration, secrets and feature flags across environments. How do you prevent configuration drift?</p>
+<ul class="q-probes"><li>How long may a feature flag live before it counts as debt?</li></ul>
+</article>
+<article class="q-card" id="T1-49" data-id="T1-49" data-imp="1" data-diff="M" data-search="T1-49 Service discovery and client-side versus server-side load balancing on Kubernetes. What goes wrong with long-lived gRPC connections? How do you rebalance connections after a scale-out?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-49</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Service discovery and client-side versus server-side load balancing on Kubernetes. What goes wrong with long-lived gRPC connections?</p>
+<ul class="q-probes"><li>How do you rebalance connections after a scale-out?</li></ul>
+</article>
+<article class="q-card" id="T1-50" data-id="T1-50" data-imp="3" data-diff="H" data-search="T1-50 One slow dependency takes down 20 services. Explain the mechanism and the design that prevents it. Where exactly do you put the timeout, and what value?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-50</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">One slow dependency takes down 20 services. Explain the mechanism and the design that prevents it.</p>
+<ul class="q-probes"><li>Where exactly do you put the timeout, and what value?</li></ul>
+</article>
+</section><section class="topic-section" id="api-design">
+<div class="section-header">
+<div><h2>4. API Design &amp; Governance</h2><p class="section-focus">Pagination, protocol selection, rate limiting, timeouts, async operations, and governance across 300 engineers. (7 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-51" data-id="T1-51" data-imp="3" data-diff="L" data-search="T1-51 Design the REST API for querying positions as of a date, with filtering and pagination. Offset versus cursor pagination. How do you keep pages consistent while data is changing? How do you express &quot;as of&quot; and &quot;as at&quot; in the contract?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-51</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design the REST API for querying positions as of a date, with filtering and pagination.</p>
+<ul class="q-probes"><li>Offset versus cursor pagination. How do you keep pages consistent while data is changing?</li><li>How do you express &quot;as of&quot; and &quot;as at&quot; in the contract?</li></ul>
+</article>
+<article class="q-card" id="T1-52" data-id="T1-52" data-imp="3" data-diff="M" data-search="T1-52 REST, gRPC, GraphQL, asynchronous APIs. When do you use each? Which of those choices have you regretted?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-52</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">REST, gRPC, GraphQL, asynchronous APIs. When do you use each?</p>
+<ul class="q-probes"><li>Which of those choices have you regretted?</li></ul>
+</article>
+<article class="q-card" id="T1-53" data-id="T1-53" data-imp="2" data-diff="M" data-search="T1-53 Rate limiting and quotas per tenant. Which algorithm, where is it enforced and how do you keep counters consistent across nodes? Should the limiter fail open or closed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-53</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Rate limiting and quotas per tenant. Which algorithm, where is it enforced and how do you keep counters consistent across nodes?</p>
+<ul class="q-probes"><li>Should the limiter fail open or closed?</li></ul>
+</article>
+<article class="q-card" id="T1-54" data-id="T1-54" data-imp="2" data-diff="M" data-search="T1-54 Error model, timeouts and retries. How do deadlines propagate through a call chain? Why is &#x27;no timeout&#x27; still the default in so many clients, and how do you find them?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-54</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Error model, timeouts and retries. How do deadlines propagate through a call chain?</p>
+<ul class="q-probes"><li>Why is &#x27;no timeout&#x27; still the default in so many clients, and how do you find them?</li></ul>
+</article>
+<article class="q-card" id="T1-55" data-id="T1-55" data-imp="2" data-diff="M" data-search="T1-55 Design an API for a long-running operation such as regenerating a year of client statements. The client disconnects half-way. What happens to the job?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-55</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design an API for a long-running operation such as regenerating a year of client statements.</p>
+<ul class="q-probes"><li>The client disconnects half-way. What happens to the job?</li></ul>
+</article>
+<article class="q-card" id="T1-56" data-id="T1-56" data-imp="4" data-diff="M" data-search="T1-56 API governance for 300 engineers: standards, linting, a catalogue, breaking-change detection. What is enforced by tooling and what by review? What do you do with an API that predates the standard?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-56</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">API governance for 300 engineers: standards, linting, a catalogue, breaking-change detection. What is enforced by tooling and what by review?</p>
+<ul class="q-probes"><li>What do you do with an API that predates the standard?</li></ul>
+</article>
+<article class="q-card" id="T1-57" data-id="T1-57" data-imp="2" data-diff="M" data-search="T1-57 An API returns 50 MB responses and clients time out. What are the options? Which would you try first, and what does each cost the consumer?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-57</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">An API returns 50 MB responses and clients time out. What are the options?</p>
+<ul class="q-probes"><li>Which would you try first, and what does each cost the consumer?</li></ul>
+</article>
+</section><section class="topic-section" id="resilience-patterns">
+<div class="section-header">
+<div><h2>5. Resilience Patterns</h2><p class="section-focus">Timeouts, retries, circuit breakers, bulkheads, static stability, DLQs, and restartable jobs. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-58" data-id="T1-58" data-imp="4" data-diff="L" data-search="T1-58 Timeouts, retries with backoff and jitter, circuit breakers, bulkheads. Explain each and say where each is dangerous. Retries at three layers multiply. How do you budget them?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-58</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Timeouts, retries with backoff and jitter, circuit breakers, bulkheads. Explain each and say where each is dangerous.</p>
+<ul class="q-probes"><li>Retries at three layers multiply. How do you budget them?</li></ul>
+</article>
+<article class="q-card" id="T1-59" data-id="T1-59" data-imp="4" data-diff="M" data-search="T1-59 A downstream system is down for four hours. What does Unity do — queue, spill to disk, drop, stop the producer? What happens when it comes back and four hours of backlog arrives at once?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-59</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A downstream system is down for four hours. What does Unity do — queue, spill to disk, drop, stop the producer?</p>
+<ul class="q-probes"><li>What happens when it comes back and four hours of backlog arrives at once?</li></ul>
+</article>
+<article class="q-card" id="T1-60" data-id="T1-60" data-imp="3" data-diff="M" data-search="T1-60 Poison messages and dead-letter queues. Who owns the DLQ, how is it replayed and how do you stop it becoming a graveyard? How old is the oldest message in your dead-letter queue today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-60</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Poison messages and dead-letter queues. Who owns the DLQ, how is it replayed and how do you stop it becoming a graveyard?</p>
+<ul class="q-probes"><li>How old is the oldest message in your dead-letter queue today?</li></ul>
+</article>
+<article class="q-card" id="T1-61" data-id="T1-61" data-imp="3" data-diff="M" data-search="T1-61 Explain static stability and control-plane versus data-plane separation. If your control plane is down, do running pipelines keep running? Have you tested it, or is it an assumption?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-61</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain static stability and control-plane versus data-plane separation. If your control plane is down, do running pipelines keep running?</p>
+<ul class="q-probes"><li>Have you tested it, or is it an assumption?</li></ul>
+</article>
+<article class="q-card" id="T1-62" data-id="T1-62" data-imp="2" data-diff="M" data-search="T1-62 How do you design a job to be safely restartable from any point? How do you checkpoint without applying a side effect twice?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-62</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you design a job to be safely restartable from any point?</p>
+<ul class="q-probes"><li>How do you checkpoint without applying a side effect twice?</li></ul>
+</article>
+</section><section class="topic-section" id="whiteboard-sd">
+<div class="section-header">
+<div><h2>6. Whiteboard System-Design Exercises (35–45 min)</h2><p class="section-focus">Director / Senior VP peer round exercises. All are High difficulty — always cover capacity, data model, failure modes, consistency, security, cost, and MVP cut. (15 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+<div class="section-note">Standard follow-ups for EVERY exercise: (1) Capacity estimate: volumes, storage, throughput. (2) Data model. (3) What fails, and what the user sees. (4) Consistency boundaries. (5) Security &amp; entitlements. (6) Run cost. (7) Operating at 3 a.m. (8) What you cut for V1.</div>
+<article class="q-card" id="SD-01" data-id="SD-01" data-imp="5" data-diff="H" data-search="SD-01 Design a multi-tenant integration platform for 8,000 pipelines, 12 tenant teams and three regions, one of them mainland China. Probes: isolation model, control plane, pipeline definition model, scheduling, backpressure, upgrades, cost attribution, data residency.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-01</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a multi-tenant integration platform for 8,000 pipelines, 12 tenant teams and three regions, one of them mainland China.</p>
+<ul class="q-probes"><li>Probes: isolation model, control plane, pipeline definition model, scheduling, backpressure, upgrades, cost attribution, data residency.</li></ul>
+</article>
+<article class="q-card" id="SD-02" data-id="SD-02" data-imp="4" data-diff="H" data-search="SD-02 Design a custody operational data store for trade and position reporting, fed by CDC from the core custody system and serving APIs and client reports. Probes: bitemporal model, ingestion consistency, corrections, query patterns, entitlements, reconciliation back to source.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-02</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a custody operational data store for trade and position reporting, fed by CDC from the core custody system and serving APIs and client reports.</p>
+<ul class="q-probes"><li>Probes: bitemporal model, ingestion consistency, corrections, query patterns, entitlements, reconciliation back to source.</li></ul>
+</article>
+<article class="q-card" id="SD-03" data-id="SD-03" data-imp="3" data-diff="H" data-search="SD-03 Design client report generation and distribution: statements, SWIFT messages, files and a portal, with an on-time delivery SLA across time zones. Probes: cut-offs, dependency on upstream completeness, retries, re-issue, proof of delivery, peak load at month-end.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-03</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design client report generation and distribution: statements, SWIFT messages, files and a portal, with an on-time delivery SLA across time zones.</p>
+<ul class="q-probes"><li>Probes: cut-offs, dependency on upstream completeness, retries, re-issue, proof of delivery, peak load at month-end.</li></ul>
+</article>
+<article class="q-card" id="SD-04" data-id="SD-04" data-imp="3" data-diff="H" data-search="SD-04 Design the store and distribution layer for FRTB P&amp;L vectors at ten times today&#x27;s volume, with restatements and seven years of retention. Probes: file layout, partitioning, cost model, consumer access, late and corrected data, lineage.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-04</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design the store and distribution layer for FRTB P&amp;L vectors at ten times today&#x27;s volume, with restatements and seven years of retention.</p>
+<ul class="q-probes"><li>Probes: file layout, partitioning, cost model, consumer access, late and corrected data, lineage.</li></ul>
+</article>
+<article class="q-card" id="SD-05" data-id="SD-05" data-imp="4" data-diff="H" data-search="SD-05 Design a generic reconciliation service: two sources, hundreds of millions of rows, tolerances, break management and workflow. Probes: matching algorithm, many-to-many, incremental reconciliation, break ageing, auditability.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-05</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a generic reconciliation service: two sources, hundreds of millions of rows, tolerances, break management and workflow.</p>
+<ul class="q-probes"><li>Probes: matching algorithm, many-to-many, incremental reconciliation, break ageing, auditability.</li></ul>
+</article>
+<article class="q-card" id="SD-06" data-id="SD-06" data-imp="4" data-diff="H" data-search="SD-06 Design an intraday cash and liquidity forecasting service for Treasury. Probes: event sources, projected versus actual, currencies and cut-offs, latency, what-if, accuracy measurement.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-06</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design an intraday cash and liquidity forecasting service for Treasury.</p>
+<ul class="q-probes"><li>Probes: event sources, projected versus actual, currencies and cut-offs, latency, what-if, accuracy measurement.</li></ul>
+</article>
+<article class="q-card" id="SD-07" data-id="SD-07" data-imp="4" data-diff="H" data-search="SD-07 Design an agentic service that risk-scores change requests and integrates with Jira and the change-management tool. Probes: inputs, model choice, evaluation, false negatives, prompt injection, human override, audit trail, cost.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-07</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design an agentic service that risk-scores change requests and integrates with Jira and the change-management tool.</p>
+<ul class="q-probes"><li>Probes: inputs, model choice, evaluation, false negatives, prompt injection, human override, audit trail, cost.</li></ul>
+</article>
+<article class="q-card" id="SD-08" data-id="SD-08" data-imp="3" data-diff="H" data-search="SD-08 Design a data quality control framework for NAV accuracy. Probes: rule definition, where controls run, thresholds, quarantine versus flag, break workflow, attestation, metrics.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-08</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a data quality control framework for NAV accuracy.</p>
+<ul class="q-probes"><li>Probes: rule definition, where controls run, thresholds, quarantine versus flag, break workflow, attestation, metrics.</li></ul>
+</article>
+<article class="q-card" id="SD-09" data-id="SD-09" data-imp="3" data-diff="H" data-search="SD-09 Design a distributed rate limiter and quota service for a shared API platform. Probes: algorithm, accuracy versus latency, failure mode (open or closed), multi-region.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-09</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a distributed rate limiter and quota service for a shared API platform.</p>
+<ul class="q-probes"><li>Probes: algorithm, accuracy versus latency, failure mode (open or closed), multi-region.</li></ul>
+</article>
+<article class="q-card" id="SD-10" data-id="SD-10" data-imp="3" data-diff="H" data-search="SD-10 Design a tamper-evident audit log that satisfies a regulator: retention, search, proof of integrity. Probes: append-only storage, cryptographic hash chaining/Merkle trees, key rotation, legal hold, query latency.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-10</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a tamper-evident audit log that satisfies a regulator: retention, search, proof of integrity.</p>
+<ul class="q-probes"><li>Probes: append-only storage, cryptographic hash chaining/Merkle trees, key rotation, legal hold, query latency.</li></ul>
+</article>
+<article class="q-card" id="SD-11" data-id="SD-11" data-imp="3" data-diff="H" data-search="SD-11 Design alert routing for a platform with 12 tenant teams: ownership, de-duplication, escalation, follow-the-sun. Probes: ownership metadata, storm suppression, SLO burn-rate routing, handover across London/Pune/Guangzhou/HK.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-11</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design alert routing for a platform with 12 tenant teams: ownership, de-duplication, escalation, follow-the-sun.</p>
+<ul class="q-probes"><li>Probes: ownership metadata, storm suppression, SLO burn-rate routing, handover across London/Pune/Guangzhou/HK.</li></ul>
+</article>
+<article class="q-card" id="SD-12" data-id="SD-12" data-imp="3" data-diff="H" data-search="SD-12 Design a scheduler for 8,000 batch pipelines with dependencies, market-holiday calendars, SLAs and catch-up after an outage (scheduling vs event-triggering). It is a holiday in Hong Kong but not in London. What runs? Probes: DAG evaluation, backfill throttling, SLA breach prediction, static stability if scheduler DB degrades.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-12</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a scheduler for 8,000 batch pipelines with dependencies, market-holiday calendars, SLAs and catch-up after an outage (scheduling vs event-triggering).</p>
+<ul class="q-probes"><li>It is a holiday in Hong Kong but not in London. What runs?</li><li>Probes: DAG evaluation, backfill throttling, SLA breach prediction, static stability if scheduler DB degrades.</li></ul>
+</article>
+<article class="q-card" id="SD-13" data-id="SD-13" data-imp="2" data-diff="H" data-search="SD-13 Design REAP for bank-wide use: data model, forecasting, multi-team access, entitlements, scaling from three teams to three hundred. Probes: tenancy model, schema extensibility, RBAC/ABAC, noisy-neighbour isolation.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-13</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design REAP for bank-wide use: data model, forecasting, multi-team access, entitlements, scaling from three teams to three hundred.</p>
+<ul class="q-probes"><li>Probes: tenancy model, schema extensibility, RBAC/ABAC, noisy-neighbour isolation.</li></ul>
+</article>
+<article class="q-card" id="SD-14" data-id="SD-14" data-imp="4" data-diff="H" data-search="SD-14 Design the zero-downtime migration of 1,000 data flows from a legacy integration platform to a new one. Probes: inventory, parallel run, reconciliation, cutover waves, rollback, decommission evidence.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-14</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design the zero-downtime migration of 1,000 data flows from a legacy integration platform to a new one.</p>
+<ul class="q-probes"><li>Probes: inventory, parallel run, reconciliation, cutover waves, rollback, decommission evidence.</li></ul>
+</article>
+<article class="q-card" id="SD-15" data-id="SD-15" data-imp="4" data-diff="H" data-search="SD-15 Design an Internal Developer Platform (IDP) and golden-path deployment control plane for 300 engineers across multi-cloud Kubernetes. Probes: service catalogue, templates, policy-as-code, secrets/identity, progressive delivery, escape hatches.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">SD-15</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design an Internal Developer Platform (IDP) and golden-path deployment control plane for 300 engineers across multi-cloud Kubernetes.</p>
+<ul class="q-probes"><li>Probes: service catalogue, templates, policy-as-code, secrets/identity, progressive delivery, escape hatches.</li></ul>
+</article>
+</section><section class="topic-section" id="design-authority">
+<div class="section-header">
+<div><h2>7. Design Authority &amp; Governance</h2><p class="section-focus">Running architecture forums without slowing 300 engineers, challenging senior designs, and funding tech debt. (7 questions · 4 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T1-63" data-id="T1-63" data-imp="5" data-diff="H" data-search="T1-63 How do you run a design review? What is on your checklist and what makes you say no? How long does a review take, and what must the team bring?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-63</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you run a design review? What is on your checklist and what makes you say no?</p>
+<ul class="q-probes"><li>How long does a review take, and what must the team bring?</li></ul>
+</article>
+<article class="q-card" id="T1-64" data-id="T1-64" data-imp="5" data-diff="H" data-search="T1-64 How do you stop a weekly forum of 50 leads becoming a gate that slows 300 engineers down? How long does a team wait for a decision? What is decided outside the forum?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-64</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you stop a weekly forum of 50 leads becoming a gate that slows 300 engineers down?</p>
+<ul class="q-probes"><li>How long does a team wait for a decision?</li><li>What is decided outside the forum?</li></ul>
+</article>
+<article class="q-card" id="T1-65" data-id="T1-65" data-imp="4" data-diff="H" data-search="T1-65 On the data mesh, whose proposal did you challenge and how did you win the argument without making enemies? They would say an object-store lakehouse is the industry pattern. Why was it wrong for you? Under what conditions would you reverse your position? What would you have done if you had lost the argument?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-65</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">On the data mesh, whose proposal did you challenge and how did you win the argument without making enemies?</p>
+<ul class="q-probes"><li>They would say an object-store lakehouse is the industry pattern. Why was it wrong for you?</li><li>Under what conditions would you reverse your position?</li><li>What would you have done if you had lost the argument?</li></ul>
+</article>
+<article class="q-card" id="T1-66" data-id="T1-66" data-imp="4" data-diff="M" data-search="T1-66 How does a technology get approved or banned in your division? What is the exception process? Give one exception you granted and one you refused.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-66</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does a technology get approved or banned in your division? What is the exception process?</p>
+<ul class="q-probes"><li>Give one exception you granted and one you refused.</li></ul>
+</article>
+<article class="q-card" id="T1-67" data-id="T1-67" data-imp="5" data-diff="H" data-search="T1-67 How do you quantify technical debt and get it funded? What did you ask for last year, and how much did you get?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-67</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you quantify technical debt and get it funded?</p>
+<ul class="q-probes"><li>What did you ask for last year, and how much did you get?</li></ul>
+</article>
+<article class="q-card" id="T1-68" data-id="T1-68" data-imp="5" data-diff="M" data-search="T1-68 How do you work with a central architecture function that has standards you disagree with? Give one case where you complied and one where you got the standard changed.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-68</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you work with a central architecture function that has standards you disagree with?</p>
+<ul class="q-probes"><li>Give one case where you complied and one where you got the standard changed.</li></ul>
+</article>
+<article class="q-card" id="T1-69" data-id="T1-69" data-imp="4" data-diff="M" data-search="T1-69 How do you review a design in a technology you know less well than the presenter? Which questions expose a weak design regardless of the technology?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T1-69</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you review a design in a technology you know less well than the presenter?</p>
+<ul class="q-probes"><li>Which questions expose a weak design regardless of the technology?</li></ul>
+</article>
+</section><section class="topic-section" id="platform-product">
+<div class="section-header">
+<div><h2>8. Platform as a Product &amp; Multi-Tenancy</h2><p class="section-focus">Tenancy models, self-service onboarding, non-disruptive upgrades, chargeback, and golden paths. (15 questions · 6 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-01" data-id="T2-01" data-imp="5" data-diff="L" data-search="T2-01 What is Unity as a product? Who is the customer and why is it better than each team building its own integration? How do you measure platform success? What is your cost per pipeline?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-01</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is Unity as a product? Who is the customer and why is it better than each team building its own integration?</p>
+<ul class="q-probes"><li>How do you measure platform success?</li><li>What is your cost per pipeline?</li></ul>
+</article>
+<article class="q-card" id="T2-02" data-id="T2-02" data-imp="4" data-diff="M" data-search="T2-02 Silo, pool and bridge tenancy models. Which does Unity use at the compute, network, data and configuration layers? Describe a noisy-neighbour incident and what you changed. What is the blast radius of a bad platform release?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-02</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Silo, pool and bridge tenancy models. Which does Unity use at the compute, network, data and configuration layers?</p>
+<ul class="q-probes"><li>Describe a noisy-neighbour incident and what you changed.</li><li>What is the blast radius of a bad platform release?</li></ul>
+</article>
+<article class="q-card" id="T2-03" data-id="T2-03" data-imp="4" data-diff="M" data-search="T2-03 How does a tenant onboard and create a pipeline? Is it self-service? How long from request to production? Which step takes longest, and why is it not automated?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-03</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does a tenant onboard and create a pipeline? Is it self-service? How long from request to production?</p>
+<ul class="q-probes"><li>Which step takes longest, and why is it not automated?</li></ul>
+</article>
+<article class="q-card" id="T2-04" data-id="T2-04" data-imp="5" data-diff="H" data-search="T2-04 Twelve tenants on one platform. How do you upgrade it without coordinating 200 developers? What compatibility guarantees do you give? Do you have a canary tenant? How long do you support an old version?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-04</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Twelve tenants on one platform. How do you upgrade it without coordinating 200 developers?</p>
+<ul class="q-probes"><li>What compatibility guarantees do you give?</li><li>Do you have a canary tenant?</li><li>How long do you support an old version?</li></ul>
+</article>
+<article class="q-card" id="T2-05" data-id="T2-05" data-imp="5" data-diff="H" data-search="T2-05 You defined platform-versus-tenant responsibilities. What is the split? A pipeline fails at 3 a.m. — who is paged? How do you decide quickly whether it is a platform fault or a tenant fault? What did tenants push back on? How is the model enforced?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-05</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You defined platform-versus-tenant responsibilities. What is the split? A pipeline fails at 3 a.m. — who is paged?</p>
+<ul class="q-probes"><li>How do you decide quickly whether it is a platform fault or a tenant fault?</li><li>What did tenants push back on?</li><li>How is the model enforced?</li></ul>
+</article>
+<article class="q-card" id="T2-06" data-id="T2-06" data-imp="4" data-diff="M" data-search="T2-06 You defined &quot;hosting options&quot; for Unity. What are they, how does a tenant choose and how do the costs differ? Which option would you like to retire?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-06</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You defined &quot;hosting options&quot; for Unity. What are they, how does a tenant choose and how do the costs differ?</p>
+<ul class="q-probes"><li>Which option would you like to retire?</li></ul>
+</article>
+<article class="q-card" id="T2-07" data-id="T2-07" data-imp="4" data-diff="M" data-search="T2-07 Showback or chargeback: how do you attribute USD 3m of infrastructure across tenants? Has it changed their behaviour? What did the most expensive tenant say when they saw the figure?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-07</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Showback or chargeback: how do you attribute USD 3m of infrastructure across tenants? Has it changed their behaviour?</p>
+<ul class="q-probes"><li>What did the most expensive tenant say when they saw the figure?</li></ul>
+</article>
+<article class="q-card" id="T2-08" data-id="T2-08" data-imp="5" data-diff="H" data-search="T2-08 Your largest tenant wants to leave the platform and build its own. What do you do? A tenant wants a feature only they need. What do you do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-08</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Your largest tenant wants to leave the platform and build its own. What do you do?</p>
+<ul class="q-probes"><li>A tenant wants a feature only they need. What do you do?</li></ul>
+</article>
+<article class="q-card" id="T2-09" data-id="T2-09" data-imp="4" data-diff="M" data-search="T2-09 Golden paths versus escape hatches. How opinionated should a platform be? Give an escape hatch you regret allowing.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-09</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Golden paths versus escape hatches. How opinionated should a platform be?</p>
+<ul class="q-probes"><li>Give an escape hatch you regret allowing.</li></ul>
+</article>
+<article class="q-card" id="T2-10" data-id="T2-10" data-imp="5" data-diff="H" data-search="T2-10 How do you prioritise a roadmap across tenants with conflicting needs? What governance sits around it? Which tenant is least happy with the roadmap, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-10</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you prioritise a roadmap across tenants with conflicting needs? What governance sits around it?</p>
+<ul class="q-probes"><li>Which tenant is least happy with the roadmap, and why?</li></ul>
+</article>
+<article class="q-card" id="T2-11" data-id="T2-11" data-imp="4" data-diff="M" data-search="T2-11 What service levels does the platform promise? Do you run error budgets? What happens when one is exhausted? When did you last breach one, and what happened?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-11</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What service levels does the platform promise? Do you run error budgets? What happens when one is exhausted?</p>
+<ul class="q-probes"><li>When did you last breach one, and what happened?</li></ul>
+</article>
+<article class="q-card" id="T2-12" data-id="T2-12" data-imp="4" data-diff="M" data-search="T2-12 What is the developer experience for a tenant engineer: documentation, templates, local testing, CI for pipelines? How do you know it is good? How long before a new engineer ships a first pipeline?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-12</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is the developer experience for a tenant engineer: documentation, templates, local testing, CI for pipelines? How do you know it is good?</p>
+<ul class="q-probes"><li>How long before a new engineer ships a first pipeline?</li></ul>
+</article>
+<article class="q-card" id="T2-13" data-id="T2-13" data-imp="4" data-diff="M" data-search="T2-13 Map your organisation onto Team Topologies: platform, enabling, stream-aligned, complicated-subsystem. Where is cognitive load too high today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-13</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Map your organisation onto Team Topologies: platform, enabling, stream-aligned, complicated-subsystem.</p>
+<ul class="q-probes"><li>Where is cognitive load too high today?</li></ul>
+</article>
+<article class="q-card" id="T2-14" data-id="T2-14" data-imp="4" data-diff="H" data-search="T2-14 Three substrates — GCP, Alibaba Cloud and on-premises Kubernetes. How do you keep one platform and one codebase? Where does the abstraction leak? What is materially different on Alibaba Cloud? In what order do you release across regions and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-14</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Three substrates — GCP, Alibaba Cloud and on-premises Kubernetes. How do you keep one platform and one codebase? Where does the abstraction leak?</p>
+<ul class="q-probes"><li>What is materially different on Alibaba Cloud?</li><li>In what order do you release across regions and why?</li></ul>
+</article>
+<article class="q-card" id="T2-15" data-id="T2-15" data-imp="5" data-diff="H" data-search="T2-15 How do you prevent the platform team becoming a ticket queue? What share of requests is self-service today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-15</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you prevent the platform team becoming a ticket queue?</p>
+<ul class="q-probes"><li>What share of requests is self-service today?</li></ul>
+</article>
+</section><section class="topic-section" id="integration-patterns">
+<div class="section-header">
+<div><h2>9. Integration Patterns</h2><p class="section-focus">ETL vs ELT vs streaming, file integration in custody, avoiding ESB sprawl, and end-to-end completeness. (9 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-16" data-id="T2-16" data-imp="4" data-diff="L" data-search="T2-16 ETL, ELT and streaming. When is batch still the right answer? Which of your pipelines should be streaming and are not?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-16</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">ETL, ELT and streaming. When is batch still the right answer?</p>
+<ul class="q-probes"><li>Which of your pipelines should be streaming and are not?</li></ul>
+</article>
+<article class="q-card" id="T2-17" data-id="T2-17" data-imp="3" data-diff="M" data-search="T2-17 Unity runs ETL, API and distribution pipelines. Describe the runtime for each. What engine executes the transformations? What are the throughput limits of each?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-17</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Unity runs ETL, API and distribution pipelines. Describe the runtime for each. What engine executes the transformations?</p>
+<ul class="q-probes"><li>What are the throughput limits of each?</li></ul>
+</article>
+<article class="q-card" id="T2-18" data-id="T2-18" data-imp="2" data-diff="M" data-search="T2-18 Which enterprise integration patterns do you rely on — router, splitter and aggregator, claim check, idempotent receiver? Is a canonical data model a good idea or a trap?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-18</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Which enterprise integration patterns do you rely on — router, splitter and aggregator, claim check, idempotent receiver?</p>
+<ul class="q-probes"><li>Is a canonical data model a good idea or a trap?</li></ul>
+</article>
+<article class="q-card" id="T2-19" data-id="T2-19" data-imp="3" data-diff="M" data-search="T2-19 File-based integration still dominates custody. How do you make file transfer reliable: atomic arrival, partial files, duplicates, checksums, re-sends? A file arrives twice with different content. Which one wins?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-19</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">File-based integration still dominates custody. How do you make file transfer reliable: atomic arrival, partial files, duplicates, checksums, re-sends?</p>
+<ul class="q-probes"><li>A file arrives twice with different content. Which one wins?</li></ul>
+</article>
+<article class="q-card" id="T2-20" data-id="T2-20" data-imp="4" data-diff="H" data-search="T2-20 Is Unity an enterprise service bus by another name? How do you avoid the classic ESB failure of business logic accumulating in the middle? Give an example of logic you pushed back to a tenant.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-20</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Is Unity an enterprise service bus by another name? How do you avoid the classic ESB failure of business logic accumulating in the middle?</p>
+<ul class="q-probes"><li>Give an example of logic you pushed back to a tenant.</li></ul>
+</article>
+<article class="q-card" id="T2-21" data-id="T2-21" data-imp="3" data-diff="M" data-search="T2-21 A tenant discovers a week of bad data has flowed downstream. How does the platform support correction and replay? How do consumers know which records were corrected?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-21</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A tenant discovers a week of bad data has flowed downstream. How does the platform support correction and replay?</p>
+<ul class="q-probes"><li>How do consumers know which records were corrected?</li></ul>
+</article>
+<article class="q-card" id="T2-22" data-id="T2-22" data-imp="4" data-diff="M" data-search="T2-22 How do you prove a flow is complete end to end across several pipelines — counts, control totals, reconciliation? Who looks at the control report, and what happens when it breaks?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-22</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you prove a flow is complete end to end across several pipelines — counts, control totals, reconciliation?</p>
+<ul class="q-probes"><li>Who looks at the control report, and what happens when it breaks?</li></ul>
+</article>
+<article class="q-card" id="T2-24" data-id="T2-24" data-imp="3" data-diff="M" data-search="T2-24 Distribution to external clients: entitlements, formats, delivery SLAs and proof of delivery. How is this designed? How do you prove a file was delivered complete and unaltered?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-24</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Distribution to external clients: entitlements, formats, delivery SLAs and proof of delivery. How is this designed?</p>
+<ul class="q-probes"><li>How do you prove a file was delivered complete and unaltered?</li></ul>
+</article>
+<article class="q-card" id="T2-25" data-id="T2-25" data-imp="3" data-diff="M" data-search="T2-25 Where should transformation logic live — producer, platform or consumer? A tenant puts business rules into the platform anyway. What do you do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-25</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where should transformation logic live — producer, platform or consumer?</p>
+<ul class="q-probes"><li>A tenant puts business rules into the platform anyway. What do you do?</li></ul>
+</article>
+</section><section class="topic-section" id="kafka">
+<div class="section-header">
+<div><h2>10. Kafka Internals &amp; Operations</h2><p class="section-focus">KRaft, durability guarantees, consumer rebalancing, lag triage, multi-region replication, schemas, and sizing. (17 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-26" data-id="T2-26" data-imp="4" data-diff="L" data-search="T2-26 Explain Kafka&#x27;s architecture: brokers, topics, partitions, replicas, in-sync replicas and the KRaft controller. What happens when the controller quorum is lost?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-26</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain Kafka&#x27;s architecture: brokers, topics, partitions, replicas, in-sync replicas and the KRaft controller.</p>
+<ul class="q-probes"><li>What happens when the controller quorum is lost?</li></ul>
+</article>
+<article class="q-card" id="T2-27" data-id="T2-27" data-imp="3" data-diff="M" data-search="T2-27 Configure a producer and topic for zero data loss. Cover acks, idempotence, min.insync.replicas, unclean leader election and in-flight requests. What availability do you give up?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-27</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Configure a producer and topic for zero data loss. Cover acks, idempotence, min.insync.replicas, unclean leader election and in-flight requests.</p>
+<ul class="q-probes"><li>What availability do you give up?</li></ul>
+</article>
+<article class="q-card" id="T2-28" data-id="T2-28" data-imp="3" data-diff="M" data-search="T2-28 Consumer groups and rebalancing: eager versus cooperative, static membership, the newer broker-side protocol. What causes a rebalance storm? How do you stop one slow consumer evicting the whole group?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-28</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Consumer groups and rebalancing: eager versus cooperative, static membership, the newer broker-side protocol. What causes a rebalance storm?</p>
+<ul class="q-probes"><li>How do you stop one slow consumer evicting the whole group?</li></ul>
+</article>
+<article class="q-card" id="T2-29" data-id="T2-29" data-imp="3" data-diff="H" data-search="T2-29 Offset management and delivery semantics. How do Kafka transactions give exactly-once for read-process-write, and where does that guarantee end? The sink is a database, not Kafka. Now what?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-29</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Offset management and delivery semantics. How do Kafka transactions give exactly-once for read-process-write, and where does that guarantee end?</p>
+<ul class="q-probes"><li>The sink is a database, not Kafka. Now what?</li></ul>
+</article>
+<article class="q-card" id="T2-30" data-id="T2-30" data-imp="3" data-diff="M" data-search="T2-30 How do you choose a partition count and a key? What breaks if you add partitions later? You keyed on account ID and one account is 30% of volume. What now?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-30</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you choose a partition count and a key? What breaks if you add partitions later?</p>
+<ul class="q-probes"><li>You keyed on account ID and one account is 30% of volume. What now?</li></ul>
+</article>
+<article class="q-card" id="T2-31" data-id="T2-31" data-imp="3" data-diff="M" data-search="T2-31 Log compaction versus time retention. What are tombstones? Give a use case for a compacted topic in custody. When would you use tiered storage?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-31</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Log compaction versus time retention. What are tombstones? Give a use case for a compacted topic in custody.</p>
+<ul class="q-probes"><li>When would you use tiered storage?</li></ul>
+</article>
+<article class="q-card" id="T2-32" data-id="T2-32" data-imp="3" data-diff="H" data-search="T2-32 Consumer lag is climbing on a critical topic at 07:00, before market open. Walk me through diagnosis and your options. What do you decide if it cannot be cleared before the cut-off?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-32</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Consumer lag is climbing on a critical topic at 07:00, before market open. Walk me through diagnosis and your options.</p>
+<ul class="q-probes"><li>What do you decide if it cannot be cleared before the cut-off?</li></ul>
+</article>
+<article class="q-card" id="T2-33" data-id="T2-33" data-imp="3" data-diff="H" data-search="T2-33 Kafka across regions: stretch cluster, MirrorMaker 2, cluster linking. How do you handle offset translation and active-active conflicts? What do you actually run between GCP, on-premises and Alibaba Cloud?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-33</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka across regions: stretch cluster, MirrorMaker 2, cluster linking. How do you handle offset translation and active-active conflicts?</p>
+<ul class="q-probes"><li>What do you actually run between GCP, on-premises and Alibaba Cloud?</li></ul>
+</article>
+<article class="q-card" id="T2-34" data-id="T2-34" data-imp="4" data-diff="M" data-search="T2-34 Schema registry and compatibility modes: backward, forward, full. Avro, Protobuf or JSON Schema? Who is allowed to register a breaking schema?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-34</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Schema registry and compatibility modes: backward, forward, full. Avro, Protobuf or JSON Schema?</p>
+<ul class="q-probes"><li>Who is allowed to register a breaking schema?</li></ul>
+</article>
+<article class="q-card" id="T2-35" data-id="T2-35" data-imp="4" data-diff="M" data-search="T2-35 Kafka Connect, a custom consumer, Kafka Streams, Flink or Beam. How do you choose? Who operates it at 3 a.m., and does that change your answer?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-35</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka Connect, a custom consumer, Kafka Streams, Flink or Beam. How do you choose?</p>
+<ul class="q-probes"><li>Who operates it at 3 a.m., and does that change your answer?</li></ul>
+</article>
+<article class="q-card" id="T2-36" data-id="T2-36" data-imp="3" data-diff="M" data-search="T2-36 Kafka as a multi-tenant service: quotas, ACLs, topic naming, ownership. How do you control topic sprawl? How many topics have no identifiable owner?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-36</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka as a multi-tenant service: quotas, ACLs, topic naming, ownership. How do you control topic sprawl?</p>
+<ul class="q-probes"><li>How many topics have no identifiable owner?</li></ul>
+</article>
+<article class="q-card" id="T2-37" data-id="T2-37" data-imp="3" data-diff="M" data-search="T2-37 How do you size a cluster? Which metrics tell you it is unhealthy? How much headroom do you keep, and what triggers adding brokers?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-37</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you size a cluster? Which metrics tell you it is unhealthy?</p>
+<ul class="q-probes"><li>How much headroom do you keep, and what triggers adding brokers?</li></ul>
+</article>
+<article class="q-card" id="T2-38" data-id="T2-38" data-imp="2" data-diff="M" data-search="T2-38 Kafka into ClickHouse: Kafka table engine with a materialised view, a Connect sink or a custom ingester. Which did you choose? How do you avoid duplicates after a retry? What happens on a schema change? What breaks at 3 a.m.?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-38</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka into ClickHouse: Kafka table engine with a materialised view, a Connect sink or a custom ingester. Which did you choose?</p>
+<ul class="q-probes"><li>How do you avoid duplicates after a retry?</li><li>What happens on a schema change?</li><li>What breaks at 3 a.m.?</li></ul>
+</article>
+<article class="q-card" id="T2-39" data-id="T2-39" data-imp="2" data-diff="M" data-search="T2-39 Large messages: what are the options? When do you use claim check? What is your maximum message size, and who may exceed it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-39</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Large messages: what are the options? When do you use claim check?</p>
+<ul class="q-probes"><li>What is your maximum message size, and who may exceed it?</li></ul>
+</article>
+<article class="q-card" id="T2-40" data-id="T2-40" data-imp="3" data-diff="M" data-search="T2-40 When is Kafka the wrong tool — work queues, request-reply, per-message priority or expiry? What do share groups change? What do you use instead in each case?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-40</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When is Kafka the wrong tool — work queues, request-reply, per-message priority or expiry? What do share groups change?</p>
+<ul class="q-probes"><li>What do you use instead in each case?</li></ul>
+</article>
+<article class="q-card" id="T2-41" data-id="T2-41" data-imp="3" data-diff="M" data-search="T2-41 Kafka security: authentication, ACLs, encryption. How do you handle personal data and erasure in an immutable log? How do you rotate credentials for 200 developers&#x27; applications without an outage?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-41</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka security: authentication, ACLs, encryption. How do you handle personal data and erasure in an immutable log?</p>
+<ul class="q-probes"><li>How do you rotate credentials for 200 developers&#x27; applications without an outage?</li></ul>
+</article>
+<article class="q-card" id="T2-42" data-id="T2-42" data-imp="2" data-diff="M" data-search="T2-42 A consumer processes each message in 2 seconds and must keep per-key ordering. How do you scale it? What is the maximum useful parallelism, and what limits it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-42</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A consumer processes each message in 2 seconds and must keep per-key ordering. How do you scale it?</p>
+<ul class="q-probes"><li>What is the maximum useful parallelism, and what limits it?</li></ul>
+</article>
+</section><section class="topic-section" id="solace-messaging">
+<div class="section-header">
+<div><h2>11. Solace &amp; Messaging Comparisons</h2><p class="section-focus">Broker models, Solace-to-Kafka bridging, GCP Pub/Sub comparison, and slow-consumer protection. (4 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-43" data-id="T2-43" data-imp="2" data-diff="M" data-search="T2-43 Solace versus Kafka: broker model, hierarchical topics and wildcards, direct versus guaranteed messaging, queues, replay. Why did Vault use Solace? Would you choose it today? What did Solace do that you missed on Kafka?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-43</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Solace versus Kafka: broker model, hierarchical topics and wildcards, direct versus guaranteed messaging, queues, replay. Why did Vault use Solace? Would you choose it today?</p>
+<ul class="q-probes"><li>What did Solace do that you missed on Kafka?</li></ul>
+</article>
+<article class="q-card" id="T2-44" data-id="T2-44" data-imp="2" data-diff="M" data-search="T2-44 How do you bridge Solace and Kafka, and what happens to ordering and duplicates across the bridge? Who owns the bridge when it drops messages?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-44</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you bridge Solace and Kafka, and what happens to ordering and duplicates across the bridge?</p>
+<ul class="q-probes"><li>Who owns the bridge when it drops messages?</li></ul>
+</article>
+<article class="q-card" id="T2-45" data-id="T2-45" data-imp="4" data-diff="M" data-search="T2-45 On GCP, why run Kafka rather than Pub/Sub? What would make you switch?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-45</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">On GCP, why run Kafka rather than Pub/Sub?</p>
+<ul class="q-probes"><li>What would make you switch?</li></ul>
+</article>
+<article class="q-card" id="T2-46" data-id="T2-46" data-imp="2" data-diff="M" data-search="T2-46 How does each broker handle a slow consumer? Which behaviour is safer for a client-facing feed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-46</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does each broker handle a slow consumer?</p>
+<ul class="q-probes"><li>Which behaviour is safer for a client-facing feed?</li></ul>
+</article>
+</section><section class="topic-section" id="operating-8000">
+<div class="section-header">
+<div><h2>12. Operating 8,000 Pipelines at Scale</h2><p class="section-focus">Idle cleanup, pod consolidation, log reduction, halving incidents, month-end peaks, and build-vs-retire roadmap. (11 questions · 4 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-55" data-id="T2-55" data-imp="5" data-diff="H" data-search="T2-55 How did you identify unused pipelines and idle infrastructure? What was the signal, and how did you avoid switching off a quarterly or year-end job? How many did you switch off, and did any have to be restored?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-55</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How did you identify unused pipelines and idle infrastructure? What was the signal, and how did you avoid switching off a quarterly or year-end job?</p>
+<ul class="q-probes"><li>How many did you switch off, and did any have to be restored?</li></ul>
+</article>
+<article class="q-card" id="T2-56" data-id="T2-56" data-imp="3" data-diff="M" data-search="T2-56 The CV mentions pipeline optimisation and pod consolidation. What changed technically, what did it save and what did you trade away in isolation or scaling granularity? Has it caused an incident since?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-56</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The CV mentions pipeline optimisation and pod consolidation. What changed technically, what did it save and what did you trade away in isolation or scaling granularity?</p>
+<ul class="q-probes"><li>Has it caused an incident since?</li></ul>
+</article>
+<article class="q-card" id="T2-57" data-id="T2-57" data-imp="2" data-diff="M" data-search="T2-57 You cut redundant logging. What did you remove, and how did you make sure you kept audit and forensic capability? Who signed off that the removed logs were not needed for audit?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-57</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You cut redundant logging. What did you remove, and how did you make sure you kept audit and forensic capability?</p>
+<ul class="q-probes"><li>Who signed off that the removed logs were not needed for audit?</li></ul>
+</article>
+<article class="q-card" id="T2-58" data-id="T2-58" data-imp="5" data-diff="H" data-search="T2-58 Unity incidents halved. Give me the Pareto of causes. Which classes did you eliminate and what is left? How do you prevent tenant-caused incidents on a shared platform? What change control did you tighten, and did it slow delivery?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-58</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Unity incidents halved. Give me the Pareto of causes. Which classes did you eliminate and what is left?</p>
+<ul class="q-probes"><li>How do you prevent tenant-caused incidents on a shared platform?</li><li>What change control did you tighten, and did it slow delivery?</li></ul>
+</article>
+<article class="q-card" id="T2-59" data-id="T2-59" data-imp="3" data-diff="M" data-search="T2-59 How do you plan capacity for month-end, quarter-end and corporate-action season? What was your worst peak, and how close to the limit were you?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-59</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you plan capacity for month-end, quarter-end and corporate-action season?</p>
+<ul class="q-probes"><li>What was your worst peak, and how close to the limit were you?</li></ul>
+</article>
+<article class="q-card" id="T2-60" data-id="T2-60" data-imp="3" data-diff="M" data-search="T2-60 Pipelines are defined by configuration. How do you validate them before deployment so a tenant cannot ship something that hurts the platform? What is the worst thing a tenant has deployed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-60</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Pipelines are defined by configuration. How do you validate them before deployment so a tenant cannot ship something that hurts the platform?</p>
+<ul class="q-probes"><li>What is the worst thing a tenant has deployed?</li></ul>
+</article>
+<article class="q-card" id="T2-61" data-id="T2-61" data-imp="5" data-diff="H" data-search="T2-61 With a clean sheet, would you build Unity again or assemble it from Flink, Beam, Airflow, Dagster, Temporal or Kafka Connect — or buy a commercial integration product? What is the case for retiring Unity?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-61</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">With a clean sheet, would you build Unity again or assemble it from Flink, Beam, Airflow, Dagster, Temporal or Kafka Connect — or buy a commercial integration product?</p>
+<ul class="q-probes"><li>What is the case for retiring Unity?</li></ul>
+</article>
+<article class="q-card" id="T2-62" data-id="T2-62" data-imp="5" data-diff="H" data-search="T2-62 What are the themes of the five-year roadmap, and what do you plan to retire? Which parts depend on funding you do not yet have?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-62</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are the themes of the five-year roadmap, and what do you plan to retire?</p>
+<ul class="q-probes"><li>Which parts depend on funding you do not yet have?</li></ul>
+</article>
+<article class="q-card" id="T2-63" data-id="T2-63" data-imp="4" data-diff="M" data-search="T2-63 What does AI change in an integration platform — pipeline generation, field mapping, self-healing? What have you actually tried? What stopped it going to production?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-63</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does AI change in an integration platform — pipeline generation, field mapping, self-healing? What have you actually tried?</p>
+<ul class="q-probes"><li>What stopped it going to production?</li></ul>
+</article>
+<article class="q-card" id="T2-64" data-id="T2-64" data-imp="4" data-diff="M" data-search="T2-64 How do you test a platform change against 8,000 pipelines you did not write? How representative is your regression set?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-64</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you test a platform change against 8,000 pipelines you did not write?</p>
+<ul class="q-probes"><li>How representative is your regression set?</li></ul>
+</article>
+<article class="q-card" id="T2-65" data-id="T2-65" data-imp="2" data-diff="M" data-search="T2-65 How do you find the owner of a pipeline whose team was reorganised two years ago? What is your policy for a pipeline with no owner?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-65</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you find the owner of a pipeline whose team was reorganised two years ago?</p>
+<ul class="q-probes"><li>What is your policy for a pipeline with no owner?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="01-leadership-strategy.html">← 01 Leadership</a>
+    <a class="pager-link" href="03-data-platforms.html">Next: 03 Data →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

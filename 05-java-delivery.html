@@ -1,1 +1,2179 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Engineering Craft and Delivery</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>05 · Engineering Craft and Delivery</h1><p>Java, Spring, SQL, frontend, Python, CI/CD, testing, and migration.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="06-ai-security.html">Next: AI & security →</a></nav><section><h2>Study map</h2><ul><li>Java equality, immutability, generics, collections, concurrency, JVM, GC, profiling, and JDK upgrades.</li><li>Spring Boot dependency injection, transactions, async, security, Kafka listeners, Hibernate, and migrations.</li><li>SQL temporal queries, running balances, reconciliation, deduplication, and safe bulk operations.</li><li>React/TypeScript state, effects, authentication, accessibility, and large grids.</li><li>Python data processing, CI/CD, DORA metrics, testing, supply chain, and legacy retirement.</li></ul></section><div class="card"><h3>CV anchor</h3><p>You built Java and Apache Beam shared services, REAP in Java/React, and reduced release cycles from 3–4 days to 30 minutes through automated end-to-end testing and change-linked CI/CD.</p></div><div class="card"><div class="question">How do you balance hands-on depth with leadership?</div><div class="answer">I stay close enough to architecture, code, production evidence, and technical decisions to challenge assumptions. I do not become the bottleneck. I create standards, delegate implementation, review the hardest decisions, and measure whether the system and team can operate without me.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Implement an idempotent consumer and bounded executor.</li><li>Diagnose an N+1 query, deadlock, memory leak, and broken migration.</li><li>Design a release pipeline with test, security, promotion, and rollback evidence.</li></ul></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>05 · Engineering Craft, Coding &amp; Delivery — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>05 · Engineering Craft, Coding &amp; Delivery</h1>
+  <p>Core Java, concurrency, JVM/GC, Spring Boot, persistence, testing, code-reading puzzles, live coding, React/TS, Python, SQL, CI/CD, standards, and legacy retirement.</p>
+  <div class="header-stats">
+    <span class="stat-pill">16 sections</span>
+    <span class="stat-pill">148 questions</span>
+    <span class="stat-pill">2 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html">01 Leadership</a><a href="02-architecture-messaging.html">02 Architecture</a><a href="03-data-platforms.html">03 Data</a><a href="04-cloud-resilience.html">04 Cloud &amp; SRE</a><a href="05-java-delivery.html" class="active">05 Engineering</a><a href="06-ai-security.html">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Built Java &amp; Apache Beam shared services, REAP in Java/React; cut Vault release cycles from 3–4 days to 30 minutes via automated E2E testing &amp; change-linked CI/CD; established TDD across a department; chair engineering standards across ~300 engineers.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#core-java"><div><div class="map-item-title">1. Core Java</div><div class="map-item-desc">Equality contracts, true immutability, strings, generics, exceptions, BigDecimal for money, dates/time zones, and value types.</div></div><div class="map-item-meta"><span>10 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#collections-streams"><div><div class="map-item-title">2. Collections &amp; Streams</div><div class="map-item-desc">HashMap &amp; ConcurrentHashMap internals, collection selection, 50M-position memory footprint, and stream trade-offs.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#concurrency"><div><div class="map-item-title">3. Concurrency</div><div class="map-item-desc">JMM happens-before, thread pools, CompletableFuture, locks, virtual threads, structured concurrency, and per-key ordered parallel processing.</div></div><div class="map-item-meta"><span>12 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#jvm-gc-perf"><div><div class="map-item-title">4. JVM, Garbage Collection &amp; Performance</div><div class="map-item-desc">Memory areas, G1/ZGC/Shenandoah, non-GC pauses, 60 GB heap dumps, container OOM kills, JFR profiling, P&amp;L vector memory layout, and estate-wide JDK upgrades.</div></div><div class="map-item-meta"><span>10 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#modern-java"><div><div class="map-item-title">5. Modern Java</div><div class="map-item-desc">Records, sealed interfaces, pattern matching, LTS adoption across platforms, Optional discipline, and Java 21–25 features.</div></div><div class="map-item-meta"><span>4 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#spring-boot"><div><div class="map-item-title">6. Spring Boot</div><div class="map-item-desc">DI, platform starters, AOP proxy pitfalls, @Transactional + Kafka, MVC vs WebFlux vs virtual threads, security, resilience wrappers, and estate-wide upgrades.</div></div><div class="map-item-meta"><span>11 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#persistence"><div><div class="map-item-title">7. Persistence &amp; Migrations</div><div class="map-item-desc">Hibernate traps vs plain JDBC, optimistic vs pessimistic locking, isolation anomalies, 100M-row Java loads, and backward-compatible Flyway/Liquibase migrations.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#testing-quality"><div><div class="map-item-title">8. Testing &amp; Code Quality</div><div class="map-item-desc">Test pyramid, TDD across a department, testing concurrency, Testcontainers vs H2, preventing coverage gaming, PR standards, and removing over-abstractions.</div></div><div class="map-item-meta"><span>7 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#code-puzzles"><div><div class="map-item-title">9. Code-Reading Puzzles</div><div class="map-item-desc">For each snippet: explain what happens, why it breaks, and how to fix it cleanly.</div></div><div class="map-item-meta"><span>17 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#live-coding"><div><div class="map-item-title">10. Live Coding Exercises (30–45 min)</div><div class="map-item-desc">Talk through time/space complexity, edge cases, concurrency, and tests. Every exercise includes an escalation probe.</div></div><div class="map-item-meta"><span>18 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#react-ts"><div><div class="map-item-title">11. React &amp; TypeScript</div><div class="map-item-desc">REAP frontend architecture, hooks/cleanup, 100k-row grids, PKCE auth, strict types, and React/TS bug puzzles.</div></div><div class="map-item-meta"><span>10 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#python"><div><div class="map-item-title">12. Python</div><div class="map-item-desc">Where Python fits vs Java, GIL/asyncio/multiprocessing, and out-of-memory dataframes (Polars/Arrow).</div></div><div class="map-item-meta"><span>3 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#sql-coding"><div><div class="map-item-title">13. SQL Coding</div><div class="map-item-desc">Assume tables: positions(account_id, isin, business_date, quantity, updated_ts) with multiple versions/day, cash_movements(account_id, ccy, value_date, amount), and calendar(business_date, is_business_day).</div></div><div class="map-item-meta"><span>9 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#cicd-release"><div><div class="map-item-title">14. CI/CD &amp; Release Engineering</div><div class="map-item-desc">Vault 30-minute releases, DORA metrics, supply-chain security, GitOps, and compliant continuous delivery.</div></div><div class="map-item-meta"><span>12 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#testing-standards"><div><div class="map-item-title">15. Testing &amp; Engineering Standards at Scale</div><div class="map-item-desc">Release gates, E2E flake prevention, rolling out standards to 300 engineers, measuring productivity honestly, and inner source.</div></div><div class="map-item-meta"><span>8 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#legacy-retirement"><div><div class="map-item-title">16. Legacy Retirement &amp; Migration</div><div class="map-item-desc">Retiring two legacy platforms, discovering hidden consumers, finishing the last 10%, and realising real budget savings.</div></div><div class="map-item-meta"><span>7 questions</span><span>1 must-know</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (148)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (2)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (16)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 148 of 148 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 148</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="core-java">
+<div class="section-header">
+<div><h2>1. Core Java</h2><p class="section-focus">Equality contracts, true immutability, strings, generics, exceptions, BigDecimal for money, dates/time zones, and value types. (10 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-01" data-id="T5-01" data-imp="2" data-diff="L" data-search="T5-01 State the equals and hashCode contract. What breaks when it is violated? What do records give you? Two objects are equal but have different hash codes. What does a HashSet do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-01</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">State the equals and hashCode contract. What breaks when it is violated? What do records give you?</p>
+<ul class="q-probes"><li>Two objects are equal but have different hash codes. What does a HashSet do?</li></ul>
+</article>
+<article class="q-card" id="T5-02" data-id="T5-02" data-imp="2" data-diff="L" data-search="T5-02 How do you make a class truly immutable? Why does that matter for concurrency? A record holds a List. Is it immutable?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-02</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you make a class truly immutable? Why does that matter for concurrency?</p>
+<ul class="q-probes"><li>A record holds a List. Is it immutable?</li></ul>
+</article>
+<article class="q-card" id="T5-03" data-id="T5-03" data-imp="1" data-diff="L" data-search="T5-03 String immutability, the string pool, == versus equals, StringBuilder. Why should you not hold a password in a String?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-03</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">String immutability, the string pool, == versus equals, StringBuilder.</p>
+<ul class="q-probes"><li>Why should you not hold a password in a String?</li></ul>
+</article>
+<article class="q-card" id="T5-04" data-id="T5-04" data-imp="1" data-diff="M" data-search="T5-04 Generics: type erasure, bounded wildcards and producer-extends-consumer-super (PECS). Why can you not write new T[]? What is heap pollution?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-04</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Generics: type erasure, bounded wildcards and producer-extends-consumer-super (PECS). Why can you not write new T[]?</p>
+<ul class="q-probes"><li>What is heap pollution?</li></ul>
+</article>
+<article class="q-card" id="T5-05" data-id="T5-05" data-imp="2" data-diff="M" data-search="T5-05 Checked versus unchecked exceptions. How do you handle exceptions inside streams and CompletableFuture chains? What do you do with InterruptedException?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-05</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Checked versus unchecked exceptions. How do you handle exceptions inside streams and CompletableFuture chains?</p>
+<ul class="q-probes"><li>What do you do with InterruptedException?</li></ul>
+</article>
+<article class="q-card" id="T5-06" data-id="T5-06" data-imp="3" data-diff="M" data-search="T5-06 BigDecimal versus double for money and quantities. When is double acceptable — for example in P&amp;L vectors? Which rounding mode, and where do you round?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-06</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">BigDecimal versus double for money and quantities. When is double acceptable — for example in P&amp;L vectors?</p>
+<ul class="q-probes"><li>Which rounding mode, and where do you round?</li></ul>
+</article>
+<article class="q-card" id="T5-07" data-id="T5-07" data-imp="2" data-diff="M" data-search="T5-07 Default methods, sealed interfaces, functional interfaces. Composition versus inheritance. When would you seal a hierarchy rather than use an enum?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-07</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Default methods, sealed interfaces, functional interfaces. Composition versus inheritance.</p>
+<ul class="q-probes"><li>When would you seal a hierarchy rather than use an enum?</li></ul>
+</article>
+<article class="q-card" id="T5-08" data-id="T5-08" data-imp="2" data-diff="M" data-search="T5-08 What is wrong with Java serialisation? What do you use instead, and what are the risks of polymorphic JSON deserialisation? How do you evolve a message schema without breaking old readers?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-08</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is wrong with Java serialisation? What do you use instead, and what are the risks of polymorphic JSON deserialisation?</p>
+<ul class="q-probes"><li>How do you evolve a message schema without breaking old readers?</li></ul>
+</article>
+<article class="q-card" id="T5-09" data-id="T5-09" data-imp="2" data-diff="M" data-search="T5-09 Instant, LocalDate, ZonedDateTime. How do you model business date versus timestamp across regions? Describe a daylight-saving bug you have seen. A trade is booked at 23:30 in New York. Which business date is it in Hong Kong?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-09</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Instant, LocalDate, ZonedDateTime. How do you model business date versus timestamp across regions? Describe a daylight-saving bug you have seen.</p>
+<ul class="q-probes"><li>A trade is booked at 23:30 in New York. Which business date is it in Hong Kong?</li></ul>
+</article>
+<article class="q-card" id="T5-10" data-id="T5-10" data-imp="2" data-diff="M" data-search="T5-10 How do you design a value type for money: currency, scale, arithmetic, equality? How do you stop someone adding dollars to euros?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-10</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you design a value type for money: currency, scale, arithmetic, equality?</p>
+<ul class="q-probes"><li>How do you stop someone adding dollars to euros?</li></ul>
+</article>
+</section><section class="topic-section" id="collections-streams">
+<div class="section-header">
+<div><h2>2. Collections &amp; Streams</h2><p class="section-focus">HashMap &amp; ConcurrentHashMap internals, collection selection, 50M-position memory footprint, and stream trade-offs. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-11" data-id="T5-11" data-imp="2" data-diff="L" data-search="T5-11 HashMap internals: buckets, load factor, resize, treeification. What does a poor hashCode do to it? What happens when many keys collide in one bucket?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-11</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">HashMap internals: buckets, load factor, resize, treeification. What does a poor hashCode do to it?</p>
+<ul class="q-probes"><li>What happens when many keys collide in one bucket?</li></ul>
+</article>
+<article class="q-card" id="T5-12" data-id="T5-12" data-imp="2" data-diff="M" data-search="T5-12 ConcurrentHashMap internals: CAS, per-bin locking, atomicity of compute and merge, weakly consistent iterators. Why does it reject null keys and values?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-12</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">ConcurrentHashMap internals: CAS, per-bin locking, atomicity of compute and merge, weakly consistent iterators.</p>
+<ul class="q-probes"><li>Why does it reject null keys and values?</li></ul>
+</article>
+<article class="q-card" id="T5-13" data-id="T5-13" data-imp="1" data-diff="L" data-search="T5-13 ArrayList, LinkedList, ArrayDeque, TreeMap, PriorityQueue, LinkedHashMap. When do you pick each? When is LinkedList ever the right choice?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-13</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">ArrayList, LinkedList, ArrayDeque, TreeMap, PriorityQueue, LinkedHashMap. When do you pick each?</p>
+<ul class="q-probes"><li>When is LinkedList ever the right choice?</li></ul>
+</article>
+<article class="q-card" id="T5-14" data-id="T5-14" data-imp="2" data-diff="M" data-search="T5-14 You must hold 50 million positions in memory. How do you estimate the footprint and reduce it? What does an empty object cost? A boxed Double?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-14</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You must hold 50 million positions in memory. How do you estimate the footprint and reduce it?</p>
+<ul class="q-probes"><li>What does an empty object cost? A boxed Double?</li></ul>
+</article>
+<article class="q-card" id="T5-15" data-id="T5-15" data-imp="2" data-diff="M" data-search="T5-15 Streams: laziness, stateful operations, collectors such as groupingBy and teeing. When is a loop better? When do parallel streams help and when do they hurt?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-15</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Streams: laziness, stateful operations, collectors such as groupingBy and teeing. When is a loop better?</p>
+<ul class="q-probes"><li>When do parallel streams help and when do they hurt?</li></ul>
+</article>
+</section><section class="topic-section" id="concurrency">
+<div class="section-header">
+<div><h2>3. Concurrency</h2><p class="section-focus">JMM happens-before, thread pools, CompletableFuture, locks, virtual threads, structured concurrency, and per-key ordered parallel processing. (12 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-16" data-id="T5-16" data-imp="2" data-diff="L" data-search="T5-16 synchronized versus ReentrantLock, volatile, atomics. When do you use each? When is volatile enough on its own?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-16</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">synchronized versus ReentrantLock, volatile, atomics. When do you use each?</p>
+<ul class="q-probes"><li>When is volatile enough on its own?</li></ul>
+</article>
+<article class="q-card" id="T5-17" data-id="T5-17" data-imp="2" data-diff="M" data-search="T5-17 The Java Memory Model: happens-before, visibility, safe publication, final field semantics. Show an example of unsafe publication.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-17</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The Java Memory Model: happens-before, visibility, safe publication, final field semantics.</p>
+<ul class="q-probes"><li>Show an example of unsafe publication.</li></ul>
+</article>
+<article class="q-card" id="T5-18" data-id="T5-18" data-imp="3" data-diff="M" data-search="T5-18 Thread-pool sizing for CPU-bound versus IO-bound work. Queue types and rejection policies. Why is the common pool dangerous? The queue is unbounded and the downstream slows. What happens?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-18</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Thread-pool sizing for CPU-bound versus IO-bound work. Queue types and rejection policies. Why is the common pool dangerous?</p>
+<ul class="q-probes"><li>The queue is unbounded and the downstream slows. What happens?</li></ul>
+</article>
+<article class="q-card" id="T5-19" data-id="T5-19" data-imp="2" data-diff="M" data-search="T5-19 CompletableFuture: composition, error handling, timeouts. On which thread does each stage run? How do you cancel work that is already running?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-19</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CompletableFuture: composition, error handling, timeouts. On which thread does each stage run?</p>
+<ul class="q-probes"><li>How do you cancel work that is already running?</li></ul>
+</article>
+<article class="q-card" id="T5-20" data-id="T5-20" data-imp="1" data-diff="M" data-search="T5-20 ReadWriteLock, StampedLock, lock striping, LongAdder versus AtomicLong, false sharing. How would you detect false sharing?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-20</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">ReadWriteLock, StampedLock, lock striping, LongAdder versus AtomicLong, false sharing.</p>
+<ul class="q-probes"><li>How would you detect false sharing?</li></ul>
+</article>
+<article class="q-card" id="T5-21" data-id="T5-21" data-imp="3" data-diff="M" data-search="T5-21 Deadlock, livelock, starvation. How do you detect each in production and prevent them by design? Talk me through reading a thread dump. What do you look for first?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-21</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Deadlock, livelock, starvation. How do you detect each in production and prevent them by design?</p>
+<ul class="q-probes"><li>Talk me through reading a thread dump. What do you look for first?</li></ul>
+</article>
+<article class="q-card" id="T5-22" data-id="T5-22" data-imp="1" data-diff="L" data-search="T5-22 CountDownLatch, CyclicBarrier, Semaphore, Phaser, the BlockingQueue implementations. Which would you use to cap concurrent database calls at ten?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-22</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CountDownLatch, CyclicBarrier, Semaphore, Phaser, the BlockingQueue implementations.</p>
+<ul class="q-probes"><li>Which would you use to cap concurrent database calls at ten?</li></ul>
+</article>
+<article class="q-card" id="T5-23" data-id="T5-23" data-imp="3" data-diff="H" data-search="T5-23 Virtual threads: how do they work, what is pinning, why should you not pool them, and when should you not use them? What becomes the bottleneck once threads are cheap? What changed for synchronized in recent JDKs (JEP 491 / Java 24)?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-23</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Virtual threads: how do they work, what is pinning, why should you not pool them, and when should you not use them?</p>
+<ul class="q-probes"><li>What becomes the bottleneck once threads are cheap?</li><li>What changed for synchronized in recent JDKs (JEP 491 / Java 24)?</li></ul>
+</article>
+<article class="q-card" id="T5-24" data-id="T5-24" data-imp="1" data-diff="H" data-search="T5-24 Structured concurrency and scoped values. What problems do they solve? Rewrite a fan-out to three services with one of them. One of the three calls fails. What happens to the other two?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-24</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Structured concurrency and scoped values. What problems do they solve? Rewrite a fan-out to three services with one of them.</p>
+<ul class="q-probes"><li>One of the three calls fails. What happens to the other two?</li></ul>
+</article>
+<article class="q-card" id="T5-25" data-id="T5-25" data-imp="1" data-diff="M" data-search="T5-25 Compare-and-swap, the ABA problem. When is lock-free slower than a lock? How does a stamped reference deal with ABA?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-25</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Compare-and-swap, the ABA problem. When is lock-free slower than a lock?</p>
+<ul class="q-probes"><li>How does a stamped reference deal with ABA?</li></ul>
+</article>
+<article class="q-card" id="T5-26" data-id="T5-26" data-imp="2" data-diff="M" data-search="T5-26 Design a thread-safe loading cache with expiry where concurrent requests for the same key trigger one load. The load fails. What do the waiting callers get?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-26</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a thread-safe loading cache with expiry where concurrent requests for the same key trigger one load.</p>
+<ul class="q-probes"><li>The load fails. What do the waiting callers get?</li></ul>
+</article>
+<article class="q-card" id="T5-27" data-id="T5-27" data-imp="3" data-diff="M" data-search="T5-27 How do you process messages in parallel while preserving order per key? What happens to ordering when you resize the worker pool?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-27</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you process messages in parallel while preserving order per key?</p>
+<ul class="q-probes"><li>What happens to ordering when you resize the worker pool?</li></ul>
+</article>
+</section><section class="topic-section" id="jvm-gc-perf">
+<div class="section-header">
+<div><h2>4. JVM, Garbage Collection &amp; Performance</h2><p class="section-focus">Memory areas, G1/ZGC/Shenandoah, non-GC pauses, 60 GB heap dumps, container OOM kills, JFR profiling, P&amp;L vector memory layout, and estate-wide JDK upgrades. (10 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-28" data-id="T5-28" data-imp="2" data-diff="L" data-search="T5-28 JVM memory areas: heap, metaspace, thread stacks, direct buffers, code cache. Which of those is not limited by -Xmx?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-28</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">JVM memory areas: heap, metaspace, thread stacks, direct buffers, code cache.</p>
+<ul class="q-probes"><li>Which of those is not limited by -Xmx?</li></ul>
+</article>
+<article class="q-card" id="T5-29" data-id="T5-29" data-imp="2" data-diff="M" data-search="T5-29 G1, ZGC, Shenandoah, Parallel. Which for a 64 GB batch worker, and which for a low-latency API? What do you trade for very low pause times?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-29</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">G1, ZGC, Shenandoah, Parallel. Which for a 64 GB batch worker, and which for a low-latency API?</p>
+<ul class="q-probes"><li>What do you trade for very low pause times?</li></ul>
+</article>
+<article class="q-card" id="T5-30" data-id="T5-30" data-imp="3" data-diff="M" data-search="T5-30 A service pauses for five seconds every few minutes. What are your steps? The GC log shows nothing unusual. Now what?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-30</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A service pauses for five seconds every few minutes. What are your steps?</p>
+<ul class="q-probes"><li>The GC log shows nothing unusual. Now what?</li></ul>
+</article>
+<article class="q-card" id="T5-31" data-id="T5-31" data-imp="3" data-diff="M" data-search="T5-31 Diagnose a memory leak from a heap dump. What are the usual culprits? The heap dump is 60 GB. How do you analyse it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-31</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Diagnose a memory leak from a heap dump. What are the usual culprits?</p>
+<ul class="q-probes"><li>The heap dump is 60 GB. How do you analyse it?</li></ul>
+</article>
+<article class="q-card" id="T5-32" data-id="T5-32" data-imp="2" data-diff="M" data-search="T5-32 The different OutOfMemoryError types. How does a Java OOM differ from a container being OOM-killed? How do you get a heap dump from a pod that has already been killed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-32</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The different OutOfMemoryError types. How does a Java OOM differ from a container being OOM-killed?</p>
+<ul class="q-probes"><li>How do you get a heap dump from a pod that has already been killed?</li></ul>
+</article>
+<article class="q-card" id="T5-33" data-id="T5-33" data-imp="1" data-diff="M" data-search="T5-33 JIT compilation: tiering, inlining, escape analysis, deoptimisation. What does warm-up mean for benchmarks and rolling deployments? Why is the first request after a deployment slow, and what do you do about it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-33</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">JIT compilation: tiering, inlining, escape analysis, deoptimisation. What does warm-up mean for benchmarks and rolling deployments?</p>
+<ul class="q-probes"><li>Why is the first request after a deployment slow, and what do you do about it?</li></ul>
+</article>
+<article class="q-card" id="T5-34" data-id="T5-34" data-imp="4" data-diff="M" data-search="T5-34 JDK upgrades break things. How do you move an estate owned by 300 engineers from one LTS to the next? Which upgrade hurt most, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-34</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">JDK upgrades break things. How do you move an estate owned by 300 engineers from one LTS to the next?</p>
+<ul class="q-probes"><li>Which upgrade hurt most, and why?</li></ul>
+</article>
+<article class="q-card" id="T5-35" data-id="T5-35" data-imp="3" data-diff="M" data-search="T5-35 Profiling in production: Flight Recorder, sampling profilers, flame graphs. What do you look for? What is the overhead, and would you leave it on permanently?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-35</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Profiling in production: Flight Recorder, sampling profilers, flame graphs. What do you look for?</p>
+<ul class="q-probes"><li>What is the overhead, and would you leave it on permanently?</li></ul>
+</article>
+<article class="q-card" id="T5-36" data-id="T5-36" data-imp="2" data-diff="H" data-search="T5-36 P&amp;L vectors: several hundred doubles per position, millions of positions. Design the memory layout and processing for speed. Cover boxing, object headers, off-heap memory, and the Vector API.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-36</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">P&amp;L vectors: several hundred doubles per position, millions of positions. Design the memory layout and processing for speed.</p>
+<ul class="q-probes"><li>Cover boxing, object headers, off-heap memory, and the Vector API.</li></ul>
+</article>
+<article class="q-card" id="T5-37" data-id="T5-37" data-imp="1" data-diff="M" data-search="T5-37 How do you write a trustworthy microbenchmark? What does the JIT do to a naïve benchmark loop?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-37</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you write a trustworthy microbenchmark?</p>
+<ul class="q-probes"><li>What does the JIT do to a naïve benchmark loop?</li></ul>
+</article>
+</section><section class="topic-section" id="modern-java">
+<div class="section-header">
+<div><h2>5. Modern Java</h2><p class="section-focus">Records, sealed interfaces, pattern matching, LTS adoption across platforms, Optional discipline, and Java 21–25 features. (4 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-38" data-id="T5-38" data-imp="2" data-diff="L" data-search="T5-38 Model trade lifecycle events (new, amend, cancel) with records, sealed interfaces and pattern matching. What does the compiler tell you when someone adds a fourth event type?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-38</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Model trade lifecycle events (new, amend, cancel) with records, sealed interfaces and pattern matching.</p>
+<ul class="q-probes"><li>What does the compiler tell you when someone adds a fourth event type?</li></ul>
+</article>
+<article class="q-card" id="T5-39" data-id="T5-39" data-imp="3" data-diff="M" data-search="T5-39 Which features from Java 17, 21 and 25 do you use in production? Which LTS are your platforms on, and why not newer? What is stopping you upgrading?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-39</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Which features from Java 17, 21 and 25 do you use in production? Which LTS are your platforms on, and why not newer?</p>
+<ul class="q-probes"><li>What is stopping you upgrading?</li></ul>
+</article>
+<article class="q-card" id="T5-40" data-id="T5-40" data-imp="1" data-diff="L" data-search="T5-40 Optional: correct use and anti-patterns. Optional as a field or a parameter — why not?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-40</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Optional: correct use and anti-patterns.</p>
+<ul class="q-probes"><li>Optional as a field or a parameter — why not?</li></ul>
+</article>
+<article class="q-card" id="T5-41" data-id="T5-41" data-imp="1" data-diff="M" data-search="T5-41 Stream gatherers, sequenced collections, switch expressions, var. Where do they improve code and where do they hurt readability? Show a line where var makes the code worse.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-41</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Stream gatherers, sequenced collections, switch expressions, var. Where do they improve code and where do they hurt readability?</p>
+<ul class="q-probes"><li>Show a line where var makes the code worse.</li></ul>
+</article>
+</section><section class="topic-section" id="spring-boot">
+<div class="section-header">
+<div><h2>6. Spring Boot</h2><p class="section-focus">DI, platform starters, AOP proxy pitfalls, @Transactional + Kafka, MVC vs WebFlux vs virtual threads, security, resilience wrappers, and estate-wide upgrades. (11 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-42" data-id="T5-42" data-imp="2" data-diff="L" data-search="T5-42 Dependency injection, bean scopes, lifecycle. Constructor versus field injection. What happens with a circular dependency?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-42</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Dependency injection, bean scopes, lifecycle. Constructor versus field injection.</p>
+<ul class="q-probes"><li>What happens with a circular dependency?</li></ul>
+</article>
+<article class="q-card" id="T5-43" data-id="T5-43" data-imp="2" data-diff="M" data-search="T5-43 How does auto-configuration work? How would you write a starter that enforces platform defaults — as CFS presumably does? How does a team override your default, and should they be able to?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-43</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does auto-configuration work? How would you write a starter that enforces platform defaults — as CFS presumably does?</p>
+<ul class="q-probes"><li>How does a team override your default, and should they be able to?</li></ul>
+</article>
+<article class="q-card" id="T5-44" data-id="T5-44" data-imp="2" data-diff="M" data-search="T5-44 Proxies: JDK versus CGLIB. What are the pitfalls of @Transactional, @Async and @Cacheable? How do you call a transactional method on the same bean correctly?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-44</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Proxies: JDK versus CGLIB. What are the pitfalls of @Transactional, @Async and @Cacheable?</p>
+<ul class="q-probes"><li>How do you call a transactional method on the same bean correctly?</li></ul>
+</article>
+<article class="q-card" id="T5-45" data-id="T5-45" data-imp="3" data-diff="M" data-search="T5-45 @Transactional: propagation, isolation, rollback rules. You must update the database and publish to Kafka. There is no XA. What do you do? The message is published and then the commit fails. What now?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-45</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">@Transactional: propagation, isolation, rollback rules. You must update the database and publish to Kafka. There is no XA. What do you do?</p>
+<ul class="q-probes"><li>The message is published and then the commit fails. What now?</li></ul>
+</article>
+<article class="q-card" id="T5-46" data-id="T5-46" data-imp="2" data-diff="M" data-search="T5-46 Spring MVC, WebFlux or virtual threads for an IO-heavy API today? What do you lose by leaving the reactive stack?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-46</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Spring MVC, WebFlux or virtual threads for an IO-heavy API today?</p>
+<ul class="q-probes"><li>What do you lose by leaving the reactive stack?</li></ul>
+</article>
+<article class="q-card" id="T5-47" data-id="T5-47" data-imp="2" data-diff="M" data-search="T5-47 Spring Security for a React front end and a resource server: OAuth2, JWT validation, method security, CSRF, CORS. Where do you keep the token in the browser?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-47</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Spring Security for a React front end and a resource server: OAuth2, JWT validation, method security, CSRF, CORS.</p>
+<ul class="q-probes"><li>Where do you keep the token in the browser?</li></ul>
+</article>
+<article class="q-card" id="T5-48" data-id="T5-48" data-imp="2" data-diff="M" data-search="T5-48 Actuator, Micrometer, health groups mapped to Kubernetes probes, graceful shutdown. What happens to in-flight requests when the pod receives SIGTERM?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-48</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Actuator, Micrometer, health groups mapped to Kubernetes probes, graceful shutdown.</p>
+<ul class="q-probes"><li>What happens to in-flight requests when the pod receives SIGTERM?</li></ul>
+</article>
+<article class="q-card" id="T5-49" data-id="T5-49" data-imp="1" data-diff="M" data-search="T5-49 Start-up time and footprint: lazy initialisation, ahead-of-time processing, native images, class-data sharing. Why does it matter on Kubernetes? What breaks under a native image?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-49</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Start-up time and footprint: lazy initialisation, ahead-of-time processing, native images, class-data sharing. Why does it matter on Kubernetes?</p>
+<ul class="q-probes"><li>What breaks under a native image?</li></ul>
+</article>
+<article class="q-card" id="T5-50" data-id="T5-50" data-imp="3" data-diff="M" data-search="T5-50 How do you manage a major Spring Boot upgrade across a hosting platform? How long did the last one take across the estate?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-50</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you manage a major Spring Boot upgrade across a hosting platform?</p>
+<ul class="q-probes"><li>How long did the last one take across the estate?</li></ul>
+</article>
+<article class="q-card" id="T5-51" data-id="T5-51" data-imp="2" data-diff="M" data-search="T5-51 Configure a circuit breaker, retry, bulkhead and time limiter together. In which order do they wrap the call? Retry inside or outside the circuit breaker — and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-51</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Configure a circuit breaker, retry, bulkhead and time limiter together. In which order do they wrap the call?</p>
+<ul class="q-probes"><li>Retry inside or outside the circuit breaker — and why?</li></ul>
+</article>
+<article class="q-card" id="T5-52" data-id="T5-52" data-imp="2" data-diff="M" data-search="T5-52 Spring Kafka: listener concurrency, acknowledgement modes, error handlers, dead-letter and retry topics. A poison message blocks a partition. What does your configuration do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-52</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Spring Kafka: listener concurrency, acknowledgement modes, error handlers, dead-letter and retry topics.</p>
+<ul class="q-probes"><li>A poison message blocks a partition. What does your configuration do?</li></ul>
+</article>
+</section><section class="topic-section" id="persistence">
+<div class="section-header">
+<div><h2>7. Persistence &amp; Migrations</h2><p class="section-focus">Hibernate traps vs plain JDBC, optimistic vs pessimistic locking, isolation anomalies, 100M-row Java loads, and backward-compatible Flyway/Liquibase migrations. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-53" data-id="T5-53" data-imp="2" data-diff="M" data-search="T5-53 Hibernate: N+1, lazy loading, the persistence context, dirty checking, batch inserts. When do you drop to plain JDBC? How do you spot N+1 before production?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-53</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Hibernate: N+1, lazy loading, the persistence context, dirty checking, batch inserts. When do you drop to plain JDBC?</p>
+<ul class="q-probes"><li>How do you spot N+1 before production?</li></ul>
+</article>
+<article class="q-card" id="T5-54" data-id="T5-54" data-imp="2" data-diff="M" data-search="T5-54 Optimistic versus pessimistic locking. Show a lost update on a position and how @Version prevents it. When is pessimistic locking the better choice?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-54</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Optimistic versus pessimistic locking. Show a lost update on a position and how @Version prevents it.</p>
+<ul class="q-probes"><li>When is pessimistic locking the better choice?</li></ul>
+</article>
+<article class="q-card" id="T5-55" data-id="T5-55" data-imp="2" data-diff="M" data-search="T5-55 Isolation levels and their anomalies. What is the default in Oracle and in Postgres? Give an example of a phantom read distorting a report.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-55</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Isolation levels and their anomalies. What is the default in Oracle and in Postgres?</p>
+<ul class="q-probes"><li>Give an example of a phantom read distorting a report.</li></ul>
+</article>
+<article class="q-card" id="T5-56" data-id="T5-56" data-imp="2" data-diff="M" data-search="T5-56 Load 100 million rows from Java. Cover batching, fetch size, streaming and memory. How do you make it restartable half-way through?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-56</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Load 100 million rows from Java. Cover batching, fetch size, streaming and memory.</p>
+<ul class="q-probes"><li>How do you make it restartable half-way through?</li></ul>
+</article>
+<article class="q-card" id="T5-57" data-id="T5-57" data-imp="2" data-diff="M" data-search="T5-57 Schema migrations in CI/CD with Flyway or Liquibase. How do you keep changes backward compatible? A migration fails half-way in production. What state are you in?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-57</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Schema migrations in CI/CD with Flyway or Liquibase. How do you keep changes backward compatible?</p>
+<ul class="q-probes"><li>A migration fails half-way in production. What state are you in?</li></ul>
+</article>
+</section><section class="topic-section" id="testing-quality">
+<div class="section-header">
+<div><h2>8. Testing &amp; Code Quality</h2><p class="section-focus">Test pyramid, TDD across a department, testing concurrency, Testcontainers vs H2, preventing coverage gaming, PR standards, and removing over-abstractions. (7 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-58" data-id="T5-58" data-imp="3" data-diff="L" data-search="T5-58 Unit, integration, contract and end-to-end tests. Mocks, stubs and fakes. What is over-mocking? Which test do you most often find missing?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-58</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Unit, integration, contract and end-to-end tests. Mocks, stubs and fakes. What is over-mocking?</p>
+<ul class="q-probes"><li>Which test do you most often find missing?</li></ul>
+</article>
+<article class="q-card" id="T5-59" data-id="T5-59" data-imp="4" data-diff="M" data-search="T5-59 You established TDD across a department. Do you still practise it? Where does it not pay? How do you test-drive a data pipeline?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-59</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">You established TDD across a department. Do you still practise it? Where does it not pay?</p>
+<ul class="q-probes"><li>How do you test-drive a data pipeline?</li></ul>
+</article>
+<article class="q-card" id="T5-60" data-id="T5-60" data-imp="2" data-diff="M" data-search="T5-60 How do you test concurrent code? How do you reproduce a race that occurs once a week?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-60</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you test concurrent code?</p>
+<ul class="q-probes"><li>How do you reproduce a race that occurs once a week?</li></ul>
+</article>
+<article class="q-card" id="T5-61" data-id="T5-61" data-imp="2" data-diff="M" data-search="T5-61 Testcontainers, embedded brokers, in-memory databases. What are the trade-offs? What bug has an in-memory database hidden from you?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-61</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Testcontainers, embedded brokers, in-memory databases. What are the trade-offs?</p>
+<ul class="q-probes"><li>What bug has an in-memory database hidden from you?</li></ul>
+</article>
+<article class="q-card" id="T5-62" data-id="T5-62" data-imp="3" data-diff="M" data-search="T5-62 Your release gate sets minimum coverage. How do you stop it being gamed? What about mutation testing? What coverage figure do you hold, and why that one?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-62</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Your release gate sets minimum coverage. How do you stop it being gamed? What about mutation testing?</p>
+<ul class="q-probes"><li>What coverage figure do you hold, and why that one?</li></ul>
+</article>
+<article class="q-card" id="T5-63" data-id="T5-63" data-imp="3" data-diff="M" data-search="T5-63 What do you look for in a pull request? What do you reject outright? How large a pull request will you accept?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-63</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What do you look for in a pull request? What do you reject outright?</p>
+<ul class="q-probes"><li>How large a pull request will you accept?</li></ul>
+</article>
+<article class="q-card" id="T5-64" data-id="T5-64" data-imp="2" data-diff="M" data-search="T5-64 SOLID and clean architecture. Which principle is most often over-applied? Show an abstraction you removed.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-64</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">SOLID and clean architecture. Which principle is most often over-applied?</p>
+<ul class="q-probes"><li>Show an abstraction you removed.</li></ul>
+</article>
+</section><section class="topic-section" id="code-puzzles">
+<div class="section-header">
+<div><h2>9. Code-Reading Puzzles</h2><p class="section-focus">For each snippet: explain what happens, why it breaks, and how to fix it cleanly. (17 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-65" data-id="T5-65" data-imp="1" data-diff="M" data-search="T5-65 Mutable map key: what does each println output, and why? How would an immutable key have prevented this? // TradeKey has fields id and version; equals() and hashCode() use both.
+Map&lt;TradeKey, String&gt; status = new HashMap&lt;&gt;();
+TradeKey k = new TradeKey(&quot;T1&quot;, 1);
+status.put(k, &quot;NEW&quot;);
+k.version = 2;
+System.out.println(status.get(k));
+System.out.println(status.containsKey(new TradeKey(&quot;T1&quot;, 1)));
+System.out.println(status.size());">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-65</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Mutable map key: what does each println output, and why?</p>
+<pre class="q-code"><code>// TradeKey has fields id and version; equals() and hashCode() use both.
+Map&lt;TradeKey, String&gt; status = new HashMap&lt;&gt;();
+TradeKey k = new TradeKey(&quot;T1&quot;, 1);
+status.put(k, &quot;NEW&quot;);
+k.version = 2;
+System.out.println(status.get(k));
+System.out.println(status.containsKey(new TradeKey(&quot;T1&quot;, 1)));
+System.out.println(status.size());</code></pre>
+<ul class="q-probes"><li>How would an immutable key have prevented this?</li></ul>
+</article>
+<article class="q-card" id="T5-66" data-id="T5-66" data-imp="1" data-diff="L" data-search="T5-66 Boxing and wrapper equality: what does each println output? How do you catch this class of bug automatically? Integer a = 127, b = 127, c = 128, d = 128;
+System.out.println(a == b);
+System.out.println(c == d);
+Long qty = 100L;
+System.out.println(qty.equals(100));">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-66</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Boxing and wrapper equality: what does each println output?</p>
+<pre class="q-code"><code>Integer a = 127, b = 127, c = 128, d = 128;
+System.out.println(a == b);
+System.out.println(c == d);
+Long qty = 100L;
+System.out.println(qty.equals(100));</code></pre>
+<ul class="q-probes"><li>How do you catch this class of bug automatically?</li></ul>
+</article>
+<article class="q-card" id="T5-67" data-id="T5-67" data-imp="2" data-diff="M" data-search="T5-67 BigDecimal scale, equality, and double constructor traps: what does each println output? Which comparison should a position-equality check use? BigDecimal a = new BigDecimal(&quot;1.10&quot;);
+BigDecimal b = new BigDecimal(&quot;1.1&quot;);
+System.out.println(a.equals(b));
+System.out.println(a.compareTo(b) == 0);
+System.out.println(new HashSet&lt;&gt;(List.of(a, b)).size());
+System.out.println(new TreeSet&lt;&gt;(List.of(a, b)).size());
+System.out.println(new BigDecimal(0.1).equals(new BigDecimal(&quot;0.1&quot;)));">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-67</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">BigDecimal scale, equality, and double constructor traps: what does each println output?</p>
+<pre class="q-code"><code>BigDecimal a = new BigDecimal(&quot;1.10&quot;);
+BigDecimal b = new BigDecimal(&quot;1.1&quot;);
+System.out.println(a.equals(b));
+System.out.println(a.compareTo(b) == 0);
+System.out.println(new HashSet&lt;&gt;(List.of(a, b)).size());
+System.out.println(new TreeSet&lt;&gt;(List.of(a, b)).size());
+System.out.println(new BigDecimal(0.1).equals(new BigDecimal(&quot;0.1&quot;)));</code></pre>
+<ul class="q-probes"><li>Which comparison should a position-equality check use?</li></ul>
+</article>
+<article class="q-card" id="T5-68" data-id="T5-68" data-imp="1" data-diff="M" data-search="T5-68 Double-checked locking lazy singleton: what is broken here? Give two better ways to write it. class RefDataCache {
+    private static RefDataCache instance;
+    static RefDataCache get() {
+        if (instance == null) {
+            synchronized (RefDataCache.class) {
+                if (instance == null) instance = new RefDataCache();
+            }
+        }
+        return instance;
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-68</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Double-checked locking lazy singleton: what is broken here?</p>
+<pre class="q-code"><code>class RefDataCache {
+    private static RefDataCache instance;
+    static RefDataCache get() {
+        if (instance == null) {
+            synchronized (RefDataCache.class) {
+                if (instance == null) instance = new RefDataCache();
+            }
+        }
+        return instance;
+    }
+}</code></pre>
+<ul class="q-probes"><li>Give two better ways to write it.</li></ul>
+</article>
+<article class="q-card" id="T5-69" data-id="T5-69" data-imp="2" data-diff="M" data-search="T5-69 Concurrent balance update: what race condition exists? Fix it in one line. private final Map&lt;String, BigDecimal&gt; balance = new ConcurrentHashMap&lt;&gt;();
+void credit(String account, BigDecimal amount) {
+    BigDecimal current = balance.getOrDefault(account, BigDecimal.ZERO);
+    balance.put(account, current.add(amount));
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-69</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Concurrent balance update: what race condition exists?</p>
+<pre class="q-code"><code>private final Map&lt;String, BigDecimal&gt; balance = new ConcurrentHashMap&lt;&gt;();
+void credit(String account, BigDecimal amount) {
+    BigDecimal current = balance.getOrDefault(account, BigDecimal.ZERO);
+    balance.put(account, current.add(amount));
+}</code></pre>
+<ul class="q-probes"><li>Fix it in one line.</li></ul>
+</article>
+<article class="q-card" id="T5-70" data-id="T5-70" data-imp="1" data-diff="L" data-search="T5-70 Volatile counter: why does it lose updates? Fix it two ways and compare them under contention. private volatile long processed;
+void onMessage(Message m) {
+    handle(m);
+    processed++;
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-70</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Volatile counter: why does it lose updates?</p>
+<pre class="q-code"><code>private volatile long processed;
+void onMessage(Message m) {
+    handle(m);
+    processed++;
+}</code></pre>
+<ul class="q-probes"><li>Fix it two ways and compare them under contention.</li></ul>
+</article>
+<article class="q-card" id="T5-71" data-id="T5-71" data-imp="2" data-diff="M" data-search="T5-71 Account transfer lock ordering: what deadlock can happen here? Fix it without a global lock. void transfer(Account from, Account to, BigDecimal amount) {
+    synchronized (from) {
+        synchronized (to) {
+            from.debit(amount);
+            to.credit(amount);
+        }
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-71</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Account transfer lock ordering: what deadlock can happen here?</p>
+<pre class="q-code"><code>void transfer(Account from, Account to, BigDecimal amount) {
+    synchronized (from) {
+        synchronized (to) {
+            from.debit(amount);
+            to.credit(amount);
+        }
+    }
+}</code></pre>
+<ul class="q-probes"><li>Fix it without a global lock.</li></ul>
+</article>
+<article class="q-card" id="T5-72" data-id="T5-72" data-imp="1" data-diff="M" data-search="T5-72 Parallel stream mutating an unsynchronised ArrayList: what fails? Write it correctly, and say whether parallel is worth it here. List&lt;Double&gt; pnl = new ArrayList&lt;&gt;();
+trades.parallelStream()
+    .map(Trade::pnl)
+    .forEach(pnl::add);">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-72</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Parallel stream mutating an unsynchronised ArrayList: what fails?</p>
+<pre class="q-code"><code>List&lt;Double&gt; pnl = new ArrayList&lt;&gt;();
+trades.parallelStream()
+    .map(Trade::pnl)
+    .forEach(pnl::add);</code></pre>
+<ul class="q-probes"><li>Write it correctly, and say whether parallel is worth it here.</li></ul>
+</article>
+<article class="q-card" id="T5-73" data-id="T5-73" data-imp="1" data-diff="M" data-search="T5-73 Collectors.toMap traps: what throws? What if the same trade ID appears twice? What if a value is null? Map&lt;String, Trade&gt; byId = trades.stream()
+    .collect(Collectors.toMap(Trade::id, t -&gt; t));">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-73</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Collectors.toMap traps: what throws?</p>
+<pre class="q-code"><code>Map&lt;String, Trade&gt; byId = trades.stream()
+    .collect(Collectors.toMap(Trade::id, t -&gt; t));</code></pre>
+<ul class="q-probes"><li>What if the same trade ID appears twice? What if a value is null?</li></ul>
+</article>
+<article class="q-card" id="T5-74" data-id="T5-74" data-imp="1" data-diff="M" data-search="T5-74 CompletableFuture thread execution and exception flow: which threads run each stage, and what happens if loadPosition blocks on JDBC? Where does an exception thrown by enrich surface? CompletableFuture&lt;Position&gt; f = CompletableFuture
+    .supplyAsync(() -&gt; loadPosition(id))
+    .thenApply(p -&gt; enrich(p))
+    .thenApplyAsync(p -&gt; price(p));">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-74</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CompletableFuture thread execution and exception flow: which threads run each stage, and what happens if loadPosition blocks on JDBC?</p>
+<pre class="q-code"><code>CompletableFuture&lt;Position&gt; f = CompletableFuture
+    .supplyAsync(() -&gt; loadPosition(id))
+    .thenApply(p -&gt; enrich(p))
+    .thenApplyAsync(p -&gt; price(p));</code></pre>
+<ul class="q-probes"><li>Where does an exception thrown by enrich surface?</li></ul>
+</article>
+<article class="q-card" id="T5-75" data-id="T5-75" data-imp="1" data-diff="M" data-search="T5-75 Unbounded submission of two million file-load tasks: what goes wrong in memory and error visibility? Rewrite it with backpressure and error handling. ExecutorService pool = Executors.newFixedThreadPool(8);
+for (Path file : files) { // two million files
+    pool.submit(() -&gt; load(file));
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-75</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Unbounded submission of two million file-load tasks: what goes wrong in memory and error visibility?</p>
+<pre class="q-code"><code>ExecutorService pool = Executors.newFixedThreadPool(8);
+for (Path file : files) { // two million files
+    pool.submit(() -&gt; load(file));
+}</code></pre>
+<ul class="q-probes"><li>Rewrite it with backpressure and error handling.</li></ul>
+</article>
+<article class="q-card" id="T5-76" data-id="T5-76" data-imp="2" data-diff="M" data-search="T5-76 Virtual threads hitting a bounded JDBC connection pool: what happens when 100,000 virtual threads submit queries concurrently, and how do you bound concurrency cleanly? Why does HikariCP / DB server push back, and where do you put a Semaphore or structured bound? try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (String id : accountIds) { // 100,000 ids
+        exec.submit(() -&gt; jdbc.queryForObject(SQL, Position.class, id));
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-76</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Virtual threads hitting a bounded JDBC connection pool: what happens when 100,000 virtual threads submit queries concurrently, and how do you bound concurrency cleanly?</p>
+<pre class="q-code"><code>try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (String id : accountIds) { // 100,000 ids
+        exec.submit(() -&gt; jdbc.queryForObject(SQL, Position.class, id));
+    }
+}</code></pre>
+<ul class="q-probes"><li>Why does HikariCP / DB server push back, and where do you put a Semaphore or structured bound?</li></ul>
+</article>
+<article class="q-card" id="T5-77" data-id="T5-77" data-imp="2" data-diff="M" data-search="T5-77 Spring @Transactional self-invocation and checked exceptions: what happens when settleBatch calls settleOne? ledger.post throws a checked exception. Does the transaction roll back? @Service
+public class SettlementService {
+    public void settleBatch(List&lt;Instruction&gt; batch) {
+        for (Instruction i : batch) {
+            settleOne(i);
+        }
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void settleOne(Instruction i) {
+        repository.markSettled(i);
+        ledger.post(i);
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-77</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Spring @Transactional self-invocation and checked exceptions: what happens when settleBatch calls settleOne?</p>
+<pre class="q-code"><code>@Service
+public class SettlementService {
+    public void settleBatch(List&lt;Instruction&gt; batch) {
+        for (Instruction i : batch) {
+            settleOne(i);
+        }
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void settleOne(Instruction i) {
+        repository.markSettled(i);
+        ledger.post(i);
+    }
+}</code></pre>
+<ul class="q-probes"><li>ledger.post throws a checked exception. Does the transaction roll back?</li></ul>
+</article>
+<article class="q-card" id="T5-78" data-id="T5-78" data-imp="1" data-diff="M" data-search="T5-78 Spring singleton shared mutable state and thread-unsafe SimpleDateFormat: list every bug and rewrite it. What fails under concurrent requests? @Service
+public class StatementService {
+    private final SimpleDateFormat fmt = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
+    private String currentClient;
+
+    public String render(String client, Date date) {
+        currentClient = client;
+        return header() + fmt.format(date);
+    }
+
+    private String header() {
+        return &quot;Statement for &quot; + currentClient + &quot;\n&quot;;
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-78</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Spring singleton shared mutable state and thread-unsafe SimpleDateFormat: list every bug and rewrite it.</p>
+<pre class="q-code"><code>@Service
+public class StatementService {
+    private final SimpleDateFormat fmt = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;);
+    private String currentClient;
+
+    public String render(String client, Date date) {
+        currentClient = client;
+        return header() + fmt.format(date);
+    }
+
+    private String header() {
+        return &quot;Statement for &quot; + currentClient + &quot;\n&quot;;
+    }
+}</code></pre>
+<ul class="q-probes"><li>What fails under concurrent requests?</li></ul>
+</article>
+<article class="q-card" id="T5-79" data-id="T5-79" data-imp="2" data-diff="M" data-search="T5-79 Kafka consumer loop: list every problem with committing before async processing. Rewrite it for at-least-once delivery with per-key ordering. while (running) {
+    ConsumerRecords&lt;String, Trade&gt; records = consumer.poll(Duration.ofMillis(500));
+    consumer.commitSync();
+    for (ConsumerRecord&lt;String, Trade&gt; r : records) {
+        executor.submit(() -&gt; process(r.value()));
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-79</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Kafka consumer loop: list every problem with committing before async processing.</p>
+<pre class="q-code"><code>while (running) {
+    ConsumerRecords&lt;String, Trade&gt; records = consumer.poll(Duration.ofMillis(500));
+    consumer.commitSync();
+    for (ConsumerRecord&lt;String, Trade&gt; r : records) {
+        executor.submit(() -&gt; process(r.value()));
+    }
+}</code></pre>
+<ul class="q-probes"><li>Rewrite it for at-least-once delivery with per-key ordering.</li></ul>
+</article>
+<article class="q-card" id="T5-80" data-id="T5-80" data-imp="1" data-diff="M" data-search="T5-80 Reconciliation floating-point tolerance: what is wrong with a fixed epsilon? What happens for values around 1e12? For NaN? For different currencies? boolean matches(double a, double b) {
+    return Math.abs(a - b) &lt; 0.0001;
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-80</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Reconciliation floating-point tolerance: what is wrong with a fixed epsilon?</p>
+<pre class="q-code"><code>boolean matches(double a, double b) {
+    return Math.abs(a - b) &lt; 0.0001;
+}</code></pre>
+<ul class="q-probes"><li>What happens for values around 1e12? For NaN? For different currencies?</li></ul>
+</article>
+<article class="q-card" id="T5-81" data-id="T5-81" data-imp="1" data-diff="M" data-search="T5-81 Raw JDBC query: list every security, correctness, and resource-leak problem and rewrite it. What happens under SQL injection or statement/result-set leaks? String sql = &quot;SELECT * FROM positions WHERE account_id = &#x27;&quot; + accountId + &quot;&#x27;&quot;;
+Statement st = conn.createStatement();
+ResultSet rs = st.executeQuery(sql);
+while (rs.next()) {
+    out.add(map(rs));
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-81</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Raw JDBC query: list every security, correctness, and resource-leak problem and rewrite it.</p>
+<pre class="q-code"><code>String sql = &quot;SELECT * FROM positions WHERE account_id = &#x27;&quot; + accountId + &quot;&#x27;&quot;;
+Statement st = conn.createStatement();
+ResultSet rs = st.executeQuery(sql);
+while (rs.next()) {
+    out.add(map(rs));
+}</code></pre>
+<ul class="q-probes"><li>What happens under SQL injection or statement/result-set leaks?</li></ul>
+</article>
+</section><section class="topic-section" id="live-coding">
+<div class="section-header">
+<div><h2>10. Live Coding Exercises (30–45 min)</h2><p class="section-focus">Talk through time/space complexity, edge cases, concurrency, and tests. Every exercise includes an escalation probe. (18 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-82" data-id="T5-82" data-imp="2" data-diff="M" data-search="T5-82 Implement an LRU cache with O(1) get and put. Make it thread-safe. Add time-to-live.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-82</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement an LRU cache with O(1) get and put.</p>
+<ul class="q-probes"><li>Make it thread-safe. Add time-to-live.</li></ul>
+</article>
+<article class="q-card" id="T5-83" data-id="T5-83" data-imp="2" data-diff="M" data-search="T5-83 Implement a token-bucket rate limiter. Make it per tenant. Make it work across several nodes.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-83</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement a token-bucket rate limiter.</p>
+<ul class="q-probes"><li>Make it per tenant. Make it work across several nodes.</li></ul>
+</article>
+<article class="q-card" id="T5-84" data-id="T5-84" data-imp="1" data-diff="M" data-search="T5-84 Implement a bounded blocking queue with wait/notify, then with ReentrantLock and Condition. Why while and not if around wait?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-84</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement a bounded blocking queue with wait/notify, then with ReentrantLock and Condition.</p>
+<ul class="q-probes"><li>Why while and not if around wait?</li></ul>
+</article>
+<article class="q-card" id="T5-85" data-id="T5-85" data-imp="2" data-diff="M" data-search="T5-85 Reconcile two collections of records keyed by account and ISIN, with a tolerance, and output the breaks. Neither side fits in memory. Now what?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-85</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Reconcile two collections of records keyed by account and ISIN, with a tolerance, and output the breaks.</p>
+<ul class="q-probes"><li>Neither side fits in memory. Now what?</li></ul>
+</article>
+<article class="q-card" id="T5-86" data-id="T5-86" data-imp="2" data-diff="M" data-search="T5-86 Merge K sorted trade files by timestamp. What is the complexity, and what changes if the files are on object storage?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-86</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Merge K sorted trade files by timestamp.</p>
+<ul class="q-probes"><li>What is the complexity, and what changes if the files are on object storage?</li></ul>
+</article>
+<article class="q-card" id="T5-87" data-id="T5-87" data-imp="2" data-diff="M" data-search="T5-87 Return the top K accounts by exposure from a stream. Memory is constrained. Approximate it.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-87</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Return the top K accounts by exposure from a stream.</p>
+<ul class="q-probes"><li>Memory is constrained. Approximate it.</li></ul>
+</article>
+<article class="q-card" id="T5-88" data-id="T5-88" data-imp="1" data-diff="H" data-search="T5-88 Given P&amp;L strips (desk, book, double[] vector), sum vectors element-wise by desk, then compute Expected Shortfall at 97.5%. Parallelise it. Avoid allocation in the hot loop.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-88</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Given P&amp;L strips (desk, book, double[] vector), sum vectors element-wise by desk, then compute Expected Shortfall at 97.5%.</p>
+<ul class="q-probes"><li>Parallelise it. Avoid allocation in the hot loop.</li></ul>
+</article>
+<article class="q-card" id="T5-89" data-id="T5-89" data-imp="2" data-diff="M" data-search="T5-89 Write an idempotent consumer that de-duplicates by message ID with bounded memory. A duplicate arrives after its entry has expired. What now?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-89</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Write an idempotent consumer that de-duplicates by message ID with bounded memory.</p>
+<ul class="q-probes"><li>A duplicate arrives after its entry has expired. What now?</li></ul>
+</article>
+<article class="q-card" id="T5-90" data-id="T5-90" data-imp="2" data-diff="M" data-search="T5-90 Position keeping: apply a stream of buy, sell, amend and cancel events to maintain positions per account and ISIN. Events arrive out of order. A cancel arrives before its trade.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-90</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Position keeping: apply a stream of buy, sell, amend and cancel events to maintain positions per account and ISIN.</p>
+<ul class="q-probes"><li>Events arrive out of order. A cancel arrives before its trade.</li></ul>
+</article>
+<article class="q-card" id="T5-91" data-id="T5-91" data-imp="2" data-diff="M" data-search="T5-91 Order pipeline runs from a dependency graph and detect cycles. Execute them in parallel while respecting dependencies.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-91</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Order pipeline runs from a dependency graph and detect cycles.</p>
+<ul class="q-probes"><li>Execute them in parallel while respecting dependencies.</li></ul>
+</article>
+<article class="q-card" id="T5-92" data-id="T5-92" data-imp="1" data-diff="M" data-search="T5-92 Implement a consistent-hash ring with virtual nodes. How many virtual nodes, and what does that buy you?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-92</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement a consistent-hash ring with virtual nodes.</p>
+<ul class="q-probes"><li>How many virtual nodes, and what does that buy you?</li></ul>
+</article>
+<article class="q-card" id="T5-93" data-id="T5-93" data-imp="2" data-diff="M" data-search="T5-93 Implement a circuit breaker as a state machine. Make it thread-safe. How do you test the half-open state?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-93</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement a circuit breaker as a state machine.</p>
+<ul class="q-probes"><li>Make it thread-safe. How do you test the half-open state?</li></ul>
+</article>
+<article class="q-card" id="T5-94" data-id="T5-94" data-imp="1" data-diff="M" data-search="T5-94 Add N business days to a date given holiday calendars. Compute a T+1 settlement date across two markets. Where do the calendars come from, and what happens when one is wrong?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-94</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Add N business days to a date given holiday calendars. Compute a T+1 settlement date across two markets.</p>
+<ul class="q-probes"><li>Where do the calendars come from, and what happens when one is wrong?</li></ul>
+</article>
+<article class="q-card" id="T5-95" data-id="T5-95" data-imp="1" data-diff="M" data-search="T5-95 Merge overlapping holding periods; detect overlaps in SCD2 validity ranges. What is the complexity, and can you do it in SQL?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-95</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Merge overlapping holding periods; detect overlaps in SCD2 validity ranges.</p>
+<ul class="q-probes"><li>What is the complexity, and can you do it in SQL?</li></ul>
+</article>
+<article class="q-card" id="T5-96" data-id="T5-96" data-imp="2" data-diff="M" data-search="T5-96 Stream-parse a large custody file without loading it into memory; validate each record and report errors by line. A record spans a buffer boundary. Does your parser cope?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-96</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Stream-parse a large custody file without loading it into memory; validate each record and report errors by line.</p>
+<ul class="q-probes"><li>A record spans a buffer boundary. Does your parser cope?</li></ul>
+</article>
+<article class="q-card" id="T5-97" data-id="T5-97" data-imp="2" data-diff="M" data-search="T5-97 Build a Spring Boot endpoint for positions as of a date with validation, pagination and error handling. Write the tests. How do you make sure a client sees only their own accounts?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-97</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Build a Spring Boot endpoint for positions as of a date with validation, pagination and error handling. Write the tests.</p>
+<ul class="q-probes"><li>How do you make sure a client sees only their own accounts?</li></ul>
+</article>
+<article class="q-card" id="T5-98" data-id="T5-98" data-imp="2" data-diff="M" data-search="T5-98 Test-first: implement a tiered custody fee calculation from a short written specification. Which test did you write first, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-98</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Test-first: implement a tiered custody fee calculation from a short written specification.</p>
+<ul class="q-probes"><li>Which test did you write first, and why?</li></ul>
+</article>
+<article class="q-card" id="T5-99" data-id="T5-99" data-imp="1" data-diff="M" data-search="T5-99 Implement an executor that runs tasks in parallel but in submission order per key. A task for one key throws. What happens to that key&#x27;s queue?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-99</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Implement an executor that runs tasks in parallel but in submission order per key.</p>
+<ul class="q-probes"><li>A task for one key throws. What happens to that key&#x27;s queue?</li></ul>
+</article>
+</section><section class="topic-section" id="react-ts">
+<div class="section-header">
+<div><h2>11. React &amp; TypeScript</h2><p class="section-focus">REAP frontend architecture, hooks/cleanup, 100k-row grids, PKCE auth, strict types, and React/TS bug puzzles. (10 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-100" data-id="T5-100" data-imp="3" data-diff="L" data-search="T5-100 Describe the REAP front-end architecture: state management, data fetching, routing, component structure. What would you change before it goes bank-wide?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-100</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Describe the REAP front-end architecture: state management, data fetching, routing, component structure.</p>
+<ul class="q-probes"><li>What would you change before it goes bank-wide?</li></ul>
+</article>
+<article class="q-card" id="T5-101" data-id="T5-101" data-imp="1" data-diff="M" data-search="T5-101 The rules of hooks. useEffect lifecycle and clean-up. When do useMemo and useCallback actually help? Why does the effect run twice in development?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-101</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The rules of hooks. useEffect lifecycle and clean-up. When do useMemo and useCallback actually help?</p>
+<ul class="q-probes"><li>Why does the effect run twice in development?</li></ul>
+</article>
+<article class="q-card" id="T5-102" data-id="T5-102" data-imp="1" data-diff="M" data-search="T5-102 Local state, context, a store, a server-state library. How do you choose? What did you choose for REAP, and would you choose it again?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-102</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Local state, context, a store, a server-state library. How do you choose?</p>
+<ul class="q-probes"><li>What did you choose for REAP, and would you choose it again?</li></ul>
+</article>
+<article class="q-card" id="T5-103" data-id="T5-103" data-imp="1" data-diff="M" data-search="T5-103 Render a grid of 100,000 rows smoothly. Sorting and filtering — client or server?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-103</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Render a grid of 100,000 rows smoothly.</p>
+<ul class="q-probes"><li>Sorting and filtering — client or server?</li></ul>
+</article>
+<article class="q-card" id="T5-104" data-id="T5-104" data-imp="1" data-diff="M" data-search="T5-104 Authentication in a single-page application: authorisation code with PKCE, token storage, refresh, cross-site scripting risk. The token expires while the user is mid-edit. What happens?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-104</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Authentication in a single-page application: authorisation code with PKCE, token storage, refresh, cross-site scripting risk.</p>
+<ul class="q-probes"><li>The token expires while the user is mid-edit. What happens?</li></ul>
+</article>
+<article class="q-card" id="T5-105" data-id="T5-105" data-imp="1" data-diff="M" data-search="T5-105 TypeScript: discriminated unions, generics, unknown versus any, strict mode. How do you share types with a Java back end? Show a type that makes an invalid state unrepresentable.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-105</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">TypeScript: discriminated unions, generics, unknown versus any, strict mode. How do you share types with a Java back end?</p>
+<ul class="q-probes"><li>Show a type that makes an invalid state unrepresentable.</li></ul>
+</article>
+<article class="q-card" id="T5-106" data-id="T5-106" data-imp="1" data-diff="M" data-search="T5-106 Front-end testing: component tests, browser automation, accessibility. What is your front-end coverage, honestly?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-106</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Front-end testing: component tests, browser automation, accessibility.</p>
+<ul class="q-probes"><li>What is your front-end coverage, honestly?</li></ul>
+</article>
+<article class="q-card" id="T5-107" data-id="T5-107" data-imp="1" data-diff="M" data-search="T5-107 Stale closure in React interval effect: what is wrong with this component? Fix it two ways. function Ticker({ id }: { id: string }) {
+  const [count, setCount] = useState(0);
+  useEffect(() =&gt; {
+    const h = setInterval(() =&gt; setCount(count + 1), 1000);
+    return () =&gt; clearInterval(h);
+  }, []);
+  return &lt;span&gt;{id}: {count}&lt;/span&gt;;
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-107</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Stale closure in React interval effect: what is wrong with this component?</p>
+<pre class="q-code"><code>function Ticker({ id }: { id: string }) {
+  const [count, setCount] = useState(0);
+  useEffect(() =&gt; {
+    const h = setInterval(() =&gt; setCount(count + 1), 1000);
+    return () =&gt; clearInterval(h);
+  }, []);
+  return &lt;span&gt;{id}: {count}&lt;/span&gt;;
+}</code></pre>
+<ul class="q-probes"><li>Fix it two ways.</li></ul>
+</article>
+<article class="q-card" id="T5-108" data-id="T5-108" data-imp="1" data-diff="M" data-search="T5-108 Race condition on rapid account switch: what can go wrong? Fix it (AbortController / cancellation flag / query library). useEffect(() =&gt; {
+  fetch(`/api/positions/${accountId}`)
+    .then(r =&gt; r.json())
+    .then(setRows);
+}, [accountId]);">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-108</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Race condition on rapid account switch: what can go wrong?</p>
+<pre class="q-code"><code>useEffect(() =&gt; {
+  fetch(`/api/positions/${accountId}`)
+    .then(r =&gt; r.json())
+    .then(setRows);
+}, [accountId]);</code></pre>
+<ul class="q-probes"><li>Fix it (AbortController / cancellation flag / query library).</li></ul>
+</article>
+<article class="q-card" id="T5-109" data-id="T5-109" data-imp="1" data-diff="L" data-search="T5-109 TypeScript strict-null check: does this compile under strict mode? What does it return at runtime if it does not? How should the type express &#x27;not yet priced&#x27;? type Position = { isin: string; qty: number; price?: number };
+const marketValue = (p: Position) =&gt; p.qty * p.price;">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-109</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">TypeScript strict-null check: does this compile under strict mode? What does it return at runtime if it does not?</p>
+<pre class="q-code"><code>type Position = { isin: string; qty: number; price?: number };
+const marketValue = (p: Position) =&gt; p.qty * p.price;</code></pre>
+<ul class="q-probes"><li>How should the type express &#x27;not yet priced&#x27;?</li></ul>
+</article>
+</section><section class="topic-section" id="python">
+<div class="section-header">
+<div><h2>12. Python</h2><p class="section-focus">Where Python fits vs Java, GIL/asyncio/multiprocessing, and out-of-memory dataframes (Polars/Arrow). (3 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T5-110" data-id="T5-110" data-imp="2" data-diff="L" data-search="T5-110 Where do you use Python and where would you not? What Python have you written in the last six months?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-110</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where do you use Python and where would you not?</p>
+<ul class="q-probes"><li>What Python have you written in the last six months?</li></ul>
+</article>
+<article class="q-card" id="T5-111" data-id="T5-111" data-imp="1" data-diff="M" data-search="T5-111 The global interpreter lock, free-threaded builds, asyncio, multiprocessing. When does asyncio make things slower?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-111</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The global interpreter lock, free-threaded builds, asyncio, multiprocessing.</p>
+<ul class="q-probes"><li>When does asyncio make things slower?</li></ul>
+</article>
+<article class="q-card" id="T5-112" data-id="T5-112" data-imp="1" data-diff="M" data-search="T5-112 Dataframes at scale: pandas, Polars, Arrow. Typing and packaging hygiene. A dataframe does not fit in memory. What are your options?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T5-112</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Dataframes at scale: pandas, Polars, Arrow. Typing and packaging hygiene.</p>
+<ul class="q-probes"><li>A dataframe does not fit in memory. What are your options?</li></ul>
+</article>
+</section><section class="topic-section" id="sql-coding">
+<div class="section-header">
+<div><h2>13. SQL Coding</h2><p class="section-focus">Assume tables: positions(account_id, isin, business_date, quantity, updated_ts) with multiple versions/day, cash_movements(account_id, ccy, value_date, amount), and calendar(business_date, is_business_day). (9 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-80" data-id="T3-80" data-imp="2" data-diff="M" data-search="T3-80 Write SQL returning the latest version of each position per account and ISIN as of a given date. Make it perform on five billion rows.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-80</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Write SQL returning the latest version of each position per account and ISIN as of a given date.</p>
+<ul class="q-probes"><li>Make it perform on five billion rows.</li></ul>
+</article>
+<article class="q-card" id="T3-81" data-id="T3-81" data-imp="2" data-diff="M" data-search="T3-81 Compute a running cash balance per account and currency, and list the days on which it went negative. How does it behave with back-valued entries?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-81</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Compute a running cash balance per account and currency, and list the days on which it went negative.</p>
+<ul class="q-probes"><li>How does it behave with back-valued entries?</li></ul>
+</article>
+<article class="q-card" id="T3-82" data-id="T3-82" data-imp="1" data-diff="M" data-search="T3-82 Find accounts that are missing a daily position snapshot on any business day between two dates. How do you handle accounts opened or closed mid-period?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-82</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Find accounts that are missing a daily position snapshot on any business day between two dates.</p>
+<ul class="q-probes"><li>How do you handle accounts opened or closed mid-period?</li></ul>
+</article>
+<article class="q-card" id="T3-83" data-id="T3-83" data-imp="2" data-diff="M" data-search="T3-83 Reconcile tables A and B on (account_id, isin, business_date) in one query: only in A, only in B, quantity differs by more than a tolerance. How do you treat NULL quantities?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-83</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Reconcile tables A and B on (account_id, isin, business_date) in one query: only in A, only in B, quantity differs by more than a tolerance.</p>
+<ul class="q-probes"><li>How do you treat NULL quantities?</li></ul>
+</article>
+<article class="q-card" id="T3-84" data-id="T3-84" data-imp="1" data-diff="M" data-search="T3-84 Return the top three holdings by market value per client, including ties. RANK, DENSE_RANK or ROW_NUMBER — which, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-84</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Return the top three holdings by market value per client, including ties.</p>
+<ul class="q-probes"><li>RANK, DENSE_RANK or ROW_NUMBER — which, and why?</li></ul>
+</article>
+<article class="q-card" id="T3-85" data-id="T3-85" data-imp="1" data-diff="M" data-search="T3-85 Join trades to an SCD2 instrument dimension so each trade picks up the attributes valid on trade date. Why is this slow, and how do you fix it? How do you detect overlapping validity ranges in the dimension?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-85</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Join trades to an SCD2 instrument dimension so each trade picks up the attributes valid on trade date. Why is this slow, and how do you fix it?</p>
+<ul class="q-probes"><li>How do you detect overlapping validity ranges in the dimension?</li></ul>
+</article>
+<article class="q-card" id="T3-86" data-id="T3-86" data-imp="1" data-diff="M" data-search="T3-86 What is wrong or suspicious with this SQL query? Rewrite it cleanly (LEFT JOIN turned inner by WHERE; TRUNC defeating index/partition pruning). SELECT p.account_id, SUM(p.quantity)
+FROM positions p
+LEFT JOIN accounts a ON a.id = p.account_id
+WHERE a.status = &#x27;ACTIVE&#x27;
+  AND TRUNC(p.business_date) = DATE &#x27;2026-11-27&#x27;
+GROUP BY p.account_id;">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-86</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is wrong or suspicious with this SQL query?</p>
+<pre class="q-code"><code>SELECT p.account_id, SUM(p.quantity)
+FROM positions p
+LEFT JOIN accounts a ON a.id = p.account_id
+WHERE a.status = &#x27;ACTIVE&#x27;
+  AND TRUNC(p.business_date) = DATE &#x27;2026-11-27&#x27;
+GROUP BY p.account_id;</code></pre>
+<ul class="q-probes"><li>Rewrite it cleanly (LEFT JOIN turned inner by WHERE; TRUNC defeating index/partition pruning).</li></ul>
+</article>
+<article class="q-card" id="T3-87" data-id="T3-87" data-imp="1" data-diff="M" data-search="T3-87 Delete duplicate rows from a table with no primary key, keeping the most recent row per business key. How do you do it on a billion rows without locking the table for hours?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-87</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Delete duplicate rows from a table with no primary key, keeping the most recent row per business key.</p>
+<ul class="q-probes"><li>How do you do it on a billion rows without locking the table for hours?</li></ul>
+</article>
+<article class="q-card" id="T3-88" data-id="T3-88" data-imp="1" data-diff="M" data-search="T3-88 Given daily positions, return each continuous period during which an account held a given ISIN (start date, end date) — gaps and islands. Extend it to ignore weekends and holidays.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-88</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Given daily positions, return each continuous period during which an account held a given ISIN (start date, end date) — gaps and islands.</p>
+<ul class="q-probes"><li>Extend it to ignore weekends and holidays.</li></ul>
+</article>
+</section><section class="topic-section" id="cicd-release">
+<div class="section-header">
+<div><h2>14. CI/CD &amp; Release Engineering</h2><p class="section-focus">Vault 30-minute releases, DORA metrics, supply-chain security, GitOps, and compliant continuous delivery. (12 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-01" data-id="T6-01" data-imp="4" data-diff="L" data-search="T6-01 Describe your pipeline from commit to production. What runs at each stage and what can stop a release? How long does it take end to end, and where is the queue?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-01</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Describe your pipeline from commit to production. What runs at each stage and what can stop a release?</p>
+<ul class="q-probes"><li>How long does it take end to end, and where is the queue?</li></ul>
+</article>
+<article class="q-card" id="T6-02" data-id="T6-02" data-imp="4" data-diff="M" data-search="T6-02 On Vault you cut release time from days to 30 minutes. What were the three or four changes that mattered? How is deployment linked to the change record, and who approves? How do you keep segregation of duties when a pipeline deploys automatically?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-02</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">On Vault you cut release time from days to 30 minutes. What were the three or four changes that mattered?</p>
+<ul class="q-probes"><li>How is deployment linked to the change record, and who approves?</li><li>How do you keep segregation of duties when a pipeline deploys automatically?</li></ul>
+</article>
+<article class="q-card" id="T6-03" data-id="T6-03" data-imp="3" data-diff="M" data-search="T6-03 Trunk-based development versus long-lived branches. Feature flags and their clean-up. How many stale flags are in your codebase?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-03</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Trunk-based development versus long-lived branches. Feature flags and their clean-up.</p>
+<ul class="q-probes"><li>How many stale flags are in your codebase?</li></ul>
+</article>
+<article class="q-card" id="T6-04" data-id="T6-04" data-imp="4" data-diff="M" data-search="T6-04 The four DORA metrics. What are yours per platform, and which is worst? Which of the four do you not trust?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-04</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The four DORA metrics. What are yours per platform, and which is worst?</p>
+<ul class="q-probes"><li>Which of the four do you not trust?</li></ul>
+</article>
+<article class="q-card" id="T6-05" data-id="T6-05" data-imp="3" data-diff="M" data-search="T6-05 Artifact promotion: build once, deploy many. How do you guarantee that what was tested is what runs in production? How do you handle environment-specific configuration without rebuilding?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-05</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Artifact promotion: build once, deploy many. How do you guarantee that what was tested is what runs in production?</p>
+<ul class="q-probes"><li>How do you handle environment-specific configuration without rebuilding?</li></ul>
+</article>
+<article class="q-card" id="T6-06" data-id="T6-06" data-imp="3" data-diff="M" data-search="T6-06 Rollback strategy when the release includes a database change. When did you last actually roll back?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-06</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Rollback strategy when the release includes a database change.</p>
+<ul class="q-probes"><li>When did you last actually roll back?</li></ul>
+</article>
+<article class="q-card" id="T6-07" data-id="T6-07" data-imp="3" data-diff="M" data-search="T6-07 Software supply chain: dependency scanning, a bill of materials, artifact signing, provenance. What would have protected you in a Log4Shell-style event? How quickly could you list every service using a given library version?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-07</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Software supply chain: dependency scanning, a bill of materials, artifact signing, provenance. What would have protected you in a Log4Shell-style event?</p>
+<ul class="q-probes"><li>How quickly could you list every service using a given library version?</li></ul>
+</article>
+<article class="q-card" id="T6-08" data-id="T6-08" data-imp="2" data-diff="M" data-search="T6-08 GitOps: what it is, the benefits, the drawbacks in a regulated environment. Who may approve a change to the production repository?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-08</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">GitOps: what it is, the benefits, the drawbacks in a regulated environment.</p>
+<ul class="q-probes"><li>Who may approve a change to the production repository?</li></ul>
+</article>
+<article class="q-card" id="T6-09" data-id="T6-09" data-imp="3" data-diff="M" data-search="T6-09 Environments and test data: how many environments, how production-like, how do you mask data? Which defects only appear in production because of the difference?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-09</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Environments and test data: how many environments, how production-like, how do you mask data?</p>
+<ul class="q-probes"><li>Which defects only appear in production because of the difference?</li></ul>
+</article>
+<article class="q-card" id="T6-10" data-id="T6-10" data-imp="4" data-diff="M" data-search="T6-10 Regulators and auditors expect change control. How do you reconcile that with deploying many times a day? What is a standard change and how did you get there?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-10</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Regulators and auditors expect change control. How do you reconcile that with deploying many times a day?</p>
+<ul class="q-probes"><li>What is a standard change and how did you get there?</li></ul>
+</article>
+<article class="q-card" id="T6-11" data-id="T6-11" data-imp="4" data-diff="M" data-search="T6-11 How do you move a team that releases monthly to releasing weekly? What resists most — the technology, the testing or the change process?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-11</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you move a team that releases monthly to releasing weekly?</p>
+<ul class="q-probes"><li>What resists most — the technology, the testing or the change process?</li></ul>
+</article>
+<article class="q-card" id="T6-12" data-id="T6-12" data-imp="2" data-diff="M" data-search="T6-12 What does the pipeline look like for something that is not a service — a data pipeline, a database, infrastructure? How do you test an infrastructure change before it reaches production?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-12</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does the pipeline look like for something that is not a service — a data pipeline, a database, infrastructure?</p>
+<ul class="q-probes"><li>How do you test an infrastructure change before it reaches production?</li></ul>
+</article>
+</section><section class="topic-section" id="testing-standards">
+<div class="section-header">
+<div><h2>15. Testing &amp; Engineering Standards at Scale</h2><p class="section-focus">Release gates, E2E flake prevention, rolling out standards to 300 engineers, measuring productivity honestly, and inner source. (8 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-13" data-id="T6-13" data-imp="3" data-diff="M" data-search="T6-13 Your forum sets release gates on test coverage and performance evidence. What are the thresholds, and how are they enforced? What happens when a team misses a gate the day before a regulatory deadline? How many gate exceptions did you grant last quarter?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-13</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Your forum sets release gates on test coverage and performance evidence. What are the thresholds, and how are they enforced?</p>
+<ul class="q-probes"><li>What happens when a team misses a gate the day before a regulatory deadline?</li><li>How many gate exceptions did you grant last quarter?</li></ul>
+</article>
+<article class="q-card" id="T6-14" data-id="T6-14" data-imp="2" data-diff="M" data-search="T6-14 Automated end-to-end tests on a data platform: what do they assert, how long do they take and how do you keep them from flaking? What proportion of failures are real defects?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-14</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Automated end-to-end tests on a data platform: what do they assert, how long do they take and how do you keep them from flaking?</p>
+<ul class="q-probes"><li>What proportion of failures are real defects?</li></ul>
+</article>
+<article class="q-card" id="T6-15" data-id="T6-15" data-imp="2" data-diff="M" data-search="T6-15 Production verification tests after a release: what do they cover, and how do they avoid touching client data? A verification test fails after release. Do you roll back automatically?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-15</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Production verification tests after a release: what do they cover, and how do they avoid touching client data?</p>
+<ul class="q-probes"><li>A verification test fails after release. Do you roll back automatically?</li></ul>
+</article>
+<article class="q-card" id="T6-16" data-id="T6-16" data-imp="5" data-diff="H" data-search="T6-16 How do you roll out a standard to 300 engineers who do not report to you? Which standard has the lowest adoption, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-16</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you roll out a standard to 300 engineers who do not report to you?</p>
+<ul class="q-probes"><li>Which standard has the lowest adoption, and why?</li></ul>
+</article>
+<article class="q-card" id="T6-17" data-id="T6-17" data-imp="4" data-diff="M" data-search="T6-17 Which standard did you introduce that turned out to be wrong? How did you retire it? How did you admit it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-17</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Which standard did you introduce that turned out to be wrong? How did you retire it?</p>
+<ul class="q-probes"><li>How did you admit it?</li></ul>
+</article>
+<article class="q-card" id="T6-18" data-id="T6-18" data-imp="2" data-diff="M" data-search="T6-18 Code quality tooling: static analysis, linting, formatting. What is blocking and what is advisory? How many suppressions are in the codebase?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-18</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Code quality tooling: static analysis, linting, formatting. What is blocking and what is advisory?</p>
+<ul class="q-probes"><li>How many suppressions are in the codebase?</li></ul>
+</article>
+<article class="q-card" id="T6-19" data-id="T6-19" data-imp="4" data-diff="M" data-search="T6-19 How do you measure engineering productivity without creating perverse incentives? What do you refuse to measure?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-19</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you measure engineering productivity without creating perverse incentives?</p>
+<ul class="q-probes"><li>What do you refuse to measure?</li></ul>
+</article>
+<article class="q-card" id="T6-20" data-id="T6-20" data-imp="4" data-diff="M" data-search="T6-20 Inner source and reuse across teams. How do you reduce duplicated work in practice? Name one duplicated capability you actually removed.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-20</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Inner source and reuse across teams. How do you reduce duplicated work in practice?</p>
+<ul class="q-probes"><li>Name one duplicated capability you actually removed.</li></ul>
+</article>
+</section><section class="topic-section" id="legacy-retirement">
+<div class="section-header">
+<div><h2>16. Legacy Retirement &amp; Migration</h2><p class="section-focus">Retiring two legacy platforms, discovering hidden consumers, finishing the last 10%, and realising real budget savings. (7 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-21" data-id="T6-21" data-imp="5" data-diff="H" data-search="T6-21 Walk me through retiring the two legacy platforms: inventory, migration approach, parallel run, cutover, decommission. How did you find every consumer? What did parallel-run reconciliation look like? What was the total effort and cost, and how long did it take?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-21</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Walk me through retiring the two legacy platforms: inventory, migration approach, parallel run, cutover, decommission.</p>
+<ul class="q-probes"><li>How did you find every consumer?</li><li>What did parallel-run reconciliation look like?</li><li>What was the total effort and cost, and how long did it take?</li></ul>
+</article>
+<article class="q-card" id="T6-22" data-id="T6-22" data-imp="4" data-diff="M" data-search="T6-22 How did you build the business case, and when did the saving actually land in the budget? Was the budget actually reduced?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-22</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How did you build the business case, and when did the saving actually land in the budget?</p>
+<ul class="q-probes"><li>Was the budget actually reduced?</li></ul>
+</article>
+<article class="q-card" id="T6-23" data-id="T6-23" data-imp="4" data-diff="H" data-search="T6-23 Why do decommissions stall at 90%, and how do you finish them? What on your estate is &#x27;nearly decommissioned&#x27; today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-23</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why do decommissions stall at 90%, and how do you finish them?</p>
+<ul class="q-probes"><li>What on your estate is &#x27;nearly decommissioned&#x27; today?</li></ul>
+</article>
+<article class="q-card" id="T6-24" data-id="T6-24" data-imp="3" data-diff="M" data-search="T6-24 Migrate like for like, or improve as you migrate? Give a case where improving during migration nearly sank it.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-24</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Migrate like for like, or improve as you migrate?</p>
+<ul class="q-probes"><li>Give a case where improving during migration nearly sank it.</li></ul>
+</article>
+<article class="q-card" id="T6-25" data-id="T6-25" data-imp="2" data-diff="M" data-search="T6-25 What evidence proves a system is fully decommissioned — data archived, access removed, licences ended, servers gone? Who signs it off?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-25</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What evidence proves a system is fully decommissioned — data archived, access removed, licences ended, servers gone?</p>
+<ul class="q-probes"><li>Who signs it off?</li></ul>
+</article>
+<article class="q-card" id="T6-26" data-id="T6-26" data-imp="4" data-diff="M" data-search="T6-26 What is the next platform you would retire, and what is stopping you? What would it save?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-26</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is the next platform you would retire, and what is stopping you?</p>
+<ul class="q-probes"><li>What would it save?</li></ul>
+</article>
+<article class="q-card" id="T6-27" data-id="T6-27" data-imp="4" data-diff="M" data-search="T6-27 How do you handle a consuming team that will not prioritise your migration? When do you escalate, and to whom?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-27</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you handle a consuming team that will not prioritise your migration?</p>
+<ul class="q-probes"><li>When do you escalate, and to whom?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="04-cloud-resilience.html">← 04 Cloud &amp; SRE</a>
+    <a class="pager-link" href="06-ai-security.html">Next: 06 AI &amp; Security →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

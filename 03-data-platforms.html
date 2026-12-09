@@ -1,1 +1,1182 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Data Platforms</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>03 · Data Platforms</h1><p>CDC, data contracts, warehouses, analytical engines, Beam, and controls.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="04-cloud-resilience.html">Next: Cloud →</a></nav><section><h2>Study map</h2><ul><li>Log-based CDC, snapshots, DDL, retention gaps, source-to-target reconciliation.</li><li>Data contracts, schema evolution, ownership, data products, mesh governance.</li><li>ClickHouse MergeTree, ingestion, deduplication, replication, sharding, query isolation.</li><li>Parquet, Iceberg, Delta, Hudi, object storage, partitioning, and lifecycle.</li><li>Beam windows, triggers, watermarks, state, side inputs, Dataflow operations.</li></ul></section><div class="card"><h3>CV anchor</h3><p>You reduced Global Custody Data Warehouse incidents from roughly 15 per month to 1–2 in six months, cut client queries by 90%, and delivered the FRTB platform at about $0.5m/year versus an estimated $5–8m/year MongoDB scale-up.</p></div><div class="card"><div class="question">How do you prove a data platform is correct?</div><div class="answer">Define completeness, freshness, uniqueness, accuracy, reconciliation, and lineage controls. Use representative data, explicit tolerances, explainable breaks, and evidence from both technical and business totals. Treat reconciliation as a control with an owner, not as a substitute for sound architecture.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Design a CDC snapshot-to-streaming cutover.</li><li>Write a versioned data contract with compatibility rules.</li><li>Build a reconciliation report with many-to-many matching and tolerances.</li></ul></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>03 · Data Platforms, CDC &amp; Processing — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>03 · Data Platforms, CDC &amp; Processing</h1>
+  <p>Change data capture, data contracts, bitemporal modelling, data mesh, ClickHouse, relational tuning, MongoDB, Parquet, Beam/Dataflow, reconciliation, and data quality.</p>
+  <div class="header-stats">
+    <span class="stat-pill">11 sections</span>
+    <span class="stat-pill">86 questions</span>
+    <span class="stat-pill">0 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html">01 Leadership</a><a href="02-architecture-messaging.html">02 Architecture</a><a href="03-data-platforms.html" class="active">03 Data</a><a href="04-cloud-resilience.html">04 Cloud &amp; SRE</a><a href="05-java-delivery.html">05 Engineering</a><a href="06-ai-security.html">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Cut Global Custody Data Warehouse (CDW) incidents from ~15/month to 1–2/month in six months and reduced client reporting queries by ~90%; delivered FRTB P&amp;L Strip platform on GCP Cloud Storage + Beam/Dataflow at ~$0.5m/yr vs $5–8m/yr MongoDB estimate; led Kafka-to-ClickHouse mesh simplification.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#cdc"><div><div class="map-item-title">1. Change Data Capture (CDC)</div><div class="map-item-desc">Log-based CDC internals, failure modes, bridging row changes to business events, and vendor trade-offs.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#data-contracts"><div><div class="map-item-title">2. Schemas &amp; Data Contracts</div><div class="map-item-desc">Contract enforcement, non-breaking field renames, and discovering hidden database consumers.</div></div><div class="map-item-meta"><span>3 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#data-modelling"><div><div class="map-item-title">3. Data Architecture &amp; Modelling</div><div class="map-item-desc">ODS vs warehouse, bitemporal custody positions, reference data, global batch windows, lineage, and entitlements.</div></div><div class="map-item-meta"><span>12 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#data-mesh"><div><div class="map-item-title">4. Data Mesh &amp; Kafka-to-ClickHouse Decision</div><div class="map-item-desc">Defending your architectural simplification against lakehouse orthodoxy.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#clickhouse"><div><div class="map-item-title">5. ClickHouse Internals &amp; Operations</div><div class="map-item-desc">MergeTree engines, sorting keys, mutations/corrections, replication, materialised views, and multi-tenant isolation.</div></div><div class="map-item-meta"><span>11 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#relational-tuning"><div><div class="map-item-title">6. Relational Performance Tuning (CDW)</div><div class="map-item-desc">Execution plans, indexing, partitioning, MVCC, bulk loading, IBM defects, connection pools, and Oracle-to-Postgres trade-offs.</div></div><div class="map-item-meta"><span>12 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#mongodb"><div><div class="map-item-title">7. MongoDB &amp; Document Stores</div><div class="map-item-desc">Why MongoDB struggled for FRTB vectors, shard keys, document limits, and when document stores fit.</div></div><div class="map-item-meta"><span>4 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#parquet-lakehouse"><div><div class="map-item-title">8. Parquet, Object Storage &amp; Lakehouse</div><div class="map-item-desc">Parquet internals, nested arrays, schema evolution, GCS layout for FRTB, Iceberg/Delta/Hudi, and consumer concurrency.</div></div><div class="map-item-meta"><span>8 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#beam-dataflow"><div><div class="map-item-title">9. Apache Beam, Dataflow &amp; the FRTB Platform</div><div class="map-item-desc">Windowing/watermarks, skew, side inputs, stateful DoFns, 10x scaling proof, restatements, and code review puzzles.</div></div><div class="map-item-meta"><span>15 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#reconciliation"><div><div class="map-item-title">10. Reconciliation</div><div class="map-item-desc">Scale matching, tolerances, and distinguishing genuine controls from architectural crutches.</div></div><div class="map-item-meta"><span>2 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#data-quality"><div><div class="map-item-title">11. Data Quality &amp; Governance</div><div class="map-item-desc">Dimensions, NAV error prevention, rules engine, producer incentives, BCBS 239 lineage, and quantifying cost of poor quality.</div></div><div class="map-item-meta"><span>9 questions</span><span>Deep dive</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (86)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (0)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (19)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 86 of 86 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 86</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="cdc">
+<div class="section-header">
+<div><h2>1. Change Data Capture (CDC)</h2><p class="section-focus">Log-based CDC internals, failure modes, bridging row changes to business events, and vendor trade-offs. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-47" data-id="T2-47" data-imp="3" data-diff="L" data-search="T2-47 What is log-based CDC and why prefer it to query-based or trigger-based capture? How does IBM CDC work — capture, subscriptions, refresh versus mirroring? What privileges does it need on the source database, and who agreed to that?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-47</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is log-based CDC and why prefer it to query-based or trigger-based capture? How does IBM CDC work — capture, subscriptions, refresh versus mirroring?</p>
+<ul class="q-probes"><li>What privileges does it need on the source database, and who agreed to that?</li></ul>
+</article>
+<article class="q-card" id="T2-48" data-id="T2-48" data-imp="3" data-diff="M" data-search="T2-48 CDC failure modes: latency build-up, long-running transactions, DDL changes, log retention gaps, the switch from initial snapshot to streaming. Which have hit you? How do you detect that the target has silently diverged from the source?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-48</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CDC failure modes: latency build-up, long-running transactions, DDL changes, log retention gaps, the switch from initial snapshot to streaming. Which have hit you?</p>
+<ul class="q-probes"><li>How do you detect that the target has silently diverged from the source?</li></ul>
+</article>
+<article class="q-card" id="T2-49" data-id="T2-49" data-imp="3" data-diff="M" data-search="T2-49 CDC delivers row changes per table. Consumers want business events. How do you bridge that gap? Who should own the business event — the source team or the platform?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-49</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">CDC delivers row changes per table. Consumers want business events. How do you bridge that gap?</p>
+<ul class="q-probes"><li>Who should own the business event — the source team or the platform?</li></ul>
+</article>
+<article class="q-card" id="T2-50" data-id="T2-50" data-imp="2" data-diff="M" data-search="T2-50 How do you preserve transactional consistency across tables at the target, and how do you reconcile source and target? How often do you run a full source-to-target comparison, and how long does it take?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-50</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you preserve transactional consistency across tables at the target, and how do you reconcile source and target?</p>
+<ul class="q-probes"><li>How often do you run a full source-to-target comparison, and how long does it take?</li></ul>
+</article>
+<article class="q-card" id="T2-51" data-id="T2-51" data-imp="3" data-diff="M" data-search="T2-51 IBM CDC, Debezium, GoldenGate. Compare on cost, operations and risk. Would you migrate? What is the licence cost today, and what would migration cost?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-51</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">IBM CDC, Debezium, GoldenGate. Compare on cost, operations and risk. Would you migrate?</p>
+<ul class="q-probes"><li>What is the licence cost today, and what would migration cost?</li></ul>
+</article>
+</section><section class="topic-section" id="data-contracts">
+<div class="section-header">
+<div><h2>2. Schemas &amp; Data Contracts</h2><p class="section-focus">Contract enforcement, non-breaking field renames, and discovering hidden database consumers. (3 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T2-52" data-id="T2-52" data-imp="4" data-diff="M" data-search="T2-52 What is in a data contract between a producer and its consumers? How is it enforced and who pays for a breaking change? Show me one. Does it live in a repository or in a document?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-52</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is in a data contract between a producer and its consumers? How is it enforced and who pays for a breaking change?</p>
+<ul class="q-probes"><li>Show me one. Does it live in a repository or in a document?</li></ul>
+</article>
+<article class="q-card" id="T2-53" data-id="T2-53" data-imp="4" data-diff="M" data-search="T2-53 A producer must rename a field used by 30 consumers. What is the process? How long do you support both names?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-53</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A producer must rename a field used by 30 consumers. What is the process?</p>
+<ul class="q-probes"><li>How long do you support both names?</li></ul>
+</article>
+<article class="q-card" id="T2-54" data-id="T2-54" data-imp="4" data-diff="M" data-search="T2-54 How do you discover who consumes a dataset before you change it? What about consumers that read a database directly and appear in no record?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T2-54</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you discover who consumes a dataset before you change it?</p>
+<ul class="q-probes"><li>What about consumers that read a database directly and appear in no record?</li></ul>
+</article>
+</section><section class="topic-section" id="data-modelling">
+<div class="section-header">
+<div><h2>3. Data Architecture &amp; Modelling</h2><p class="section-focus">ODS vs warehouse, bitemporal custody positions, reference data, global batch windows, lineage, and entitlements. (12 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-01" data-id="T3-01" data-imp="3" data-diff="L" data-search="T3-01 Define warehouse, operational data store, data lake, lakehouse and data mesh. Where do CDW, Precis and the Custody ODS sit? Why build an ODS when you already have a warehouse? What will the ODS deliberately not do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-01</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Define warehouse, operational data store, data lake, lakehouse and data mesh. Where do CDW, Precis and the Custody ODS sit?</p>
+<ul class="q-probes"><li>Why build an ODS when you already have a warehouse?</li><li>What will the ODS deliberately not do?</li></ul>
+</article>
+<article class="q-card" id="T3-02" data-id="T3-02" data-imp="3" data-diff="M" data-search="T3-02 Star schema, conformed dimensions, slowly changing dimensions. Kimball, Inmon or Data Vault — which is CDW? What would you model differently if you rebuilt it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-02</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Star schema, conformed dimensions, slowly changing dimensions. Kimball, Inmon or Data Vault — which is CDW?</p>
+<ul class="q-probes"><li>What would you model differently if you rebuilt it?</li></ul>
+</article>
+<article class="q-card" id="T3-03" data-id="T3-03" data-imp="3" data-diff="H" data-search="T3-03 Bitemporal modelling. Model custody positions so you can answer: &quot;what did we report to the client on 3 March for value date 28 February?&quot; after back-dated corrections. What does it cost in storage and query complexity? How do you index it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-03</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Bitemporal modelling. Model custody positions so you can answer: &quot;what did we report to the client on 3 March for value date 28 February?&quot; after back-dated corrections.</p>
+<ul class="q-probes"><li>What does it cost in storage and query complexity?</li><li>How do you index it?</li></ul>
+</article>
+<article class="q-card" id="T3-04" data-id="T3-04" data-imp="3" data-diff="M" data-search="T3-04 Do you store positions as snapshots or derive them from transactions? How do you handle traded, settled and contractual positions? How do you prove a snapshot equals the sum of its transactions?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-04</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Do you store positions as snapshots or derive them from transactions? How do you handle traded, settled and contractual positions?</p>
+<ul class="q-probes"><li>How do you prove a snapshot equals the sum of its transactions?</li></ul>
+</article>
+<article class="q-card" id="T3-05" data-id="T3-05" data-imp="3" data-diff="L" data-search="T3-05 Why do you separate OLTP and OLAP workloads? What happens when reporting runs on the transactional database? Where does that still happen in your estate?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-05</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why do you separate OLTP and OLAP workloads? What happens when reporting runs on the transactional database?</p>
+<ul class="q-probes"><li>Where does that still happen in your estate?</li></ul>
+</article>
+<article class="q-card" id="T3-06" data-id="T3-06" data-imp="3" data-diff="M" data-search="T3-06 Reference data: golden sources, distribution and versioning. How do you handle multiple instrument identifiers? An identifier changes after a corporate action. What happens to history?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-06</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Reference data: golden sources, distribution and versioning. How do you handle multiple instrument identifiers?</p>
+<ul class="q-probes"><li>An identifier changes after a corporate action. What happens to history?</li></ul>
+</article>
+<article class="q-card" id="T3-07" data-id="T3-07" data-imp="3" data-diff="M" data-search="T3-07 Partitioning, archiving and purging for a warehouse with ten or more years of data and regulatory retention rules. A client leaves. What do you delete, and when?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-07</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Partitioning, archiving and purging for a warehouse with ten or more years of data and regulatory retention rules.</p>
+<ul class="q-probes"><li>A client leaves. What do you delete, and when?</li></ul>
+</article>
+<article class="q-card" id="T3-08" data-id="T3-08" data-imp="3" data-diff="M" data-search="T3-08 Late-arriving data and restatements. How do you make loads idempotent and reprocessing safe? How does a consumer know a figure was restated?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-08</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Late-arriving data and restatements. How do you make loads idempotent and reprocessing safe?</p>
+<ul class="q-probes"><li>How does a consumer know a figure was restated?</li></ul>
+</article>
+<article class="q-card" id="T3-09" data-id="T3-09" data-imp="2" data-diff="M" data-search="T3-09 A global warehouse serves Asia, Europe and the Americas, each with its own cut-off. How do you schedule loads so you are not permanently in a batch window? The Asia load overruns into the Europe window. What happens?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-09</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A global warehouse serves Asia, Europe and the Americas, each with its own cut-off. How do you schedule loads so you are not permanently in a batch window?</p>
+<ul class="q-probes"><li>The Asia load overruns into the Europe window. What happens?</li></ul>
+</article>
+<article class="q-card" id="T3-10" data-id="T3-10" data-imp="3" data-diff="M" data-search="T3-10 What lineage, catalogue and metadata do you have, and how do you keep it true? Pick a field on a client report. How long to trace it to source?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-10</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What lineage, catalogue and metadata do you have, and how do you keep it true?</p>
+<ul class="q-probes"><li>Pick a field on a client report. How long to trace it to source?</li></ul>
+</article>
+<article class="q-card" id="T3-11" data-id="T3-11" data-imp="4" data-diff="H" data-search="T3-11 Would you move CDW to a cloud warehouse? Give me the business case, the risks and the migration approach. What would make you say no?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-11</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Would you move CDW to a cloud warehouse? Give me the business case, the risks and the migration approach.</p>
+<ul class="q-probes"><li>What would make you say no?</li></ul>
+</article>
+<article class="q-card" id="T3-12" data-id="T3-12" data-imp="3" data-diff="M" data-search="T3-12 How do you model entitlements so a client sees only their own accounts across reports, APIs and extracts? Where is it enforced — database, API or report layer?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-12</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you model entitlements so a client sees only their own accounts across reports, APIs and extracts?</p>
+<ul class="q-probes"><li>Where is it enforced — database, API or report layer?</li></ul>
+</article>
+</section><section class="topic-section" id="data-mesh">
+<div class="section-header">
+<div><h2>4. Data Mesh &amp; Kafka-to-ClickHouse Decision</h2><p class="section-focus">Defending your architectural simplification against lakehouse orthodoxy. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-13" data-id="T3-13" data-imp="4" data-diff="L" data-search="T3-13 What are the four principles of data mesh? Which is hardest in a bank? Which principle did your division quietly drop?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-13</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are the four principles of data mesh? Which is hardest in a bank?</p>
+<ul class="q-probes"><li>Which principle did your division quietly drop?</li></ul>
+</article>
+<article class="q-card" id="T3-14" data-id="T3-14" data-imp="4" data-diff="H" data-search="T3-14 Reconstruct both designs fairly: producers writing S3 files for streaming data, versus Kafka topics written into ClickHouse. What was your argument? Table formats such as Iceberg solve small files and compaction. Why not Iceberg with streaming ingestion? Kafka retention expires. Where does history and backfill come from? Consumers are now coupled to ClickHouse. Is that still a mesh? What about a consumer who wants Spark? ClickHouse is down. Who owns it and what is the recovery time?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-14</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Reconstruct both designs fairly: producers writing S3 files for streaming data, versus Kafka topics written into ClickHouse. What was your argument?</p>
+<ul class="q-probes"><li>Table formats such as Iceberg solve small files and compaction. Why not Iceberg with streaming ingestion?</li><li>Kafka retention expires. Where does history and backfill come from?</li><li>Consumers are now coupled to ClickHouse. Is that still a mesh? What about a consumer who wants Spark?</li><li>ClickHouse is down. Who owns it and what is the recovery time?</li></ul>
+</article>
+<article class="q-card" id="T3-15" data-id="T3-15" data-imp="3" data-diff="M" data-search="T3-15 Define a data product. Give one example from custody with its owner, service level and interface. Who pays for it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-15</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Define a data product. Give one example from custody with its owner, service level and interface.</p>
+<ul class="q-probes"><li>Who pays for it?</li></ul>
+</article>
+<article class="q-card" id="T3-16" data-id="T3-16" data-imp="3" data-diff="M" data-search="T3-16 Federated governance: what is decided centrally and what by the domain? How are entitlements enforced on a shared store? Who can approve access to another domain&#x27;s data?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-16</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Federated governance: what is decided centrally and what by the domain? How are entitlements enforced on a shared store?</p>
+<ul class="q-probes"><li>Who can approve access to another domain&#x27;s data?</li></ul>
+</article>
+<article class="q-card" id="T3-17" data-id="T3-17" data-imp="3" data-diff="M" data-search="T3-17 What role is left for object storage in your on-premises design? What is your archive and replay source?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-17</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What role is left for object storage in your on-premises design?</p>
+<ul class="q-probes"><li>What is your archive and replay source?</li></ul>
+</article>
+</section><section class="topic-section" id="clickhouse">
+<div class="section-header">
+<div><h2>5. ClickHouse Internals &amp; Operations</h2><p class="section-focus">MergeTree engines, sorting keys, mutations/corrections, replication, materialised views, and multi-tenant isolation. (11 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-18" data-id="T3-18" data-imp="2" data-diff="L" data-search="T3-18 Why is ClickHouse fast? Cover columnar storage, vectorised execution, the sparse primary index, compression, parts and merges. What is it slow at?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-18</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why is ClickHouse fast? Cover columnar storage, vectorised execution, the sparse primary index, compression, parts and merges.</p>
+<ul class="q-probes"><li>What is it slow at?</li></ul>
+</article>
+<article class="q-card" id="T3-19" data-id="T3-19" data-imp="1" data-diff="M" data-search="T3-19 The MergeTree family: Replacing, Aggregating, Collapsing. When do you use each, and what de-duplication guarantee do you actually get? What does FINAL cost?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-19</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The MergeTree family: Replacing, Aggregating, Collapsing. When do you use each, and what de-duplication guarantee do you actually get?</p>
+<ul class="q-probes"><li>What does FINAL cost?</li></ul>
+</article>
+<article class="q-card" id="T3-20" data-id="T3-20" data-imp="2" data-diff="M" data-search="T3-20 How do you choose ORDER BY, primary key and partition key? What are the common mistakes? You chose the wrong sort key in production. How do you change it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-20</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you choose ORDER BY, primary key and partition key? What are the common mistakes?</p>
+<ul class="q-probes"><li>You chose the wrong sort key in production. How do you change it?</li></ul>
+</article>
+<article class="q-card" id="T3-21" data-id="T3-21" data-imp="2" data-diff="H" data-search="T3-21 Updates and deletes in ClickHouse. How do you model corrections to trades and positions? How does a reader avoid seeing both the old and the corrected row?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-21</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Updates and deletes in ClickHouse. How do you model corrections to trades and positions?</p>
+<ul class="q-probes"><li>How does a reader avoid seeing both the old and the corrected row?</li></ul>
+</article>
+<article class="q-card" id="T3-22" data-id="T3-22" data-imp="2" data-diff="M" data-search="T3-22 Joins in ClickHouse: limits, dictionaries, denormalisation. When is ClickHouse the wrong tool? How do you join two billion-row tables?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-22</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Joins in ClickHouse: limits, dictionaries, denormalisation. When is ClickHouse the wrong tool?</p>
+<ul class="q-probes"><li>How do you join two billion-row tables?</li></ul>
+</article>
+<article class="q-card" id="T3-23" data-id="T3-23" data-imp="1" data-diff="M" data-search="T3-23 Replication and sharding: replicated tables, Keeper, distributed tables, insert quorum. What consistency does a reader get? A replica lags. Does the query return stale data silently?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-23</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Replication and sharding: replicated tables, Keeper, distributed tables, insert quorum. What consistency does a reader get?</p>
+<ul class="q-probes"><li>A replica lags. Does the query return stale data silently?</li></ul>
+</article>
+<article class="q-card" id="T3-24" data-id="T3-24" data-imp="1" data-diff="M" data-search="T3-24 Materialised views and projections. What goes wrong when a materialised view in a chain fails mid-insert? How do you backfill a materialised view added after the data arrived?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-24</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Materialised views and projections. What goes wrong when a materialised view in a chain fails mid-insert?</p>
+<ul class="q-probes"><li>How do you backfill a materialised view added after the data arrived?</li></ul>
+</article>
+<article class="q-card" id="T3-25" data-id="T3-25" data-imp="1" data-diff="M" data-search="T3-25 Ingestion: batch sizes, asynchronous inserts, the &quot;too many parts&quot; error, insert de-duplication. How do you make a retry idempotent? What batch size and frequency do you actually run?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-25</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Ingestion: batch sizes, asynchronous inserts, the &quot;too many parts&quot; error, insert de-duplication. How do you make a retry idempotent?</p>
+<ul class="q-probes"><li>What batch size and frequency do you actually run?</li></ul>
+</article>
+<article class="q-card" id="T3-26" data-id="T3-26" data-imp="2" data-diff="M" data-search="T3-26 Operating ClickHouse for several tenants: upgrades, backups, tiered storage, quotas, runaway queries. How do you stop one tenant&#x27;s query starving the others?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-26</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Operating ClickHouse for several tenants: upgrades, backups, tiered storage, quotas, runaway queries.</p>
+<ul class="q-probes"><li>How do you stop one tenant&#x27;s query starving the others?</li></ul>
+</article>
+<article class="q-card" id="T3-27" data-id="T3-27" data-imp="2" data-diff="H" data-search="T3-27 A dashboard query went from 200 ms to 30 s. How do you diagnose it? It turns out to be a merge backlog. Why did that build up?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-27</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A dashboard query went from 200 ms to 30 s. How do you diagnose it?</p>
+<ul class="q-probes"><li>It turns out to be a merge backlog. Why did that build up?</li></ul>
+</article>
+<article class="q-card" id="T3-28" data-id="T3-28" data-imp="3" data-diff="M" data-search="T3-28 Why ClickHouse over Druid, Pinot, StarRocks, BigQuery, Snowflake or Postgres? What is your exit route if it proves wrong?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-28</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why ClickHouse over Druid, Pinot, StarRocks, BigQuery, Snowflake or Postgres?</p>
+<ul class="q-probes"><li>What is your exit route if it proves wrong?</li></ul>
+</article>
+</section><section class="topic-section" id="relational-tuning">
+<div class="section-header">
+<div><h2>6. Relational Performance Tuning (CDW)</h2><p class="section-focus">Execution plans, indexing, partitioning, MVCC, bulk loading, IBM defects, connection pools, and Oracle-to-Postgres trade-offs. (12 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-29" data-id="T3-29" data-imp="4" data-diff="M" data-search="T3-29 &quot;Database tuning&quot; contributed to the CDW turnaround. What exactly did you change? Give me the top three changes and their measured effect. How did you verify each change in isolation?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-29</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">&quot;Database tuning&quot; contributed to the CDW turnaround. What exactly did you change? Give me the top three changes and their measured effect.</p>
+<ul class="q-probes"><li>How did you verify each change in isolation?</li></ul>
+</article>
+<article class="q-card" id="T3-30" data-id="T3-30" data-imp="3" data-diff="M" data-search="T3-30 How do you read an execution plan? Nested loops, hash join, merge join. What do you look at first? The optimiser estimates ten rows and gets ten million. Why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-30</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you read an execution plan? Nested loops, hash join, merge join. What do you look at first?</p>
+<ul class="q-probes"><li>The optimiser estimates ten rows and gets ten million. Why?</li></ul>
+</article>
+<article class="q-card" id="T3-31" data-id="T3-31" data-imp="3" data-diff="H" data-search="T3-31 A query goes from 2 seconds to 40 minutes overnight with no code change. What are the causes and how do you prevent a repeat? What do you do tonight, and what is the permanent fix?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-31</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A query goes from 2 seconds to 40 minutes overnight with no code change. What are the causes and how do you prevent a repeat?</p>
+<ul class="q-probes"><li>What do you do tonight, and what is the permanent fix?</li></ul>
+</article>
+<article class="q-card" id="T3-32" data-id="T3-32" data-imp="3" data-diff="M" data-search="T3-32 Indexing: B-tree versus bitmap, column order in a composite index, covering indexes. Why do too many indexes hurt loads? How do you find indexes nobody uses?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-32</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Indexing: B-tree versus bitmap, column order in a composite index, covering indexes. Why do too many indexes hurt loads?</p>
+<ul class="q-probes"><li>How do you find indexes nobody uses?</li></ul>
+</article>
+<article class="q-card" id="T3-33" data-id="T3-33" data-imp="2" data-diff="M" data-search="T3-33 Partitioning: range, list, hash, interval. Explain partition pruning, partition exchange loading and local versus global indexes. A query does not prune partitions. Why not?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-33</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Partitioning: range, list, hash, interval. Explain partition pruning, partition exchange loading and local versus global indexes.</p>
+<ul class="q-probes"><li>A query does not prune partitions. Why not?</li></ul>
+</article>
+<article class="q-card" id="T3-34" data-id="T3-34" data-imp="2" data-diff="M" data-search="T3-34 MVCC and locking. A long report fails with &quot;snapshot too old&quot; while a load is running. Why, and what do you do? Why not simply make the undo space bigger?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-34</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">MVCC and locking. A long report fails with &quot;snapshot too old&quot; while a load is running. Why, and what do you do?</p>
+<ul class="q-probes"><li>Why not simply make the undo space bigger?</li></ul>
+</article>
+<article class="q-card" id="T3-35" data-id="T3-35" data-imp="2" data-diff="M" data-search="T3-35 Bulk load performance: direct path, array binding, parallel DML, commit frequency, constraint and index maintenance. What do you do with indexes during the load?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-35</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Bulk load performance: direct path, array binding, parallel DML, commit frequency, constraint and index maintenance.</p>
+<ul class="q-probes"><li>What do you do with indexes during the load?</li></ul>
+</article>
+<article class="q-card" id="T3-36" data-id="T3-36" data-imp="3" data-diff="M" data-search="T3-36 How do you find the top resource-consuming SQL and the dominant wait events? What does a system dominated by single-block reads tell you? What do you use when you have no diagnostics licence?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-36</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you find the top resource-consuming SQL and the dominant wait events? What does a system dominated by single-block reads tell you?</p>
+<ul class="q-probes"><li>What do you use when you have no diagnostics licence?</li></ul>
+</article>
+<article class="q-card" id="T3-37" data-id="T3-37" data-imp="4" data-diff="H" data-search="T3-37 IBM product defects were causing incidents. How did you prove it was the product, get a fix prioritised on your timeline, and protect production meanwhile? Which product, and would you replace it? What leverage did you actually have with IBM?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-37</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">IBM product defects were causing incidents. How did you prove it was the product, get a fix prioritised on your timeline, and protect production meanwhile?</p>
+<ul class="q-probes"><li>Which product, and would you replace it?</li><li>What leverage did you actually have with IBM?</li></ul>
+</article>
+<article class="q-card" id="T3-38" data-id="T3-38" data-imp="2" data-diff="M" data-search="T3-38 Connection pooling: sizing, leak detection, timeouts. What does pool exhaustion look like from the application? What pool size for 200 pods talking to one database?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-38</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Connection pooling: sizing, leak detection, timeouts. What does pool exhaustion look like from the application?</p>
+<ul class="q-probes"><li>What pool size for 200 pods talking to one database?</li></ul>
+</article>
+<article class="q-card" id="T3-39" data-id="T3-39" data-imp="3" data-diff="M" data-search="T3-39 Would you migrate from Oracle to Postgres? What is hard about it? What would it save, net of migration cost?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-39</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Would you migrate from Oracle to Postgres? What is hard about it?</p>
+<ul class="q-probes"><li>What would it save, net of migration cost?</li></ul>
+</article>
+<article class="q-card" id="T3-40" data-id="T3-40" data-imp="2" data-diff="M" data-search="T3-40 How do you performance-test a warehouse change with production-like volume and skew? Where does the test data come from?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-40</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you performance-test a warehouse change with production-like volume and skew?</p>
+<ul class="q-probes"><li>Where does the test data come from?</li></ul>
+</article>
+</section><section class="topic-section" id="mongodb">
+<div class="section-header">
+<div><h2>7. MongoDB &amp; Document Stores</h2><p class="section-focus">Why MongoDB struggled for FRTB vectors, shard keys, document limits, and when document stores fit. (4 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-41" data-id="T3-41" data-imp="4" data-diff="M" data-search="T3-41 Why did MongoDB struggle with FRTB volumes? Where would the USD 5–8m have gone? Could better schema design have saved it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-41</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why did MongoDB struggle with FRTB volumes? Where would the USD 5–8m have gone?</p>
+<ul class="q-probes"><li>Could better schema design have saved it?</li></ul>
+</article>
+<article class="q-card" id="T3-42" data-id="T3-42" data-imp="1" data-diff="M" data-search="T3-42 Replica sets, write concern, read concern, shard key choice, chunk migration, multi-document transactions. Which bit you? What shard key would you choose for risk data, and what goes wrong with it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-42</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Replica sets, write concern, read concern, shard key choice, chunk migration, multi-document transactions. Which bit you?</p>
+<ul class="q-probes"><li>What shard key would you choose for risk data, and what goes wrong with it?</li></ul>
+</article>
+<article class="q-card" id="T3-43" data-id="T3-43" data-imp="2" data-diff="M" data-search="T3-43 Embed or reference? What is wrong with storing a P&amp;L vector as an array inside a document at this scale? What is the document size limit, and how close were you?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-43</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Embed or reference? What is wrong with storing a P&amp;L vector as an array inside a document at this scale?</p>
+<ul class="q-probes"><li>What is the document size limit, and how close were you?</li></ul>
+</article>
+<article class="q-card" id="T3-44" data-id="T3-44" data-imp="2" data-diff="L" data-search="T3-44 When is a document database the right choice in a bank? Give a case where you would choose one today.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-44</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When is a document database the right choice in a bank?</p>
+<ul class="q-probes"><li>Give a case where you would choose one today.</li></ul>
+</article>
+</section><section class="topic-section" id="parquet-lakehouse">
+<div class="section-header">
+<div><h2>8. Parquet, Object Storage &amp; Lakehouse</h2><p class="section-focus">Parquet internals, nested arrays, schema evolution, GCS layout for FRTB, Iceberg/Delta/Hudi, and consumer concurrency. (8 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-45" data-id="T3-45" data-imp="2" data-diff="L" data-search="T3-45 Describe the Parquet file layout: row groups, column chunks, pages, footer, statistics, dictionary encoding. Why does columnar suit risk vectors? What is in the footer, and why is it read first?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-45</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Describe the Parquet file layout: row groups, column chunks, pages, footer, statistics, dictionary encoding. Why does columnar suit risk vectors?</p>
+<ul class="q-probes"><li>What is in the footer, and why is it read first?</li></ul>
+</article>
+<article class="q-card" id="T3-46" data-id="T3-46" data-imp="1" data-diff="M" data-search="T3-46 Predicate pushdown, column pruning, bloom filters, page indexes. How do you tune row-group size? What is the small-file problem? What row-group size did you settle on, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-46</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Predicate pushdown, column pruning, bloom filters, page indexes. How do you tune row-group size? What is the small-file problem?</p>
+<ul class="q-probes"><li>What row-group size did you settle on, and why?</li></ul>
+</article>
+<article class="q-card" id="T3-48" data-id="T3-48" data-imp="1" data-diff="M" data-search="T3-48 How is a List&lt;Double&gt; stored in Parquet? Explain definition and repetition levels. Which compression and encoding would you choose for arrays of doubles?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-48</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How is a List&lt;Double&gt; stored in Parquet? Explain definition and repetition levels.</p>
+<ul class="q-probes"><li>Which compression and encoding would you choose for arrays of doubles?</li></ul>
+</article>
+<article class="q-card" id="T3-49" data-id="T3-49" data-imp="2" data-diff="M" data-search="T3-49 Schema evolution in Parquet: adding columns, widening types, reading files with different schemas. A column changes from integer to double. What breaks?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-49</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Schema evolution in Parquet: adding columns, widening types, reading files with different schemas.</p>
+<ul class="q-probes"><li>A column changes from integer to double. What breaks?</li></ul>
+</article>
+<article class="q-card" id="T3-50" data-id="T3-50" data-imp="3" data-diff="M" data-search="T3-50 The Cloud Storage layout for FRTB: what is the path and partition scheme, the lifecycle policy and the cost model? How do you find every file for one desk on one date without listing the bucket?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-50</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The Cloud Storage layout for FRTB: what is the path and partition scheme, the lifecycle policy and the cost model?</p>
+<ul class="q-probes"><li>How do you find every file for one desk on one date without listing the bucket?</li></ul>
+</article>
+<article class="q-card" id="T3-51" data-id="T3-51" data-imp="2" data-diff="M" data-search="T3-51 What do table formats (Iceberg, Delta, Hudi) add? Would you use one for the FRTB store today? What does it cost you operationally?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-51</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What do table formats (Iceberg, Delta, Hudi) add? Would you use one for the FRTB store today?</p>
+<ul class="q-probes"><li>What does it cost you operationally?</li></ul>
+</article>
+<article class="q-card" id="T3-52" data-id="T3-52" data-imp="2" data-diff="M" data-search="T3-52 How do consumers read the data — external tables, pipelines, an API? What are the latency and concurrency limits, and how is access controlled per desk? How many concurrent readers at end of day, and what latency do they get?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-52</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do consumers read the data — external tables, pipelines, an API? What are the latency and concurrency limits, and how is access controlled per desk?</p>
+<ul class="q-probes"><li>How many concurrent readers at end of day, and what latency do they get?</li></ul>
+</article>
+<article class="q-card" id="T3-53" data-id="T3-53" data-imp="2" data-diff="L" data-search="T3-53 Avro, Parquet, ORC, Arrow. Where does each fit? Which for Kafka messages, and why not Parquet?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-53</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Avro, Parquet, ORC, Arrow. Where does each fit?</p>
+<ul class="q-probes"><li>Which for Kafka messages, and why not Parquet?</li></ul>
+</article>
+</section><section class="topic-section" id="beam-dataflow">
+<div class="section-header">
+<div><h2>9. Apache Beam, Dataflow &amp; the FRTB Platform</h2><p class="section-focus">Windowing/watermarks, skew, side inputs, stateful DoFns, 10x scaling proof, restatements, and code review puzzles. (15 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-54" data-id="T3-54" data-imp="2" data-diff="L" data-search="T3-54 The Beam model: PCollection, PTransform, ParDo, GroupByKey, Combine, bounded versus unbounded, runners. What does the runner do that your code does not?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-54</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The Beam model: PCollection, PTransform, ParDo, GroupByKey, Combine, bounded versus unbounded, runners.</p>
+<ul class="q-probes"><li>What does the runner do that your code does not?</li></ul>
+</article>
+<article class="q-card" id="T3-55" data-id="T3-55" data-imp="2" data-diff="M" data-search="T3-55 Windowing, watermarks, triggers, allowed lateness, accumulation modes. Where did you need them? What happens to data that arrives after the allowed lateness?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-55</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Windowing, watermarks, triggers, allowed lateness, accumulation modes. Where did you need them?</p>
+<ul class="q-probes"><li>What happens to data that arrives after the allowed lateness?</li></ul>
+</article>
+<article class="q-card" id="T3-56" data-id="T3-56" data-imp="4" data-diff="M" data-search="T3-56 The P&amp;L Strip Service: what is a P&amp;L strip, what goes in, what comes out, what are the stages, volumes and deadlines? Why Beam on Dataflow rather than Spark or warehouse SQL? Batch or streaming, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-56</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The P&amp;L Strip Service: what is a P&amp;L strip, what goes in, what comes out, what are the stages, volumes and deadlines?</p>
+<ul class="q-probes"><li>Why Beam on Dataflow rather than Spark or warehouse SQL?</li><li>Batch or streaming, and why?</li></ul>
+</article>
+<article class="q-card" id="T3-57" data-id="T3-57" data-imp="2" data-diff="H" data-search="T3-57 One desk holds 60% of the data and your GroupByKey stalls. How do you detect and fix skew? How would you see the skew in the job&#x27;s monitoring?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-57</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">One desk holds 60% of the data and your GroupByKey stalls. How do you detect and fix skew?</p>
+<ul class="q-probes"><li>How would you see the skew in the job&#x27;s monitoring?</li></ul>
+</article>
+<article class="q-card" id="T3-58" data-id="T3-58" data-imp="1" data-diff="M" data-search="T3-58 Side inputs versus CoGroupByKey for reference-data enrichment. What are the size limits and how do you refresh? The reference data is 20 GB. Now what?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-58</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Side inputs versus CoGroupByKey for reference-data enrichment. What are the size limits and how do you refresh?</p>
+<ul class="q-probes"><li>The reference data is 20 GB. Now what?</li></ul>
+</article>
+<article class="q-card" id="T3-59" data-id="T3-59" data-imp="1" data-diff="M" data-search="T3-59 Stateful DoFns and timers: when do you use them and what goes wrong? What happens to state when you update the pipeline?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-59</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Stateful DoFns and timers: when do you use them and what goes wrong?</p>
+<ul class="q-probes"><li>What happens to state when you update the pipeline?</li></ul>
+</article>
+<article class="q-card" id="T3-60" data-id="T3-60" data-imp="1" data-diff="M" data-search="T3-60 How does Dataflow give exactly-once? How do you make a file sink atomic and control the number of output files? What does a consumer see if the job dies mid-write?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-60</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does Dataflow give exactly-once? How do you make a file sink atomic and control the number of output files?</p>
+<ul class="q-probes"><li>What does a consumer see if the job dies mid-write?</li></ul>
+</article>
+<article class="q-card" id="T3-61" data-id="T3-61" data-imp="1" data-diff="M" data-search="T3-61 Operating Dataflow: autoscaling, the shuffle service, worker sizing, fusion and how to break it, stuck jobs, cost controls. A job has been running for six hours with no progress. What do you check?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-61</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Operating Dataflow: autoscaling, the shuffle service, worker sizing, fusion and how to break it, stuck jobs, cost controls.</p>
+<ul class="q-probes"><li>A job has been running for six hours with no progress. What do you check?</li></ul>
+</article>
+<article class="q-card" id="T3-62" data-id="T3-62" data-imp="1" data-diff="M" data-search="T3-62 Coders and serialisation cost. Why avoid Java serialisation in a pipeline? How did you find out serialisation was the bottleneck?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-62</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Coders and serialisation cost. Why avoid Java serialisation in a pipeline?</p>
+<ul class="q-probes"><li>How did you find out serialisation was the bottleneck?</li></ul>
+</article>
+<article class="q-card" id="T3-63" data-id="T3-63" data-imp="2" data-diff="M" data-search="T3-63 How do you test a Beam pipeline: unit, integration, reconciliation, and performance at ten times volume? How do you get ten times the data and keep it production-like?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-63</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you test a Beam pipeline: unit, integration, reconciliation, and performance at ten times volume?</p>
+<ul class="q-probes"><li>How do you get ten times the data and keep it production-like?</li></ul>
+</article>
+<article class="q-card" id="T3-64" data-id="T3-64" data-imp="4" data-diff="H" data-search="T3-64 &quot;Almost tenfold increase in data volume.&quot; Where were the original constraints — ingestion, storage, distribution or consumers? How did you prove the design at 10x before the data existed? What was the first thing that broke in the load test?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-64</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">&quot;Almost tenfold increase in data volume.&quot; Where were the original constraints — ingestion, storage, distribution or consumers? How did you prove the design at 10x before the data existed?</p>
+<ul class="q-probes"><li>What was the first thing that broke in the load test?</li></ul>
+</article>
+<article class="q-card" id="T3-65" data-id="T3-65" data-imp="3" data-diff="M" data-search="T3-65 Risk reruns a business date. How do you handle restatement, versioning and consumers who have already read the first run? How does a consumer know which run is official?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-65</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Risk reruns a business date. How do you handle restatement, versioning and consumers who have already read the first run?</p>
+<ul class="q-probes"><li>How does a consumer know which run is official?</li></ul>
+</article>
+<article class="q-card" id="T3-66" data-id="T3-66" data-imp="4" data-diff="M" data-search="T3-66 Beam, Spark or Flink for a new risk data platform today? How does your team&#x27;s skill set change that answer?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-66</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Beam, Spark or Flink for a new risk data platform today?</p>
+<ul class="q-probes"><li>How does your team&#x27;s skill set change that answer?</li></ul>
+</article>
+<article class="q-card" id="T3-67" data-id="T3-67" data-imp="1" data-diff="M" data-search="T3-67 What does this Beam snippet do on an unbounded source, and how would you fix it? On a bounded source it works but is slow. What would you use instead and why? PCollection&lt;KV&lt;String, Double&gt;&gt; pnl = input
+    .apply(ParDo.of(new ParseFn()))
+    .apply(GroupByKey.create())
+    .apply(ParDo.of(new SumFn()));">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-67</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does this Beam snippet do on an unbounded source, and how would you fix it?</p>
+<pre class="q-code"><code>PCollection&lt;KV&lt;String, Double&gt;&gt; pnl = input
+    .apply(ParDo.of(new ParseFn()))
+    .apply(GroupByKey.create())
+    .apply(ParDo.of(new SumFn()));</code></pre>
+<ul class="q-probes"><li>On a bounded source it works but is slow. What would you use instead and why?</li></ul>
+</article>
+<article class="q-card" id="T3-68" data-id="T3-68" data-imp="1" data-diff="M" data-search="T3-68 What is wrong with this DoFn? Where should the client be created, and how do you batch the lookups? class EnrichFn extends DoFn&lt;Trade, Trade&gt; {
+    private final RefDataClient client = new RefDataClient(URL);
+
+    @ProcessElement
+    public void process(@Element Trade t, OutputReceiver&lt;Trade&gt; out) {
+        out.output(t.withInstrument(client.lookup(t.isin())));
+    }
+}">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-68</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is wrong with this DoFn?</p>
+<pre class="q-code"><code>class EnrichFn extends DoFn&lt;Trade, Trade&gt; {
+    private final RefDataClient client = new RefDataClient(URL);
+
+    @ProcessElement
+    public void process(@Element Trade t, OutputReceiver&lt;Trade&gt; out) {
+        out.output(t.withInstrument(client.lookup(t.isin())));
+    }
+}</code></pre>
+<ul class="q-probes"><li>Where should the client be created, and how do you batch the lookups?</li></ul>
+</article>
+</section><section class="topic-section" id="reconciliation">
+<div class="section-header">
+<div><h2>10. Reconciliation</h2><p class="section-focus">Scale matching, tolerances, and distinguishing genuine controls from architectural crutches. (2 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-69" data-id="T3-69" data-imp="3" data-diff="M" data-search="T3-69 The reconciliation service on Vault: what was reconciled against what? Describe matching keys, tolerances for floating-point values, many-to-many matches and break categories. What is the algorithm at scale? How did reconciliation shorten the programme?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-69</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The reconciliation service on Vault: what was reconciled against what? Describe matching keys, tolerances for floating-point values, many-to-many matches and break categories.</p>
+<ul class="q-probes"><li>What is the algorithm at scale?</li><li>How did reconciliation shorten the programme?</li></ul>
+</article>
+<article class="q-card" id="T3-70" data-id="T3-70" data-imp="4" data-diff="M" data-search="T3-70 When is a reconciliation a control, and when is it a crutch for bad architecture? When should you remove one? Which of your reconciliations would you remove?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-70</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When is a reconciliation a control, and when is it a crutch for bad architecture? When should you remove one?</p>
+<ul class="q-probes"><li>Which of your reconciliations would you remove?</li></ul>
+</article>
+</section><section class="topic-section" id="data-quality">
+<div class="section-header">
+<div><h2>11. Data Quality &amp; Governance</h2><p class="section-focus">Dimensions, NAV error prevention, rules engine, producer incentives, BCBS 239 lineage, and quantifying cost of poor quality. (9 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T3-71" data-id="T3-71" data-imp="4" data-diff="L" data-search="T3-71 Name the data quality dimensions and say how you measure each. Which dimension is worst in custody data today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-71</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Name the data quality dimensions and say how you measure each.</p>
+<ul class="q-probes"><li>Which dimension is worst in custody data today?</li></ul>
+</article>
+<article class="q-card" id="T3-72" data-id="T3-72" data-imp="3" data-diff="H" data-search="T3-72 What causes NAV errors — pricing, corporate actions, late trades, accruals, FX rates, stale positions? Where can a technology control catch each? What is the materiality threshold and what happens when it is breached?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-72</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What causes NAV errors — pricing, corporate actions, late trades, accruals, FX rates, stale positions? Where can a technology control catch each?</p>
+<ul class="q-probes"><li>What is the materiality threshold and what happens when it is breached?</li></ul>
+</article>
+<article class="q-card" id="T3-73" data-id="T3-73" data-imp="4" data-diff="H" data-search="T3-73 Give me your data quality strategy on one page: principles, ownership, controls, metrics, tooling, roadmap. What is in year one, and who is funding it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-73</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Give me your data quality strategy on one page: principles, ownership, controls, metrics, tooling, roadmap.</p>
+<ul class="q-probes"><li>What is in year one, and who is funding it?</li></ul>
+</article>
+<article class="q-card" id="T3-74" data-id="T3-74" data-imp="3" data-diff="M" data-search="T3-74 Design a data quality rules engine: rule definition, execution on stream and batch, thresholds, quarantine versus flag-and-pass, issue workflow. Who writes the rules — technology or the business?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-74</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Design a data quality rules engine: rule definition, execution on stream and batch, thresholds, quarantine versus flag-and-pass, issue workflow.</p>
+<ul class="q-probes"><li>Who writes the rules — technology or the business?</li></ul>
+</article>
+<article class="q-card" id="T3-75" data-id="T3-75" data-imp="4" data-diff="H" data-search="T3-75 How do you get a producer to fix data at source when they have no incentive to? Give an example where you succeeded.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-75</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you get a producer to fix data at source when they have no incentive to?</p>
+<ul class="q-probes"><li>Give an example where you succeeded.</li></ul>
+</article>
+<article class="q-card" id="T3-76" data-id="T3-76" data-imp="3" data-diff="M" data-search="T3-76 BCBS 239: what does it ask for, which principles matter for custody data, and how would you evidence compliance and lineage for one regulatory report? Which principle would you fail today? How long would it take you to produce that evidence today?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-76</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">BCBS 239: what does it ask for, which principles matter for custody data, and how would you evidence compliance and lineage for one regulatory report?</p>
+<ul class="q-probes"><li>Which principle would you fail today?</li><li>How long would it take you to produce that evidence today?</li></ul>
+</article>
+<article class="q-card" id="T3-77" data-id="T3-77" data-imp="4" data-diff="M" data-search="T3-77 Where is anomaly detection or machine learning useful for data quality, and where is it noise? How do you stop people ignoring the alerts after the tenth false positive?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-77</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where is anomaly detection or machine learning useful for data quality, and where is it noise?</p>
+<ul class="q-probes"><li>How do you stop people ignoring the alerts after the tenth false positive?</li></ul>
+</article>
+<article class="q-card" id="T3-78" data-id="T3-78" data-imp="4" data-diff="H" data-search="T3-78 How do you put a cost on poor data quality to justify investment? What figure did you put in the strategy?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-78</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you put a cost on poor data quality to justify investment?</p>
+<ul class="q-probes"><li>What figure did you put in the strategy?</li></ul>
+</article>
+<article class="q-card" id="T3-79" data-id="T3-79" data-imp="4" data-diff="M" data-search="T3-79 Who owns data quality — technology, operations or the business? What is the operating model? The owner says it is a technology problem. What happens next?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T3-79</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Who owns data quality — technology, operations or the business? What is the operating model?</p>
+<ul class="q-probes"><li>The owner says it is a technology problem. What happens next?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="02-architecture-messaging.html">← 02 Architecture</a>
+    <a class="pager-link" href="04-cloud-resilience.html">Next: 04 Cloud &amp; SRE →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,1 +1,992 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cloud and Resilience</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>04 · Cloud, Kubernetes, and Resilience</h1><p>Make recovery, cost, and operational risk measurable.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="05-java-delivery.html">Next: Engineering →</a></nav><section><h2>Study map</h2><ul><li>GCP, Alibaba Cloud, on-premises Kubernetes, landing zones, identity, networking, and residency.</li><li>FinOps, commitments, autoscaling, storage, egress, unit cost, and provider concentration.</li><li>Kubernetes scheduling, limits, probes, autoscaling, disruption budgets, upgrades, and multi-tenancy.</li><li>RTO, RPO, backups, restore tests, active-passive, regional failover, and game days.</li><li>SRE, SLOs, error budgets, incident command, observability, alert quality, and networking.</li></ul></section><div class="card"><h3>CV anchor</h3><p>You led the Securities Services CIO-sponsored GCP resilience review after the October 2026 outage and delivered $1.26m/year recurring savings through legacy retirement, pod consolidation, optimisation, idle-infrastructure removal, and logging reduction.</p></div><div class="card"><div class="question">What is the difference between documented and demonstrated resilience?</div><div class="answer">Documentation states an intended design. Demonstrated resilience is evidence from restore, failover, dependency, and customer-impact exercises. I look for the actual RTO, RPO, decision authority, communication path, and data integrity result.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Run a restore test and record actual RTO/RPO.</li><li>Design a multi-tenant Kubernetes cluster with safe upgrade and rollback.</li><li>Build a cost dashboard with anomaly thresholds and service owners.</li></ul></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>04 · Cloud, Kubernetes &amp; Operational Resilience — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>04 · Cloud, Kubernetes &amp; Operational Resilience</h1>
+  <p>Hybrid cloud strategy, GCP, Alibaba Cloud, Kubernetes operations, FinOps, DR &amp; DORA, SRE incident command, observability, and networking.</p>
+  <div class="header-stats">
+    <span class="stat-pill">9 sections</span>
+    <span class="stat-pill">73 questions</span>
+    <span class="stat-pill">8 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html">01 Leadership</a><a href="02-architecture-messaging.html">02 Architecture</a><a href="03-data-platforms.html">03 Data</a><a href="04-cloud-resilience.html" class="active">04 Cloud &amp; SRE</a><a href="05-java-delivery.html">05 Engineering</a><a href="06-ai-security.html">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Led the Securities Services CIO-sponsored GCP resilience review after the October 2026 outage; operate multi-cloud Kubernetes across GCP, Alibaba Cloud (mainland China), and on-premises; delivered $1.26m/year recurring savings across ~$3m infrastructure spend.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#cloud-hybrid"><div><div class="map-item-title">1. Cloud Strategy &amp; Hybrid</div><div class="map-item-desc">Multi-cloud justification, workload placement, managed-service exit plans, landing zones, residency, and concentration risk.</div></div><div class="map-item-meta"><span>7 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#gcp"><div><div class="map-item-title">2. Google Cloud Platform (GCP)</div><div class="map-item-desc">Global vs regional failure blast radius, GKE, Cloud Storage, VPC Service Controls, IAM, BigQuery/Spanner, and quotas.</div></div><div class="map-item-meta"><span>7 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#alibaba-china"><div><div class="map-item-title">3. Alibaba Cloud &amp; Mainland China</div><div class="map-item-desc">Regulatory drivers, service-parity gaps, operating with Guangzhou, cross-border access, and exit contingency.</div></div><div class="map-item-meta"><span>4 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#kubernetes"><div><div class="map-item-title">4. Kubernetes in Production</div><div class="map-item-desc">Control plane, CPU throttling, JVM memory limits, autoscaling, PDBs, DNS, multi-tenancy, GitOps, and multi-flavour upgrades.</div></div><div class="map-item-meta"><span>16 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#finops"><div><div class="map-item-title">5. FinOps &amp; Cloud Economics</div><div class="map-item-desc">Managing a $3m infrastructure budget, unit economics, safe savings levers, and cost accountability.</div></div><div class="map-item-meta"><span>5 questions</span><span>1 must-know</span></div></a><a class="map-item" href="#resilience-dr"><div><div class="map-item-title">6. Operational Resilience &amp; Disaster Recovery</div><div class="map-item-desc">The GCP resilience review, global vs regional failures, DORA/regulatory tolerances, DR testing, corruption recovery, and P1 month-end failover.</div></div><div class="map-item-meta"><span>14 questions</span><span>3 must-know</span></div></a><a class="map-item" href="#sre-incidents"><div><div class="map-item-title">7. SRE, Incident &amp; Problem Management</div><div class="map-item-desc">SLOs &amp; error budgets, major incident command, blameless postmortems, CDW stability mechanics, and change freezes.</div></div><div class="map-item-meta"><span>8 questions</span><span>3 must-know</span></div></a><a class="map-item" href="#observability"><div><div class="map-item-title">8. Observability</div><div class="map-item-desc">Executive dashboards, burn-rate alerts, OpenTelemetry async propagation, business freshness, log PII, and AIOps.</div></div><div class="map-item-meta"><span>7 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#networking-perf"><div><div class="map-item-title">9. Networking &amp; Performance</div><div class="map-item-desc">mTLS &amp; cert expiry, tail latency &amp; coordinated omission, release performance gates, queuing knees, and cross-region debugging.</div></div><div class="map-item-meta"><span>5 questions</span><span>Deep dive</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (73)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (8)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (36)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 73 of 73 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 73</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="cloud-hybrid">
+<div class="section-header">
+<div><h2>1. Cloud Strategy &amp; Hybrid</h2><p class="section-focus">Multi-cloud justification, workload placement, managed-service exit plans, landing zones, residency, and concentration risk. (7 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-01" data-id="T4-01" data-imp="5" data-diff="L" data-search="T4-01 GCP, Alibaba Cloud and on-premises: is that a strategy or an accident? What does running three cost you? If you had to collapse to two, which goes?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-01</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">GCP, Alibaba Cloud and on-premises: is that a strategy or an accident? What does running three cost you?</p>
+<ul class="q-probes"><li>If you had to collapse to two, which goes?</li></ul>
+</article>
+<article class="q-card" id="T4-02" data-id="T4-02" data-imp="4" data-diff="M" data-search="T4-02 Which workloads should not go to public cloud in a bank? Have you brought anything back on-premises? Who decides — technology, risk or the regulator?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-02</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Which workloads should not go to public cloud in a bank? Have you brought anything back on-premises?</p>
+<ul class="q-probes"><li>Who decides — technology, risk or the regulator?</li></ul>
+</article>
+<article class="q-card" id="T4-03" data-id="T4-03" data-imp="4" data-diff="M" data-search="T4-03 Cloud-native versus cloud-agnostic. How much managed-service lock-in do you accept? Dataflow only exists on GCP — what is the exit plan? How long would it take to move the FRTB pipelines off Dataflow?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-03</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Cloud-native versus cloud-agnostic. How much managed-service lock-in do you accept? Dataflow only exists on GCP — what is the exit plan?</p>
+<ul class="q-probes"><li>How long would it take to move the FRTB pipelines off Dataflow?</li></ul>
+</article>
+<article class="q-card" id="T4-04" data-id="T4-04" data-imp="4" data-diff="M" data-search="T4-04 How does a team get a new cloud project? Describe the landing zone: hierarchy, shared networking, identity, guardrails as code. How long does it take, and where is the delay?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-04</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does a team get a new cloud project? Describe the landing zone: hierarchy, shared networking, identity, guardrails as code.</p>
+<ul class="q-probes"><li>How long does it take, and where is the delay?</li></ul>
+</article>
+<article class="q-card" id="T4-05" data-id="T4-05" data-imp="3" data-diff="M" data-search="T4-05 Hybrid connectivity: dedicated interconnect, latency, egress cost, DNS. The link fails — what stops working? Is there a second path, and has it been tested?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-05</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Hybrid connectivity: dedicated interconnect, latency, egress cost, DNS. The link fails — what stops working?</p>
+<ul class="q-probes"><li>Is there a second path, and has it been tested?</li></ul>
+</article>
+<article class="q-card" id="T4-06" data-id="T4-06" data-imp="4" data-diff="M" data-search="T4-06 Data residency: what may not leave which jurisdiction, and how does the platform enforce it rather than rely on people? How would you prove it to a regulator?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-06</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Data residency: what may not leave which jurisdiction, and how does the platform enforce it rather than rely on people?</p>
+<ul class="q-probes"><li>How would you prove it to a regulator?</li></ul>
+</article>
+<article class="q-card" id="T4-07" data-id="T4-07" data-imp="4" data-diff="M" data-search="T4-07 What is your view on cloud concentration risk for the industry, and what should one bank do about it? Is multi-cloud the answer, or a more expensive problem?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-07</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is your view on cloud concentration risk for the industry, and what should one bank do about it?</p>
+<ul class="q-probes"><li>Is multi-cloud the answer, or a more expensive problem?</li></ul>
+</article>
+</section><section class="topic-section" id="gcp">
+<div class="section-header">
+<div><h2>2. Google Cloud Platform (GCP)</h2><p class="section-focus">Global vs regional failure blast radius, GKE, Cloud Storage, VPC Service Controls, IAM, BigQuery/Spanner, and quotas. (7 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-08" data-id="T4-08" data-imp="2" data-diff="L" data-search="T4-08 Zonal, regional, multi-regional and global services. Which services you depend on are global, and why does that matter? Which global dependency worries you most?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-08</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Zonal, regional, multi-regional and global services. Which services you depend on are global, and why does that matter?</p>
+<ul class="q-probes"><li>Which global dependency worries you most?</li></ul>
+</article>
+<article class="q-card" id="T4-09" data-id="T4-09" data-imp="3" data-diff="M" data-search="T4-09 GKE: Standard versus Autopilot, regional clusters, node pools, release channels, workload identity, private clusters. How do you take a cluster upgrade without tenant downtime?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-09</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">GKE: Standard versus Autopilot, regional clusters, node pools, release channels, workload identity, private clusters.</p>
+<ul class="q-probes"><li>How do you take a cluster upgrade without tenant downtime?</li></ul>
+</article>
+<article class="q-card" id="T4-10" data-id="T4-10" data-imp="2" data-diff="M" data-search="T4-10 Cloud Storage: storage classes, consistency, dual-region replication, object versioning and retention locks, customer-managed keys. What is your replication RPO between regions?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-10</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Cloud Storage: storage classes, consistency, dual-region replication, object versioning and retention locks, customer-managed keys.</p>
+<ul class="q-probes"><li>What is your replication RPO between regions?</li></ul>
+</article>
+<article class="q-card" id="T4-11" data-id="T4-11" data-imp="3" data-diff="M" data-search="T4-11 IAM on GCP: service accounts, workload identity federation, organisation policies, VPC Service Controls. What does a service perimeter protect against? How do you find over-privileged service accounts?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-11</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">IAM on GCP: service accounts, workload identity federation, organisation policies, VPC Service Controls. What does a service perimeter protect against?</p>
+<ul class="q-probes"><li>How do you find over-privileged service accounts?</li></ul>
+</article>
+<article class="q-card" id="T4-12" data-id="T4-12" data-imp="3" data-diff="M" data-search="T4-12 BigQuery, ClickHouse, or Dataflow over Cloud Storage for analytics. How do the pricing models change the design? A user runs a full scan every minute. Which model hurts more?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-12</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">BigQuery, ClickHouse, or Dataflow over Cloud Storage for analytics. How do the pricing models change the design?</p>
+<ul class="q-probes"><li>A user runs a full scan every minute. Which model hurts more?</li></ul>
+</article>
+<article class="q-card" id="T4-13" data-id="T4-13" data-imp="2" data-diff="M" data-search="T4-13 Pub/Sub, Cloud SQL, AlloyDB, Spanner. When would you use each? How does Spanner achieve external consistency? When is Spanner worth its price?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-13</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Pub/Sub, Cloud SQL, AlloyDB, Spanner. When would you use each? How does Spanner achieve external consistency?</p>
+<ul class="q-probes"><li>When is Spanner worth its price?</li></ul>
+</article>
+<article class="q-card" id="T4-14" data-id="T4-14" data-imp="3" data-diff="H" data-search="T4-14 Quotas and global configuration pushes cause outages. How do you manage quota risk and protect yourself from a provider-side control-plane failure? Which quota has bitten you?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-14</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Quotas and global configuration pushes cause outages. How do you manage quota risk and protect yourself from a provider-side control-plane failure?</p>
+<ul class="q-probes"><li>Which quota has bitten you?</li></ul>
+</article>
+</section><section class="topic-section" id="alibaba-china">
+<div class="section-header">
+<div><h2>3. Alibaba Cloud &amp; Mainland China</h2><p class="section-focus">Regulatory drivers, service-parity gaps, operating with Guangzhou, cross-border access, and exit contingency. (4 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-15" data-id="T4-15" data-imp="4" data-diff="M" data-search="T4-15 Why Alibaba Cloud? Which regulations drive it, what runs there and what data crosses the border? What approval is needed to move data out?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-15</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why Alibaba Cloud? Which regulations drive it, what runs there and what data crosses the border?</p>
+<ul class="q-probes"><li>What approval is needed to move data out?</li></ul>
+</article>
+<article class="q-card" id="T4-16" data-id="T4-16" data-imp="4" data-diff="M" data-search="T4-16 Where does service parity break between GCP and Alibaba Cloud, and how does the platform hide that? What have you had to build yourself there?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-16</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Where does service parity break between GCP and Alibaba Cloud, and how does the platform hide that?</p>
+<ul class="q-probes"><li>What have you had to build yourself there?</li></ul>
+</article>
+<article class="q-card" id="T4-17" data-id="T4-17" data-imp="3" data-diff="M" data-search="T4-17 Operating in mainland China: connectivity, the Guangzhou team, access for staff outside China, differences in the deployment pipeline. Who can access production there, and from where?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-17</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Operating in mainland China: connectivity, the Guangzhou team, access for staff outside China, differences in the deployment pipeline.</p>
+<ul class="q-probes"><li>Who can access production there, and from where?</li></ul>
+</article>
+<article class="q-card" id="T4-18" data-id="T4-18" data-imp="4" data-diff="H" data-search="T4-18 What is the geopolitical and exit risk of a Chinese cloud provider, and what is the contingency? How long would a move to another provider inside China take?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-18</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is the geopolitical and exit risk of a Chinese cloud provider, and what is the contingency?</p>
+<ul class="q-probes"><li>How long would a move to another provider inside China take?</li></ul>
+</article>
+</section><section class="topic-section" id="kubernetes">
+<div class="section-header">
+<div><h2>4. Kubernetes in Production</h2><p class="section-focus">Control plane, CPU throttling, JVM memory limits, autoscaling, PDBs, DNS, multi-tenancy, GitOps, and multi-flavour upgrades. (16 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-19" data-id="T4-19" data-imp="2" data-diff="L" data-search="T4-19 Describe the Kubernetes architecture. What happens, step by step, when you apply a Deployment? The API server is unavailable. What still works?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-19</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Describe the Kubernetes architecture. What happens, step by step, when you apply a Deployment?</p>
+<ul class="q-probes"><li>The API server is unavailable. What still works?</li></ul>
+</article>
+<article class="q-card" id="T4-20" data-id="T4-20" data-imp="3" data-diff="M" data-search="T4-20 Requests versus limits, QoS classes, CPU throttling, OOMKilled. Should you set CPU limits? How do you set requests for 8,000 pipelines you did not write?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-20</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Requests versus limits, QoS classes, CPU throttling, OOMKilled. Should you set CPU limits?</p>
+<ul class="q-probes"><li>How do you set requests for 8,000 pipelines you did not write?</li></ul>
+</article>
+<article class="q-card" id="T4-21" data-id="T4-21" data-imp="3" data-diff="M" data-search="T4-21 Running the JVM in a container: heap sizing, native memory, GC threads against a CPU limit, start-up time. The pod is OOM-killed but the heap is half empty. Why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-21</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Running the JVM in a container: heap sizing, native memory, GC threads against a CPU limit, start-up time.</p>
+<ul class="q-probes"><li>The pod is OOM-killed but the heap is half empty. Why?</li></ul>
+</article>
+<article class="q-card" id="T4-22" data-id="T4-22" data-imp="3" data-diff="M" data-search="T4-22 Horizontal, vertical and cluster autoscaling; event-driven scaling on Kafka lag. Would you scale pipelines to zero? What stops autoscaling amplifying an incident?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-22</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Horizontal, vertical and cluster autoscaling; event-driven scaling on Kafka lag. Would you scale pipelines to zero?</p>
+<ul class="q-probes"><li>What stops autoscaling amplifying an incident?</li></ul>
+</article>
+<article class="q-card" id="T4-23" data-id="T4-23" data-imp="1" data-diff="M" data-search="T4-23 Affinity, topology spread, taints and tolerations, priority and pre-emption, pod disruption budgets. A node drain evicts every replica of a service at once. What was missing?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-23</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Affinity, topology spread, taints and tolerations, priority and pre-emption, pod disruption budgets.</p>
+<ul class="q-probes"><li>A node drain evicts every replica of a service at once. What was missing?</li></ul>
+</article>
+<article class="q-card" id="T4-24" data-id="T4-24" data-imp="3" data-diff="M" data-search="T4-24 Liveness, readiness and start-up probes. Describe a misconfiguration that causes a cascading restart. Should a readiness probe check downstream dependencies?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-24</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Liveness, readiness and start-up probes. Describe a misconfiguration that causes a cascading restart.</p>
+<ul class="q-probes"><li>Should a readiness probe check downstream dependencies?</li></ul>
+</article>
+<article class="q-card" id="T4-25" data-id="T4-25" data-imp="1" data-diff="M" data-search="T4-25 Services, Ingress or Gateway API, network policy, cluster DNS. What DNS problems have you hit? Intermittent five-second DNS delays. What is the cause?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-25</span>
+<span class="badge imp-1">1/5 · Detail</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Services, Ingress or Gateway API, network policy, cluster DNS. What DNS problems have you hit?</p>
+<ul class="q-probes"><li>Intermittent five-second DNS delays. What is the cause?</li></ul>
+</article>
+<article class="q-card" id="T4-26" data-id="T4-26" data-imp="3" data-diff="M" data-search="T4-26 Multi-tenancy on Kubernetes: namespaces, quotas, RBAC, network policy, pod security. Namespace per tenant or cluster per tenant? What can a tenant with namespace admin do to its neighbours?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-26</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Multi-tenancy on Kubernetes: namespaces, quotas, RBAC, network policy, pod security. Namespace per tenant or cluster per tenant?</p>
+<ul class="q-probes"><li>What can a tenant with namespace admin do to its neighbours?</li></ul>
+</article>
+<article class="q-card" id="T4-27" data-id="T4-27" data-imp="3" data-diff="M" data-search="T4-27 Would you run Kafka or ClickHouse on Kubernetes with an operator? What are the risks? A node dies with a broker&#x27;s disk attached. What happens?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-27</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Would you run Kafka or ClickHouse on Kubernetes with an operator? What are the risks?</p>
+<ul class="q-probes"><li>A node dies with a broker&#x27;s disk attached. What happens?</li></ul>
+</article>
+<article class="q-card" id="T4-28" data-id="T4-28" data-imp="3" data-diff="M" data-search="T4-28 Rolling updates, surge and unavailable settings, progressive delivery, GitOps. Helm or Kustomize? How do you roll back a bad configuration that has already synced everywhere?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-28</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Rolling updates, surge and unavailable settings, progressive delivery, GitOps. Helm or Kustomize?</p>
+<ul class="q-probes"><li>How do you roll back a bad configuration that has already synced everywhere?</li></ul>
+</article>
+<article class="q-card" id="T4-29" data-id="T4-29" data-imp="3" data-diff="M" data-search="T4-29 Cluster upgrades across three Kubernetes flavours with 12 tenants: API deprecations, node rotation, testing, rollback. A tenant uses a removed API. Who fixes it, and who can block the upgrade?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-29</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Cluster upgrades across three Kubernetes flavours with 12 tenants: API deprecations, node rotation, testing, rollback.</p>
+<ul class="q-probes"><li>A tenant uses a removed API. Who fixes it, and who can block the upgrade?</li></ul>
+</article>
+<article class="q-card" id="T4-30" data-id="T4-30" data-imp="2" data-diff="M" data-search="T4-30 Secrets: native secrets, external secret stores, rotation without restarts. A secret leaks into a log. What is the procedure?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-30</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Secrets: native secrets, external secret stores, rotation without restarts.</p>
+<ul class="q-probes"><li>A secret leaks into a log. What is the procedure?</li></ul>
+</article>
+<article class="q-card" id="T4-31" data-id="T4-31" data-imp="2" data-diff="H" data-search="T4-31 Pods are running and ready, but p99 latency tripled after a node-pool change. How do you debug it? It turns out to be CPU throttling. How could you have seen that sooner?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-31</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Pods are running and ready, but p99 latency tripled after a node-pool change. How do you debug it?</p>
+<ul class="q-probes"><li>It turns out to be CPU throttling. How could you have seen that sooner?</li></ul>
+</article>
+<article class="q-card" id="T4-32" data-id="T4-32" data-imp="2" data-diff="M" data-search="T4-32 Operators and custom resources. Would you model a pipeline as a custom resource? What do you gain over a deployment template, and what do you take on?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-32</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Operators and custom resources. Would you model a pipeline as a custom resource?</p>
+<ul class="q-probes"><li>What do you gain over a deployment template, and what do you take on?</li></ul>
+</article>
+<article class="q-card" id="T4-33" data-id="T4-33" data-imp="3" data-diff="M" data-search="T4-33 On-premises Kubernetes: who runs it, what are the capacity lead times and how does it differ from a managed service? How long to add capacity, and how do you plan around that?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-33</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">On-premises Kubernetes: who runs it, what are the capacity lead times and how does it differ from a managed service?</p>
+<ul class="q-probes"><li>How long to add capacity, and how do you plan around that?</li></ul>
+</article>
+<article class="q-card" id="T4-34" data-id="T4-34" data-imp="2" data-diff="M" data-search="T4-34 A pod is stuck in CrashLoopBackOff only in one region. Walk me through it. The logs are empty. Now what?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-34</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A pod is stuck in CrashLoopBackOff only in one region. Walk me through it.</p>
+<ul class="q-probes"><li>The logs are empty. Now what?</li></ul>
+</article>
+</section><section class="topic-section" id="finops">
+<div class="section-header">
+<div><h2>5. FinOps &amp; Cloud Economics</h2><p class="section-focus">Managing a $3m infrastructure budget, unit economics, safe savings levers, and cost accountability. (5 questions · 1 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-35" data-id="T4-35" data-imp="5" data-diff="H" data-search="T4-35 How do you manage a USD 3m infrastructure budget: visibility, allocation, forecasting, anomaly detection? How early do you see an overspend?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-35</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you manage a USD 3m infrastructure budget: visibility, allocation, forecasting, anomaly detection?</p>
+<ul class="q-probes"><li>How early do you see an overspend?</li></ul>
+</article>
+<article class="q-card" id="T4-36" data-id="T4-36" data-imp="3" data-diff="M" data-search="T4-36 Rightsizing, commitments, spot capacity, autoscaling, storage tiering, log volume, egress. Which lever gave you the most? Which lever did you avoid because of resilience risk?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-36</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Rightsizing, commitments, spot capacity, autoscaling, storage tiering, log volume, egress. Which lever gave you the most?</p>
+<ul class="q-probes"><li>Which lever did you avoid because of resilience risk?</li></ul>
+</article>
+<article class="q-card" id="T4-37" data-id="T4-37" data-imp="4" data-diff="M" data-search="T4-37 Do you know your unit cost — per pipeline, per tenant, per report? How has it moved over two years?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-37</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Do you know your unit cost — per pipeline, per tenant, per report?</p>
+<ul class="q-probes"><li>How has it moved over two years?</li></ul>
+</article>
+<article class="q-card" id="T4-38" data-id="T4-38" data-imp="4" data-diff="H" data-search="T4-38 Finance wants 20% off infrastructure next year without adding risk. What is your plan? What would you refuse to cut?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-38</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Finance wants 20% off infrastructure next year without adding risk. What is your plan?</p>
+<ul class="q-probes"><li>What would you refuse to cut?</li></ul>
+</article>
+<article class="q-card" id="T4-39" data-id="T4-39" data-imp="4" data-diff="M" data-search="T4-39 How do you stop engineers treating cloud as free? Do teams see their own bill?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-39</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you stop engineers treating cloud as free?</p>
+<ul class="q-probes"><li>Do teams see their own bill?</li></ul>
+</article>
+</section><section class="topic-section" id="resilience-dr">
+<div class="section-header">
+<div><h2>6. Operational Resilience &amp; Disaster Recovery</h2><p class="section-focus">The GCP resilience review, global vs regional failures, DORA/regulatory tolerances, DR testing, corruption recovery, and P1 month-end failover. (14 questions · 3 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-40" data-id="T4-40" data-imp="4" data-diff="L" data-search="T4-40 Define RTO, RPO, MTTR. Three dependencies at 99.9% in series — what is your availability? What recovery time have you demonstrated, as opposed to documented?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-40</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Define RTO, RPO, MTTR. Three dependencies at 99.9% in series — what is your availability?</p>
+<ul class="q-probes"><li>What recovery time have you demonstrated, as opposed to documented?</li></ul>
+</article>
+<article class="q-card" id="T4-41" data-id="T4-41" data-imp="4" data-diff="M" data-search="T4-41 Backup and restore, pilot light, warm standby, active-passive, active-active. Which do you use for each of your platforms and why? Which platform&#x27;s DR are you least confident in?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-41</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Backup and restore, pilot light, warm standby, active-passive, active-active. Which do you use for each of your platforms and why?</p>
+<ul class="q-probes"><li>Which platform&#x27;s DR are you least confident in?</li></ul>
+</article>
+<article class="q-card" id="T4-42" data-id="T4-42" data-imp="5" data-diff="H" data-search="T4-42 The GCP resilience review: what was the scope and method? How did you assess that many teams quickly and consistently? What did the October outage actually affect, for how long and with what client impact? What are the three systemic findings? What did you recommend, what does it cost and who owns delivery? Which recommendation was rejected and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-42</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The GCP resilience review: what was the scope and method? How did you assess that many teams quickly and consistently?</p>
+<ul class="q-probes"><li>What did the October outage actually affect, for how long and with what client impact?</li><li>What are the three systemic findings?</li><li>What did you recommend, what does it cost and who owns delivery?</li><li>Which recommendation was rejected and why?</li></ul>
+</article>
+<article class="q-card" id="T4-43" data-id="T4-43" data-imp="5" data-diff="H" data-search="T4-43 Single region, multi-region or multi-cloud for important business services? A regional outage and a global control-plane outage are different. Multi-region does not save you from the second — what does? What does that cost, and who should pay?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-43</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Single region, multi-region or multi-cloud for important business services? A regional outage and a global control-plane outage are different. Multi-region does not save you from the second — what does?</p>
+<ul class="q-probes"><li>What does that cost, and who should pay?</li></ul>
+</article>
+<article class="q-card" id="T4-44" data-id="T4-44" data-imp="4" data-diff="M" data-search="T4-44 If you cannot deploy, scale or change configuration for six hours, what keeps running? What about autoscaling and certificate renewal during that window?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-44</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">If you cannot deploy, scale or change configuration for six hours, what keeps running?</p>
+<ul class="q-probes"><li>What about autoscaling and certificate renewal during that window?</li></ul>
+</article>
+<article class="q-card" id="T4-45" data-id="T4-45" data-imp="3" data-diff="M" data-search="T4-45 How do you find hidden dependencies — identity, DNS, key management, the artifact registry, CI/CD, even the monitoring that runs in the same cloud? Which hidden dependency surprised people in your review?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-45</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you find hidden dependencies — identity, DNS, key management, the artifact registry, CI/CD, even the monitoring that runs in the same cloud?</p>
+<ul class="q-probes"><li>Which hidden dependency surprised people in your review?</li></ul>
+</article>
+<article class="q-card" id="T4-46" data-id="T4-46" data-imp="4" data-diff="M" data-search="T4-46 How does your review map to regulatory expectations: important business services, impact tolerances, severe but plausible scenarios, third-party and critical-third-party rules, DORA? Which important business services depend on your platforms?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-46</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How does your review map to regulatory expectations: important business services, impact tolerances, severe but plausible scenarios, third-party and critical-third-party rules, DORA?</p>
+<ul class="q-probes"><li>Which important business services depend on your platforms?</li></ul>
+</article>
+<article class="q-card" id="T4-47" data-id="T4-47" data-imp="4" data-diff="H" data-search="T4-47 Is a stressed exit from a cloud provider realistic? What would you tell the regulator? What is the honest timescale?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-47</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Is a stressed exit from a cloud provider realistic? What would you tell the regulator?</p>
+<ul class="q-probes"><li>What is the honest timescale?</li></ul>
+</article>
+<article class="q-card" id="T4-48" data-id="T4-48" data-imp="4" data-diff="M" data-search="T4-48 How often do you test DR, and how real is the test? What did the last one find? Was production traffic actually served from the secondary?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-48</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How often do you test DR, and how real is the test? What did the last one find?</p>
+<ul class="q-probes"><li>Was production traffic actually served from the secondary?</li></ul>
+</article>
+<article class="q-card" id="T4-49" data-id="T4-49" data-imp="4" data-diff="M" data-search="T4-49 Corrupt data replicates to the DR site as faithfully as good data. How do you recover? How do you prove restores work? How far back can you restore, and how long does it take?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-49</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Corrupt data replicates to the DR site as faithfully as good data. How do you recover? How do you prove restores work?</p>
+<ul class="q-probes"><li>How far back can you restore, and how long does it take?</li></ul>
+</article>
+<article class="q-card" id="T4-50" data-id="T4-50" data-imp="4" data-diff="M" data-search="T4-50 Chaos engineering and game days in a bank. What is allowed in production and what have you run? What would you like to run and are not allowed to?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-50</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Chaos engineering and game days in a bank. What is allowed in production and what have you run?</p>
+<ul class="q-probes"><li>What would you like to run and are not allowed to?</li></ul>
+</article>
+<article class="q-card" id="T4-51" data-id="T4-51" data-imp="5" data-diff="H" data-search="T4-51 A regional outage starts at 06:30 London time on month-end. You are incident lead for Unity. Talk me through the first hour. At what point do you invoke failover, and who authorises it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-51</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A regional outage starts at 06:30 London time on month-end. You are incident lead for Unity. Talk me through the first hour.</p>
+<ul class="q-probes"><li>At what point do you invoke failover, and who authorises it?</li></ul>
+</article>
+<article class="q-card" id="T4-52" data-id="T4-52" data-imp="4" data-diff="M" data-search="T4-52 Resilience costs money. How do you tier services and decide which get active-active? Who decides the tier — technology or the business?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-52</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Resilience costs money. How do you tier services and decide which get active-active?</p>
+<ul class="q-probes"><li>Who decides the tier — technology or the business?</li></ul>
+</article>
+<article class="q-card" id="T4-53" data-id="T4-53" data-imp="4" data-diff="M" data-search="T4-53 What is the role of Operations and manual workarounds in resilience? When were the manual procedures last rehearsed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-53</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is the role of Operations and manual workarounds in resilience?</p>
+<ul class="q-probes"><li>When were the manual procedures last rehearsed?</li></ul>
+</article>
+</section><section class="topic-section" id="sre-incidents">
+<div class="section-header">
+<div><h2>7. SRE, Incident &amp; Problem Management</h2><p class="section-focus">SLOs &amp; error budgets, major incident command, blameless postmortems, CDW stability mechanics, and change freezes. (8 questions · 3 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-54" data-id="T4-54" data-imp="4" data-diff="L" data-search="T4-54 SLI, SLO, SLA, error budget. Define an SLO for client report delivery and one for a Unity pipeline. What happens when the error budget is exhausted?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-54</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">SLI, SLO, SLA, error budget. Define an SLO for client report delivery and one for a Unity pipeline.</p>
+<ul class="q-probes"><li>What happens when the error budget is exhausted?</li></ul>
+</article>
+<article class="q-card" id="T4-55" data-id="T4-55" data-imp="5" data-diff="H" data-search="T4-55 How is a major incident run: roles, communication, severity, escalation? What is your own role during a P1? When do you take over from your lead, and when do you stay out?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-55</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How is a major incident run: roles, communication, severity, escalation? What is your own role during a P1?</p>
+<ul class="q-probes"><li>When do you take over from your lead, and when do you stay out?</li></ul>
+</article>
+<article class="q-card" id="T4-56" data-id="T4-56" data-imp="5" data-diff="H" data-search="T4-56 How do you run a blameless post-incident review and make sure the actions are done? Name one that changed your architecture. What proportion of actions close on time?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-56</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you run a blameless post-incident review and make sure the actions are done? Name one that changed your architecture.</p>
+<ul class="q-probes"><li>What proportion of actions close on time?</li></ul>
+</article>
+<article class="q-card" id="T4-57" data-id="T4-57" data-imp="5" data-diff="H" data-search="T4-57 Mechanically, how did you run the CDW stability programme: cadence, tracking, prioritisation, exit criteria? How did you decide it was finished?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-57</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Mechanically, how did you run the CDW stability programme: cadence, tracking, prioritisation, exit criteria?</p>
+<ul class="q-probes"><li>How did you decide it was finished?</li></ul>
+</article>
+<article class="q-card" id="T4-58" data-id="T4-58" data-imp="3" data-diff="M" data-search="T4-58 Toil and on-call health across four locations. What does your follow-the-sun model look like? How many out-of-hours pages per engineer per week?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-58</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Toil and on-call health across four locations. What does your follow-the-sun model look like?</p>
+<ul class="q-probes"><li>How many out-of-hours pages per engineer per week?</li></ul>
+</article>
+<article class="q-card" id="T4-59" data-id="T4-59" data-imp="4" data-diff="M" data-search="T4-59 Change is the top cause of incidents. Are change freezes a good idea? What happens in the first week after a freeze lifts?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-59</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Change is the top cause of incidents. Are change freezes a good idea?</p>
+<ul class="q-probes"><li>What happens in the first week after a freeze lifts?</li></ul>
+</article>
+<article class="q-card" id="T4-60" data-id="T4-60" data-imp="4" data-diff="H" data-search="T4-60 When incident count is your KPI, how do you keep reporting honest? Have you ever reclassified an incident downwards?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-60</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">When incident count is your KPI, how do you keep reporting honest?</p>
+<ul class="q-probes"><li>Have you ever reclassified an incident downwards?</li></ul>
+</article>
+<article class="q-card" id="T4-61" data-id="T4-61" data-imp="4" data-diff="M" data-search="T4-61 How do you decide between fixing forward and rolling back? Who makes the call at 2 a.m.?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-61</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you decide between fixing forward and rolling back?</p>
+<ul class="q-probes"><li>Who makes the call at 2 a.m.?</li></ul>
+</article>
+</section><section class="topic-section" id="observability">
+<div class="section-header">
+<div><h2>8. Observability</h2><p class="section-focus">Executive dashboards, burn-rate alerts, OpenTelemetry async propagation, business freshness, log PII, and AIOps. (7 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-62" data-id="T4-62" data-imp="4" data-diff="L" data-search="T4-62 Metrics, logs and traces. What is on the Unity dashboard you personally look at? What is missing from it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-62</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Metrics, logs and traces. What is on the Unity dashboard you personally look at?</p>
+<ul class="q-probes"><li>What is missing from it?</li></ul>
+</article>
+<article class="q-card" id="T4-63" data-id="T4-63" data-imp="3" data-diff="M" data-search="T4-63 Symptom alerts versus cause alerts, burn-rate alerts, alert fatigue. How exactly did better alerting reduce incidents? What share of pages needed a human to act?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-63</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Symptom alerts versus cause alerts, burn-rate alerts, alert fatigue. How exactly did better alerting reduce incidents?</p>
+<ul class="q-probes"><li>What share of pages needed a human to act?</li></ul>
+</article>
+<article class="q-card" id="T4-64" data-id="T4-64" data-imp="3" data-diff="M" data-search="T4-64 OpenTelemetry: context propagation across asynchronous boundaries, sampling, cardinality and cost. What does observability cost as a share of infrastructure?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-64</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">OpenTelemetry: context propagation across asynchronous boundaries, sampling, cardinality and cost.</p>
+<ul class="q-probes"><li>What does observability cost as a share of infrastructure?</li></ul>
+</article>
+<article class="q-card" id="T4-65" data-id="T4-65" data-imp="4" data-diff="M" data-search="T4-65 Business-level observability: how do you detect a late or incomplete data feed before the client does? Give an example where you caught it first.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-65</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Business-level observability: how do you detect a late or incomplete data feed before the client does?</p>
+<ul class="q-probes"><li>Give an example where you caught it first.</li></ul>
+</article>
+<article class="q-card" id="T4-66" data-id="T4-66" data-imp="3" data-diff="M" data-search="T4-66 Log cost, retention, structure and personal data in logs. How do you find personal data that is already in the logs?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-66</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Log cost, retention, structure and personal data in logs.</p>
+<ul class="q-probes"><li>How do you find personal data that is already in the logs?</li></ul>
+</article>
+<article class="q-card" id="T4-67" data-id="T4-67" data-imp="3" data-diff="M" data-search="T4-67 What is your tooling, and what would you change? How many tools, and how many do engineers actually open?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-67</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is your tooling, and what would you change?</p>
+<ul class="q-probes"><li>How many tools, and how many do engineers actually open?</li></ul>
+</article>
+<article class="q-card" id="T4-68" data-id="T4-68" data-imp="4" data-diff="M" data-search="T4-68 AI in operations: anomaly detection, incident summarisation, automated remediation. What is real today? Would you let it act in production unattended?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-68</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">AI in operations: anomaly detection, incident summarisation, automated remediation. What is real today?</p>
+<ul class="q-probes"><li>Would you let it act in production unattended?</li></ul>
+</article>
+</section><section class="topic-section" id="networking-perf">
+<div class="section-header">
+<div><h2>9. Networking &amp; Performance</h2><p class="section-focus">mTLS &amp; cert expiry, tail latency &amp; coordinated omission, release performance gates, queuing knees, and cross-region debugging. (5 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T4-69" data-id="T4-69" data-imp="3" data-diff="M" data-search="T4-69 Walk through a TLS handshake and mutual TLS. How do you prevent a certificate-expiry outage? Has a certificate expiry ever caused you an outage?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-69</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Walk through a TLS handshake and mutual TLS. How do you prevent a certificate-expiry outage?</p>
+<ul class="q-probes"><li>Has a certificate expiry ever caused you an outage?</li></ul>
+</article>
+<article class="q-card" id="T4-70" data-id="T4-70" data-imp="3" data-diff="M" data-search="T4-70 Why do averages lie? Explain tail latency amplification and coordinated omission. Which percentile do you alert on, and why?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-70</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why do averages lie? Explain tail latency amplification and coordinated omission.</p>
+<ul class="q-probes"><li>Which percentile do you alert on, and why?</li></ul>
+</article>
+<article class="q-card" id="T4-71" data-id="T4-71" data-imp="3" data-diff="M" data-search="T4-71 Your release gate requires performance evidence. What counts as acceptable evidence? Who checks the evidence, and have you rejected any?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-71</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Your release gate requires performance evidence. What counts as acceptable evidence?</p>
+<ul class="q-probes"><li>Who checks the evidence, and have you rejected any?</li></ul>
+</article>
+<article class="q-card" id="T4-72" data-id="T4-72" data-imp="3" data-diff="M" data-search="T4-72 Why does latency rise sharply as utilisation approaches 100%? How does that inform headroom? What utilisation do you target?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-72</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why does latency rise sharply as utilisation approaches 100%? How does that inform headroom?</p>
+<ul class="q-probes"><li>What utilisation do you target?</li></ul>
+</article>
+<article class="q-card" id="T4-73" data-id="T4-73" data-imp="2" data-diff="M" data-search="T4-73 A service is slow only when called from another region. What do you check? How would you prove it is the network and not the application?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T4-73</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A service is slow only when called from another region. What do you check?</p>
+<ul class="q-probes"><li>How would you prove it is the network and not the application?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="03-data-platforms.html">← 03 Data</a>
+    <a class="pager-link" href="05-java-delivery.html">Next: 05 Engineering →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

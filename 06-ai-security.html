@@ -1,1 +1,602 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Security and Governance</title><link rel="stylesheet" href="styles.css"></head><body><header><h1>06 · AI, Security, and Governance</h1><p>Scale innovation with controls that are enforced, measurable, and explainable.</p></header><main class="wrap"><nav><a href="index.html">Home</a><a href="07-interview-practice.html">Next: Interview practice →</a></nav><section><h2>Study map</h2><ul><li>Three lines of defence, identity, secrets, vulnerability management, OWASP, zero trust, and cyber recovery.</li><li>AI adoption baselines, productivity attribution, quality, cost, adoption, and guardrails.</li><li>Agents, RAG, tool permissions, prompt injection, untrusted text, evaluation, and auditability.</li><li>Data leakage, intellectual property, model risk, regulation, accountability, and change approval.</li></ul></section><div class="card"><h3>CV anchor</h3><p>You scaled Claude Code and GitHub Copilot across 49 engineers with human review and automated testing, measured a 23.9% efficiency gain, and deployed an agentic change-risk workflow.</p></div><div class="card"><div class="question">How do you make AI adoption credible?</div><div class="answer">Define the baseline and measurement period, compare like-for-like work, measure quality and rework as well as speed, track tool cost, and report uncertainty. Guardrails should be enforced through permissions, scanning, testing, and review rather than relying on individual caution.</div></div><div class="card follow"><h3>Exercises</h3><ul><li>Create an AI use-case portfolio with value, risk, owner, and stop criteria.</li><li>Threat-model an agent that reads tickets and proposes changes.</li><li>Write a policy for client data, model use, generated code, and incident accountability.</li></ul></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>06 · AI, Security &amp; Governance — Head of Engineering Learning Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Head of Engineering · Director · Platform Lead Interview Prep</div>
+  <h1>06 · AI, Security &amp; Governance</h1>
+  <p>Technology risk &amp; controls, cyber recovery, governed AI adoption (23.9% gain), agentic change-risk systems, RAG, prompt injection, and AI strategy.</p>
+  <div class="header-stats">
+    <span class="stat-pill">4 sections</span>
+    <span class="stat-pill">43 questions</span>
+    <span class="stat-pill">6 Must-Know (5/5)</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="top-nav" aria-label="Module navigation"><a href="index.html">Home</a><a href="01-leadership-strategy.html">01 Leadership</a><a href="02-architecture-messaging.html">02 Architecture</a><a href="03-data-platforms.html">03 Data</a><a href="04-cloud-resilience.html">04 Cloud &amp; SRE</a><a href="05-java-delivery.html">05 Engineering</a><a href="06-ai-security.html" class="active">06 AI &amp; Security</a><a href="07-interview-practice.html">07 Behavioural &amp; Cases</a><a href="INTERVIEW_WORKBOOK.html">Workbook</a></nav>
+  <div class="panel anchor-banner">
+    <h3>Your CV Evidence Anchor</h3>
+    <p>Rolled out Claude Code and GitHub Copilot across 49 engineers with guardrails, measuring a 23.9% efficiency gain; built an agentic change-risk workflow integrated with Jira/change management; raised a management self-identified control issue to close audit &amp; vulnerability gaps.</p>
+  </div>
+  <div class="panel section-map" id="section-map"><h2>Sections in this module — jump to any topic</h2><div class="map-grid"><a class="map-item" href="#security-risk"><div><div class="map-item-title">1. Security, Technology Risk &amp; Controls</div><div class="map-item-desc">Three lines of defence, self-identified issues, JML/PAM, vulnerabilities, threat modelling, tenant isolation, zero trust, and cyber recovery.</div></div><div class="map-item-meta"><span>16 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#ai-adoption"><div><div class="map-item-title">2. AI Adoption &amp; Credible Measurement</div><div class="map-item-desc">Defending the 23.9% gain, separating signal from noise, enforced guardrails, review bottlenecks, and junior growth.</div></div><div class="map-item-meta"><span>10 questions</span><span>4 must-know</span></div></a><a class="map-item" href="#agentic-engineering"><div><div class="map-item-title">3. Agentic Systems &amp; AI Engineering</div><div class="map-item-desc">Change-risk agent architecture, RAG evaluation, MCP tool permissions, prompt injection, non-determinism, token cost, and agent-readable repos.</div></div><div class="map-item-meta"><span>10 questions</span><span>Deep dive</span></div></a><a class="map-item" href="#ai-governance"><div><div class="map-item-title">4. AI Governance &amp; Executive Strategy</div><div class="map-item-desc">Model risk &amp; EU AI Act, data leakage enforcement, IP/licensing, accountability, workforce planning, and 6-month AI agenda.</div></div><div class="map-item-meta"><span>7 questions</span><span>2 must-know</span></div></a></div></div>
+  
+<div class="toolbar" role="region" aria-label="Filter questions">
+  <div class="toolbar-row">
+    <input id="q-search" class="search-input" type="search" placeholder="Search questions by keyword, tech, or ID (e.g. T1-02, Kafka, ClickHouse)..." aria-label="Search questions">
+    <div class="filter-pills">
+      <button type="button" class="filter-btn active" data-filter="all">All (43)</button>
+      <button type="button" class="filter-btn" data-filter="p5">Must-Know 5/5 (6)</button>
+      <button type="button" class="filter-btn" data-filter="p45">High + Must-Know 4–5 (19)</button>
+      <button type="button" class="filter-btn" data-filter="hard">Hard Only</button>
+      <button type="button" class="filter-btn" data-filter="todo">Unreviewed</button>
+      <button type="button" class="filter-btn" id="toggle-probes">Hide follow-up probes</button>
+    </div>
+  </div>
+  <div class="toolbar-status">
+    <div><strong id="visible-count">Showing 43 of 43 questions</strong> · <span id="reviewed-count">Reviewed: 0 / 43</span></div>
+    <div class="legend-inline">
+      <span>Importance:</span>
+      <span class="badge imp-5">5/5 Must-Know</span>
+      <span class="badge imp-4">4/5 High</span>
+      <span class="badge imp-3">3/5 Core</span>
+      <span class="badge imp-2">1–2/5 Depth</span>
+    </div>
+  </div>
+</div>
+
+  <div id="empty-state" class="empty-state">No questions match your current filter or search. Try clearing the search box or switching to <strong>All</strong>.</div>
+  <section class="topic-section" id="security-risk">
+<div class="section-header">
+<div><h2>1. Security, Technology Risk &amp; Controls</h2><p class="section-focus">Three lines of defence, self-identified issues, JML/PAM, vulnerabilities, threat modelling, tenant isolation, zero trust, and cyber recovery. (16 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-28" data-id="T6-28" data-imp="4" data-diff="L" data-search="T6-28 Explain the three lines of defence and where you sit. Give an example where working with the second line improved a control.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-28</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain the three lines of defence and where you sit.</p>
+<ul class="q-probes"><li>Give an example where working with the second line improved a control.</li></ul>
+</article>
+<article class="q-card" id="T6-29" data-id="T6-29" data-imp="4" data-diff="H" data-search="T6-29 The self-identified issue: what control gaps did you find, how did you find them and why raise it formally? What is the remediation plan and who owns it? What would have happened if audit had found it first?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-29</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The self-identified issue: what control gaps did you find, how did you find them and why raise it formally?</p>
+<ul class="q-probes"><li>What is the remediation plan and who owns it?</li><li>What would have happened if audit had found it first?</li></ul>
+</article>
+<article class="q-card" id="T6-30" data-id="T6-30" data-imp="2" data-diff="M" data-search="T6-30 Identity and access: joiners, movers and leavers, privileged access, recertification, toxic combinations, break-glass. How quickly is a leaver&#x27;s access removed, and how do you know?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-30</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Identity and access: joiners, movers and leavers, privileged access, recertification, toxic combinations, break-glass.</p>
+<ul class="q-probes"><li>How quickly is a leaver&#x27;s access removed, and how do you know?</li></ul>
+</article>
+<article class="q-card" id="T6-31" data-id="T6-31" data-imp="2" data-diff="M" data-search="T6-31 Service accounts and secrets: rotation, vaulting, detecting secrets in code. A credential was committed to a repository two years ago. What do you do?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-31</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Service accounts and secrets: rotation, vaulting, detecting secrets in code.</p>
+<ul class="q-probes"><li>A credential was committed to a repository two years ago. What do you do?</li></ul>
+</article>
+<article class="q-card" id="T6-32" data-id="T6-32" data-imp="3" data-diff="M" data-search="T6-32 Vulnerability management: remediation timelines by severity, how you track them across four platforms, how you handle a critical zero-day. What is your current backlog and oldest open critical?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-32</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Vulnerability management: remediation timelines by severity, how you track them across four platforms, how you handle a critical zero-day.</p>
+<ul class="q-probes"><li>What is your current backlog and oldest open critical?</li></ul>
+</article>
+<article class="q-card" id="T6-33" data-id="T6-33" data-imp="2" data-diff="M" data-search="T6-33 Static, dynamic and composition analysis, container scanning. Where does each sit in the pipeline? How do you manage false positives? What blocks the pipeline, and who can override?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-33</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Static, dynamic and composition analysis, container scanning. Where does each sit in the pipeline? How do you manage false positives?</p>
+<ul class="q-probes"><li>What blocks the pipeline, and who can override?</li></ul>
+</article>
+<article class="q-card" id="T6-34" data-id="T6-34" data-imp="3" data-diff="M" data-search="T6-34 Threat-model a multi-tenant integration platform. What are the top threats? Which one have you not mitigated?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-34</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Threat-model a multi-tenant integration platform. What are the top threats?</p>
+<ul class="q-probes"><li>Which one have you not mitigated?</li></ul>
+</article>
+<article class="q-card" id="T6-35" data-id="T6-35" data-imp="2" data-diff="M" data-search="T6-35 The OWASP Top 10. Pick three and explain how your platforms defend against them. Which one is your estate weakest on?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-35</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The OWASP Top 10. Pick three and explain how your platforms defend against them.</p>
+<ul class="q-probes"><li>Which one is your estate weakest on?</li></ul>
+</article>
+<article class="q-card" id="T6-36" data-id="T6-36" data-imp="2" data-diff="M" data-search="T6-36 Encryption in transit and at rest, key management, customer-managed keys, key rotation. A key is compromised. What is the procedure?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-36</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Encryption in transit and at rest, key management, customer-managed keys, key rotation.</p>
+<ul class="q-probes"><li>A key is compromised. What is the procedure?</li></ul>
+</article>
+<article class="q-card" id="T6-37" data-id="T6-37" data-imp="4" data-diff="M" data-search="T6-37 Data classification and loss prevention. How does a shared platform protect one tenant&#x27;s client data from another tenant? Has data ever crossed a tenant boundary?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-37</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Data classification and loss prevention. How does a shared platform protect one tenant&#x27;s client data from another tenant?</p>
+<ul class="q-probes"><li>Has data ever crossed a tenant boundary?</li></ul>
+</article>
+<article class="q-card" id="T6-38" data-id="T6-38" data-imp="3" data-diff="M" data-search="T6-38 How do you prepare for an audit, and what do you do with a finding you disagree with? Give a finding you challenged successfully.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-38</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you prepare for an audit, and what do you do with a finding you disagree with?</p>
+<ul class="q-probes"><li>Give a finding you challenged successfully.</li></ul>
+</article>
+<article class="q-card" id="T6-39" data-id="T6-39" data-imp="3" data-diff="M" data-search="T6-39 Risk acceptance: when is it legitimate, who signs and how do you stop it becoming permanent? How many open risk acceptances do you hold, and how old is the oldest?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-39</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Risk acceptance: when is it legitimate, who signs and how do you stop it becoming permanent?</p>
+<ul class="q-probes"><li>How many open risk acceptances do you hold, and how old is the oldest?</li></ul>
+</article>
+<article class="q-card" id="T6-40" data-id="T6-40" data-imp="2" data-diff="M" data-search="T6-40 Third-party and open-source risk: licences, end-of-life components, vendor concentration. Which end-of-life component are you still running?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-40</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Third-party and open-source risk: licences, end-of-life components, vendor concentration.</p>
+<ul class="q-probes"><li>Which end-of-life component are you still running?</li></ul>
+</article>
+<article class="q-card" id="T6-41" data-id="T6-41" data-imp="2" data-diff="M" data-search="T6-41 Zero trust: what does it mean in practice for service-to-service traffic on your platforms? What still relies on network location for trust?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-41</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Zero trust: what does it mean in practice for service-to-service traffic on your platforms?</p>
+<ul class="q-probes"><li>What still relies on network location for trust?</li></ul>
+</article>
+<article class="q-card" id="T6-42" data-id="T6-42" data-imp="4" data-diff="M" data-search="T6-42 A control slows delivery and engineers say it adds no value. How do you decide? Give a control you got removed or simplified.">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-42</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">A control slows delivery and engineers say it adds no value. How do you decide?</p>
+<ul class="q-probes"><li>Give a control you got removed or simplified.</li></ul>
+</article>
+<article class="q-card" id="T6-43" data-id="T6-43" data-imp="3" data-diff="M" data-search="T6-43 Cyber recovery: how would you rebuild a platform from nothing after a destructive attack? Have you rehearsed it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-43</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Cyber recovery: how would you rebuild a platform from nothing after a destructive attack?</p>
+<ul class="q-probes"><li>Have you rehearsed it?</li></ul>
+</article>
+</section><section class="topic-section" id="ai-adoption">
+<div class="section-header">
+<div><h2>2. AI Adoption &amp; Credible Measurement</h2><p class="section-focus">Defending the 23.9% gain, separating signal from noise, enforced guardrails, review bottlenecks, and junior growth. (10 questions · 4 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-44" data-id="T6-44" data-imp="5" data-diff="L" data-search="T6-44 What did rolling out Claude Code and Copilot to 49 people actually involve — licences, enablement, guardrails, timeline? What went wrong in the first month?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-44</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Low</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What did rolling out Claude Code and Copilot to 49 people actually involve — licences, enablement, guardrails, timeline?</p>
+<ul class="q-probes"><li>What went wrong in the first month?</li></ul>
+</article>
+<article class="q-card" id="T6-45" data-id="T6-45" data-imp="5" data-diff="H" data-search="T6-45 Explain the 23.9% efficiency gain. What was the baseline, period, and denominator — and how did you isolate the AI effect from everything else that changed? Is it output or outcome? Did quality or rework change? What is the tooling cost, and what is the return? Where did the gain go — returned budget, fewer people, or more work absorbed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-45</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Explain the 23.9% efficiency gain. What was the baseline, period, and denominator — and how did you isolate the AI effect from everything else that changed?</p>
+<ul class="q-probes"><li>Is it output or outcome? Did quality or rework change?</li><li>What is the tooling cost, and what is the return?</li><li>Where did the gain go — returned budget, fewer people, or more work absorbed?</li></ul>
+</article>
+<article class="q-card" id="T6-46" data-id="T6-46" data-imp="5" data-diff="H" data-search="T6-46 If engineers are 24% more efficient, what did the business get — more delivery, lower cost or fewer people? Who decided that, and was it made explicit?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-46</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">If engineers are 24% more efficient, what did the business get — more delivery, lower cost or fewer people?</p>
+<ul class="q-probes"><li>Who decided that, and was it made explicit?</li></ul>
+</article>
+<article class="q-card" id="T6-47" data-id="T6-47" data-imp="4" data-diff="M" data-search="T6-47 What are the guardrails? Human review, automated tests, security scans, restrictions on sensitive data — how is each enforced rather than asked for? Which guardrail is most often bypassed?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-47</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are the guardrails? Human review, automated tests, security scans, restrictions on sensitive data — how is each enforced rather than asked for?</p>
+<ul class="q-probes"><li>Which guardrail is most often bypassed?</li></ul>
+</article>
+<article class="q-card" id="T6-48" data-id="T6-48" data-imp="4" data-diff="M" data-search="T6-48 Which tasks gained most, and where did AI make things worse? How do you know — data or anecdote?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-48</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Which tasks gained most, and where did AI make things worse?</p>
+<ul class="q-probes"><li>How do you know — data or anecdote?</li></ul>
+</article>
+<article class="q-card" id="T6-49" data-id="T6-49" data-imp="5" data-diff="H" data-search="T6-49 Adoption was uneven, presumably. What did you do about the engineers who would not use it, and those who over-trusted it? Is usage a performance expectation?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-49</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Adoption was uneven, presumably. What did you do about the engineers who would not use it, and those who over-trusted it?</p>
+<ul class="q-probes"><li>Is usage a performance expectation?</li></ul>
+</article>
+<article class="q-card" id="T6-50" data-id="T6-50" data-imp="3" data-diff="M" data-search="T6-50 Review has become the bottleneck: AI writes faster than humans can read. What did you change? Would you let AI review AI-written code?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-50</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Review has become the bottleneck: AI writes faster than humans can read. What did you change?</p>
+<ul class="q-probes"><li>Would you let AI review AI-written code?</li></ul>
+</article>
+<article class="q-card" id="T6-51" data-id="T6-51" data-imp="4" data-diff="M" data-search="T6-51 What happens to junior engineers&#x27; development when AI writes the first draft? What have you changed in how you bring on graduates?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-51</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What happens to junior engineers&#x27; development when AI writes the first draft?</p>
+<ul class="q-probes"><li>What have you changed in how you bring on graduates?</li></ul>
+</article>
+<article class="q-card" id="T6-52" data-id="T6-52" data-imp="2" data-diff="M" data-search="T6-52 Why two tools rather than one? How do they compare for your use cases? If you could keep only one, which?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-52</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Why two tools rather than one? How do they compare for your use cases?</p>
+<ul class="q-probes"><li>If you could keep only one, which?</li></ul>
+</article>
+<article class="q-card" id="T6-53" data-id="T6-53" data-imp="4" data-diff="M" data-search="T6-53 Describe the AI ways-of-working framework: shared skills, rubrics, gates. What does a pod do differently on Monday morning? How will you scale from two pods to 300 engineers who do not report to you? How do you measure framework adoption and impact across pods?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-53</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Describe the AI ways-of-working framework: shared skills, rubrics, gates. What does a pod do differently on Monday morning?</p>
+<ul class="q-probes"><li>How will you scale from two pods to 300 engineers who do not report to you?</li><li>How do you measure framework adoption and impact across pods?</li></ul>
+</article>
+</section><section class="topic-section" id="agentic-engineering">
+<div class="section-header">
+<div><h2>3. Agentic Systems &amp; AI Engineering</h2><p class="section-focus">Change-risk agent architecture, RAG evaluation, MCP tool permissions, prompt injection, non-determinism, token cost, and agent-readable repos. (10 questions)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-54" data-id="T6-54" data-imp="4" data-diff="H" data-search="T6-54 The agentic change-risk workflow: inputs, steps, tools, model, output. Draw it. How do you know the score is right? What is your evaluation set? What does a false negative cost, and has one happened? Can an approver override it, and is the override recorded?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-54</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">The agentic change-risk workflow: inputs, steps, tools, model, output. Draw it.</p>
+<ul class="q-probes"><li>How do you know the score is right? What is your evaluation set?</li><li>What does a false negative cost, and has one happened?</li><li>Can an approver override it, and is the override recorded?</li></ul>
+</article>
+<article class="q-card" id="T6-55" data-id="T6-55" data-imp="4" data-diff="M" data-search="T6-55 Agent versus workflow versus a single prompt. When is an agent the wrong design? Which parts of your change-risk workflow are plain deterministic code?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-55</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Agent versus workflow versus a single prompt. When is an agent the wrong design?</p>
+<ul class="q-probes"><li>Which parts of your change-risk workflow are plain deterministic code?</li></ul>
+</article>
+<article class="q-card" id="T6-56" data-id="T6-56" data-imp="3" data-diff="M" data-search="T6-56 Retrieval-augmented generation: chunking, embeddings, retrieval quality, grounding, citations. Where have you used it? How do you measure retrieval quality separately from answer quality?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-56</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Retrieval-augmented generation: chunking, embeddings, retrieval quality, grounding, citations. Where have you used it?</p>
+<ul class="q-probes"><li>How do you measure retrieval quality separately from answer quality?</li></ul>
+</article>
+<article class="q-card" id="T6-57" data-id="T6-57" data-imp="2" data-diff="M" data-search="T6-57 Tool use and the Model Context Protocol: how do you give an agent access to Jira, repositories and change records safely? What is the least privilege that still leaves it useful?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-57</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Tool use and the Model Context Protocol: how do you give an agent access to Jira, repositories and change records safely?</p>
+<ul class="q-probes"><li>What is the least privilege that still leaves it useful?</li></ul>
+</article>
+<article class="q-card" id="T6-58" data-id="T6-58" data-imp="3" data-diff="M" data-search="T6-58 Prompt injection through a Jira ticket or a code comment. How do you defend an agent that reads untrusted text and can take actions? Have you red-teamed it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-58</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Prompt injection through a Jira ticket or a code comment. How do you defend an agent that reads untrusted text and can take actions?</p>
+<ul class="q-probes"><li>Have you red-teamed it?</li></ul>
+</article>
+<article class="q-card" id="T6-59" data-id="T6-59" data-imp="3" data-diff="M" data-search="T6-59 How do you evaluate an LLM-based system: offline sets, regression tests, model graders, production monitoring, drift when the model version changes? The provider retires the model version. What is your process?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-59</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">How do you evaluate an LLM-based system: offline sets, regression tests, model graders, production monitoring, drift when the model version changes?</p>
+<ul class="q-probes"><li>The provider retires the model version. What is your process?</li></ul>
+</article>
+<article class="q-card" id="T6-60" data-id="T6-60" data-imp="4" data-diff="M" data-search="T6-60 Non-determinism: how do you make an AI step in a controlled process repeatable and auditable? What do you store so the decision can be explained a year later?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-60</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Non-determinism: how do you make an AI step in a controlled process repeatable and auditable?</p>
+<ul class="q-probes"><li>What do you store so the decision can be explained a year later?</li></ul>
+</article>
+<article class="q-card" id="T6-61" data-id="T6-61" data-imp="2" data-diff="M" data-search="T6-61 Token cost and latency: how do you budget, cache and choose model tiers? What is the monthly cost, and what would make it double?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-61</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Token cost and latency: how do you budget, cache and choose model tiers?</p>
+<ul class="q-probes"><li>What is the monthly cost, and what would make it double?</li></ul>
+</article>
+<article class="q-card" id="T6-62" data-id="T6-62" data-imp="2" data-diff="M" data-search="T6-62 Context management for coding agents on a large repository: instructions files, skills, sub-agents, memory. What works? What failed when you tried it on your largest repository?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-62</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Context management for coding agents on a large repository: instructions files, skills, sub-agents, memory. What works?</p>
+<ul class="q-probes"><li>What failed when you tried it on your largest repository?</li></ul>
+</article>
+<article class="q-card" id="T6-63" data-id="T6-63" data-imp="2" data-diff="M" data-search="T6-63 What does a good agent-readable codebase look like? What did you change in your repositories because of this?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-63</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What does a good agent-readable codebase look like?</p>
+<ul class="q-probes"><li>What did you change in your repositories because of this?</li></ul>
+</article>
+</section><section class="topic-section" id="ai-governance">
+<div class="section-header">
+<div><h2>4. AI Governance &amp; Executive Strategy</h2><p class="section-focus">Model risk &amp; EU AI Act, data leakage enforcement, IP/licensing, accountability, workforce planning, and 6-month AI agenda. (7 questions · 2 Must-Know)</p></div>
+<a class="section-top-link" href="#section-map">↑ Section map</a>
+</div>
+
+<article class="q-card" id="T6-64" data-id="T6-64" data-imp="4" data-diff="M" data-search="T6-64 What are the bank&#x27;s AI guardrails, and which risk frameworks apply — model risk, data protection, the EU AI Act? Who approved your use cases, and how long did it take?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-64</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What are the bank&#x27;s AI guardrails, and which risk frameworks apply — model risk, data protection, the EU AI Act?</p>
+<ul class="q-probes"><li>Who approved your use cases, and how long did it take?</li></ul>
+</article>
+<article class="q-card" id="T6-65" data-id="T6-65" data-imp="3" data-diff="M" data-search="T6-65 Data leakage: what may and may not be sent to a model? How is that technically enforced? How would you know if someone pasted client data into a prompt?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-65</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Data leakage: what may and may not be sent to a model? How is that technically enforced?</p>
+<ul class="q-probes"><li>How would you know if someone pasted client data into a prompt?</li></ul>
+</article>
+<article class="q-card" id="T6-66" data-id="T6-66" data-imp="2" data-diff="M" data-search="T6-66 Intellectual property and licence contamination in generated code. What is the bank&#x27;s position, and do you agree with it?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-66</span>
+<span class="badge imp-2">2/5 · Depth</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">Intellectual property and licence contamination in generated code.</p>
+<ul class="q-probes"><li>What is the bank&#x27;s position, and do you agree with it?</li></ul>
+</article>
+<article class="q-card" id="T6-67" data-id="T6-67" data-imp="3" data-diff="M" data-search="T6-67 An AI-generated change causes a production incident. Who is accountable? Did your post-incident process change for AI-assisted changes?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-67</span>
+<span class="badge imp-3">3/5 · Core</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">An AI-generated change causes a production incident. Who is accountable?</p>
+<ul class="q-probes"><li>Did your post-incident process change for AI-assisted changes?</li></ul>
+</article>
+<article class="q-card" id="T6-69" data-id="T6-69" data-imp="5" data-diff="H" data-search="T6-69 If AI gives 25% and rising, why do I need the same number of engineers next year? What is your workforce plan? What did you tell your own MD?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-69</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">If AI gives 25% and rising, why do I need the same number of engineers next year? What is your workforce plan?</p>
+<ul class="q-probes"><li>What did you tell your own MD?</li></ul>
+</article>
+<article class="q-card" id="T6-70" data-id="T6-70" data-imp="4" data-diff="M" data-search="T6-70 What is overhyped in AI engineering right now, and what is underrated? What have you stopped doing because it did not work?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-70</span>
+<span class="badge imp-4">4/5 · High</span>
+<span class="badge diff-pill">Medium</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What is overhyped in AI engineering right now, and what is underrated?</p>
+<ul class="q-probes"><li>What have you stopped doing because it did not work?</li></ul>
+</article>
+<article class="q-card" id="T6-71" data-id="T6-71" data-imp="5" data-diff="H" data-search="T6-71 What would you do with AI here in your first six months? What would you need to know about us before starting?">
+<div class="q-meta">
+<div class="q-badges">
+<span class="q-id">T6-71</span>
+<span class="badge imp-5">5/5 · Must-Know</span>
+<span class="badge diff-pill">Hard</span>
+</div>
+<label class="q-check"><input type="checkbox"><span>Reviewed</span></label>
+</div>
+<p class="q-prompt">What would you do with AI here in your first six months?</p>
+<ul class="q-probes"><li>What would you need to know about us before starting?</li></ul>
+</article>
+</section>
+  <div class="page-pager">
+    <a class="pager-link" href="05-java-delivery.html">← 05 Engineering</a>
+    <a class="pager-link" href="07-interview-practice.html">Next: 07 Behavioural &amp; Cases →</a>
+  </div>
+  <footer>Head of Engineering Interview Question Bank · Progress checkboxes are saved locally in your browser.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
